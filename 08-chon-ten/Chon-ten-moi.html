@@ -1,0 +1,1748 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+</head>
+<body>
+<title>Chọn tên mới cho Xofa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&family=Grandstander:wght@700;800;900&family=Lexend:wght@300;400;500;600&family=Yeseva+One&family=Lora:ital,wght@1,400;1,500&family=Nunito+Sans:wght@400;600;700&family=Baloo+2:wght@600;700;800&family=Patrick+Hand&display=swap">
+<style>
+/* Layout: a neutral presentation shell (grey paper, plain sans) with one sticky tab rail.
+   Each brand board carries its own palette and type so the two ideas are judged on their own terms.
+   Single light theme on purpose: brand colours must show as they will print. */
+:root {
+  /* shell */
+  --paper: #F1EFEA; --ink: #1C1A17; --muted: #5F5A52; --line: #D9D5CC; --card: #FFFFFF;
+  --f-shell: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* A · Xô Êm: "Một chỗ êm" */
+  --em-kem: #F2ECE2; --em-dem: #243047; --em-suong: #C5D3D6; --em-mat: #E3A94A; --em-mat-dam: #C98420; --em-hong: #E6C2B4;
+  --f-em-d: 'Fraunces', 'Be Vietnam Pro', Georgia, serif;
+  --f-em-b: 'Be Vietnam Pro', system-ui, sans-serif;
+  /* B · Xô Ngơ: "Cho phép mình ngơ" */
+  --ngo-giay: #FBF6EC; --ngo-muc: #1F1B3B; --ngo-xanh: #4C7CF0; --ngo-hong: #FF6B8B; --ngo-vang: #FFD447; --ngo-xanh-chu: #2D55C8;
+  --f-ngo-d: 'Grandstander', 'Be Vietnam Pro', system-ui, sans-serif;
+  --f-ngo-b: 'Lexend', 'Be Vietnam Pro', system-ui, sans-serif;
+  /* C · Mê Lâu ≈ mellow */
+  --ml-kem: #F7ECDF; --ml-nau: #3B2420; --ml-mat: #F3C27A; --ml-dao: #EE9B7E; --ml-man: #5B2D4E;
+  --f-ml-d: 'Yeseva One', Georgia, serif;
+  --f-ml-en: 'Lora', Georgia, serif;
+  --f-ml-b: 'Nunito Sans', 'Be Vietnam Pro', system-ui, sans-serif;
+  /* D · Xô Cafe: the original Xo em kit */
+  --f-xk-d: 'Baloo 2', 'Be Vietnam Pro', system-ui, sans-serif;
+  --f-xk-b: 'Be Vietnam Pro', system-ui, sans-serif;
+  --f-xk-hand: 'Patrick Hand', 'Comic Sans MS', cursive;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--f-shell); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { margin: 0; line-height: 1.1; text-wrap: balance; }
+p { margin: 0; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.eyebrow { font-weight: 700; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- shell head + tabs ---------- */
+.head { padding-block: 40px 22px; }
+.head h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 700; letter-spacing: -0.025em; margin-top: 10px; }
+.head h1 .a { font-family: var(--f-em-d); font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 600; color: var(--em-dem); letter-spacing: -0.01em; }
+.head h1 .b { font-family: var(--f-ngo-d); font-weight: 900; color: var(--ngo-xanh-chu); letter-spacing: 0; }
+.head h1 .or { color: var(--muted); font-weight: 400; }
+.head h1 .c { font-family: var(--f-ml-d); font-weight: 400; color: var(--ml-man); letter-spacing: -0.01em; }
+.head h1 .d { font-family: var(--f-xk-d); font-weight: 800; color: #C8553D; letter-spacing: -0.01em; }
+.head .lead { max-width: 62ch; margin-top: 14px; font-size: 17px; color: var(--muted); }
+.rail { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1.5px solid var(--line); }
+.tabs { display: flex; gap: 6px; padding-block: 10px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { appearance: none; border: 0; background: transparent; color: var(--ink); font: 600 15px/1 var(--f-shell); padding: 11px 16px; border-radius: 999px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.tab:hover { background: #E5E2DB; }
+.tab:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.tab .dot { width: 10px; height: 10px; border-radius: 50%; }
+main { padding-block: 32px 72px; }
+section + section { margin-top: 52px; }
+footer { padding-block: 0 48px; font-size: 13.5px; color: var(--muted); }
+
+/* ---------- shared board pieces ---------- */
+.sec-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+.sec-head p { max-width: 64ch; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.logos .wide { grid-column: span 2; }
+.tile { container-type: inline-size; position: relative; display: flex; align-items: center; justify-content: center; padding: 11cqi 7cqi 9cqi; min-height: 200px; min-width: 0; }
+.tile-label { position: absolute; left: 16px; top: 14px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+.apps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.app { padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.app .cap { font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+.app svg.art { width: 100%; height: auto; display: block; }
+.span4 { grid-column: span 4; } .span3 { grid-column: span 3; } .span2 { grid-column: span 2; } .span6 { grid-column: span 6; }
+.swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.sw { min-height: 150px; padding: 14px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; min-width: 0; }
+.sw b { font-size: 17px; line-height: 1.2; }
+.sw span { font-size: 12.5px; line-height: 1.35; opacity: .85; }
+.sw code { font: 500 12px/1.3 ui-monospace, 'Cascadia Mono', Consolas, monospace; opacity: .85; }
+.type-row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; margin-top: 16px; }
+.spec { padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.spec .k { font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+.voice-rules { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.voice-rules span { padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; }
+.voice { overflow: hidden; }
+.voice-row { display: grid; grid-template-columns: 1fr 1.35fr; gap: 20px; padding: 15px 24px; align-items: baseline; }
+.voice-row + .voice-row { border-top: 1.5px solid var(--vline); }
+.voice-row .old { opacity: .6; text-decoration: line-through; }
+.voice-row.h { font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding-block: 12px; }
+.voice-row.h span { opacity: .75; }
+.meaning { padding: 22px 24px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.meaning .k { font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+.morph { margin-top: 16px; padding: 18px 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.morph svg { width: min(100%, 460px); height: auto; flex-shrink: 0; }
+.morph p { flex: 1; min-width: 220px; max-width: 46ch; }
+
+/* =========================================================
+   A · XÔ ÊM — soft, flat, no outlines, generous air
+   ========================================================= */
+.b-em { --vline: #E0D6C7; color: var(--em-dem); font-family: var(--f-em-b); }
+.b-em .disp { font-family: var(--f-em-d); font-variation-settings: 'SOFT' 100, 'WONK' 0; font-optical-sizing: auto; }
+.b-em h2 { font-family: var(--f-em-d); font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 500; font-size: clamp(30px, 4vw, 42px); letter-spacing: -0.015em; }
+.b-em .eyebrow { color: #7A6A55; }
+.b-em .sec-head p { color: #4E5A6C; font-weight: 300; font-size: 17px; }
+.em-card { background: #FBF8F3; border-radius: 28px; }
+.em-hero { background: var(--em-dem); color: var(--em-kem); border-radius: 32px; padding: clamp(26px, 5vw, 56px); display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; align-items: center; position: relative; overflow: hidden; }
+.em-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='46'%3E%3Cpath d='M0,46 V30 Q32,0 64,30 V46 Z' fill='%232C3A55'/%3E%3C/svg%3E"); background-size: 64px 46px; background-repeat: repeat-x; background-position: bottom left; }
+.em-hero .eyebrow { color: var(--em-suong); }
+.em-hero-text { display: flex; flex-direction: column; gap: 18px; position: relative; z-index: 1; padding-bottom: 26px; }
+.em-wm, .em-lockup .txt svg { display: block; width: 100%; max-width: 520px; height: auto; aspect-ratio: 326 / 106; flex-shrink: 0; overflow: visible; }
+.em-slogan { font-family: var(--f-em-d); font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 400; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; }
+.em-desc { font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: var(--em-suong); font-weight: 400; }
+.em-hero-mark { position: relative; z-index: 1; display: flex; justify-content: center; padding-bottom: 30px; }
+.em-hero-mark::before { content: ""; position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(227,169,74,.38), rgba(227,169,74,0) 68%); top: 50%; left: 50%; transform: translate(-50%, -54%); }
+.em-hero-mark svg { width: min(78%, 300px); height: auto; position: relative; }
+.em-meaning-title { font-family: var(--f-em-d); font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 500; font-size: 30px; line-height: 1.1; }
+.b-em .meaning p, .b-em .morph p { font-weight: 300; font-size: 16px; color: #3C4759; }
+.em-lockup { display: flex; align-items: center; gap: 5cqi; width: 100%; justify-content: center; }
+.em-lockup .mk { width: 21cqi; height: auto; flex-shrink: 0; }
+.em-lockup .txt { display: flex; flex-direction: column; gap: 2.4cqi; min-width: 0; }
+.em-lockup .txt svg { width: 52cqi; height: auto; display: block; }
+.em-lockup .txt span { font-size: clamp(9px, 2.1cqi, 15px); letter-spacing: .3em; text-transform: uppercase; white-space: nowrap; }
+.em-menu { background: var(--em-kem); border-radius: 220px 220px 26px 26px / 150px 150px 26px 26px; padding: 64px 26px 24px; display: flex; flex-direction: column; gap: 12px; }
+.em-menu h3 { font-family: var(--f-em-d); font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 500; font-size: 26px; text-align: center; }
+.em-menu .legend { text-align: center; font-size: 12.5px; color: #5A6577; }
+.em-menu ul { list-style: none; margin: 4px 0 0; padding: 0; }
+.em-menu li { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid #E0D6C7; font-size: 15px; }
+.em-menu li .price { font-variant-numeric: tabular-nums; font-weight: 500; font-size: 13px; color: #5A6577; }
+.domes { display: inline-flex; gap: 3px; }
+.domes svg { width: 18px; height: 10px; }
+.em-post { aspect-ratio: 1; background: var(--em-dem); color: var(--em-kem); border-radius: 20px; padding: 9%; display: flex; flex-direction: column; justify-content: space-between; container-type: inline-size; }
+.em-post .q { font-family: var(--f-em-d); font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 400; font-size: 11.5cqi; line-height: 1.12; }
+.em-post .foot { display: flex; align-items: center; gap: 3cqi; font-size: 4cqi; color: var(--em-suong); letter-spacing: .06em; }
+.em-post .foot svg { width: 11cqi; height: auto; }
+.em-stickers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.em-stickers svg { width: 100%; height: auto; }
+.b-em .voice-rules span { background: var(--em-suong); color: var(--em-dem); }
+.b-em .voice-row .new { font-family: var(--f-em-d); font-variation-settings: 'SOFT' 100, 'WONK' 0; font-size: 19px; font-weight: 400; }
+
+/* =========================================================
+   B · XÔ NGƠ — thick ink lines, colour printed slightly off
+   ========================================================= */
+.b-ngo { --vline: #E8DFCF; color: var(--ngo-muc); font-family: var(--f-ngo-b); }
+.b-ngo h2 { font-family: var(--f-ngo-d); font-weight: 900; font-size: clamp(30px, 4vw, 42px); letter-spacing: -0.01em; }
+.b-ngo .eyebrow { color: var(--ngo-xanh-chu); }
+.b-ngo .sec-head p { color: #4A4666; font-size: 16.5px; }
+.ngo-card { background: var(--ngo-giay); border: 3px solid var(--ngo-muc); border-radius: 22px; box-shadow: 6px 5px 0 var(--ngo-hong); }
+.ngo-wm { display: inline-block; font-family: var(--f-ngo-d); font-weight: 900; line-height: 1; white-space: nowrap; color: var(--wm-c, var(--ngo-muc)); filter: drop-shadow(.055em .045em 0 var(--wm-mis, var(--ngo-hong))); letter-spacing: -0.01em; --ink: var(--wm-c, var(--ngo-muc)); --hi: var(--wm-hi, var(--ngo-giay)); }
+.ngo-wm > span { display: inline-block; transform: translateY(var(--y, 0)) rotate(var(--r, 0deg)); }
+.ngo-wm > .gap { width: .2em; }
+.ngo-wm > .eye svg { display: block; width: .666em; height: .666em; overflow: visible; }
+.ngo-hero { background: var(--ngo-xanh); border: 3px solid var(--ngo-muc); border-radius: 30px; box-shadow: 8px 7px 0 var(--ngo-hong); padding: clamp(26px, 5vw, 56px); display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; align-items: center; position: relative; overflow: hidden; }
+.ngo-hero .clouds { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ngo-hero .eyebrow { color: var(--ngo-giay); }
+.ngo-hero-text { display: flex; flex-direction: column; gap: 18px; position: relative; z-index: 1; }
+.ngo-hero .ngo-wm { font-size: clamp(64px, 11vw, 150px); }
+.ngo-slogan { font-family: var(--f-ngo-d); font-weight: 800; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; color: var(--ngo-giay); text-shadow: 3px 3px 0 var(--ngo-muc); }
+.ngo-desc { font-size: 13px; letter-spacing: .24em; text-transform: uppercase; color: var(--ngo-giay); font-weight: 500; }
+.ngo-hero-mark { position: relative; z-index: 1; display: flex; justify-content: center; }
+.ngo-hero-mark .sun { width: min(80%, 300px); aspect-ratio: 1; border-radius: 50%; background: var(--ngo-vang); border: 3px solid var(--ngo-muc); display: flex; align-items: center; justify-content: center; box-shadow: 7px 6px 0 var(--ngo-hong); transform: rotate(-4deg); }
+.ngo-hero-mark svg { width: 74%; height: auto; }
+.ngo-hero-mark .bub { position: absolute; top: 2%; right: 4%; font-family: var(--f-ngo-d); font-weight: 900; font-size: 30px; background: var(--ngo-giay); border: 3px solid var(--ngo-muc); border-radius: 22px 22px 22px 6px; padding: 4px 14px; transform: rotate(8deg); }
+.ngo-meaning-title { font-family: var(--f-ngo-d); font-weight: 900; font-size: 30px; line-height: 1.1; }
+.b-ngo .meaning p, .b-ngo .morph p { font-size: 15.5px; color: #3F3B5C; }
+.ngo-menu { padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+.ngo-menu h3 { font-family: var(--f-ngo-d); font-weight: 900; font-size: 26px; }
+.ngo-menu .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.ngo-menu h4 { margin: 0 0 6px; font-family: var(--f-ngo-d); font-weight: 800; font-size: 18px; display: inline-block; padding: 2px 10px; border-radius: 8px; border: 2.5px solid var(--ngo-muc); }
+.ngo-menu ul { list-style: none; margin: 0; padding: 0; font-size: 14.5px; }
+.ngo-menu li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 2px dashed #E2D8C6; }
+.ngo-menu li .price { font-variant-numeric: tabular-nums; font-size: 12.5px; color: #5C5878; white-space: nowrap; }
+.ngo-menu .happy { margin-top: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--ngo-vang); border: 2.5px solid var(--ngo-muc); border-radius: 14px; padding: 9px 14px; font-weight: 500; font-size: 14px; }
+.ngo-menu .happy b { font-family: var(--f-ngo-d); font-weight: 900; font-size: 18px; }
+.ngo-post { aspect-ratio: 1; background: var(--ngo-xanh); border: 3px solid var(--ngo-muc); border-radius: 20px; position: relative; overflow: hidden; container-type: inline-size; display: flex; align-items: center; justify-content: center; }
+.ngo-post .clouds { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ngo-post .meme { position: relative; width: 80%; background: var(--ngo-giay); border: 3px solid var(--ngo-muc); border-radius: 18px; box-shadow: 5px 4px 0 var(--ngo-hong); padding: 7cqi 6cqi; display: flex; flex-direction: column; gap: 3cqi; transform: rotate(-2deg); }
+.ngo-post .meme small { font-size: 4.6cqi; color: #4A4666; }
+.ngo-post .meme b { font-family: var(--f-ngo-d); font-weight: 900; font-size: 12cqi; line-height: 1; }
+.ngo-post .bar { height: 5cqi; border: 2.5px solid var(--ngo-muc); border-radius: 999px; overflow: hidden; background: #FFFFFF; }
+.ngo-post .bar i { display: block; width: 80%; height: 100%; background: repeating-linear-gradient(-45deg, var(--ngo-hong) 0 8px, #FF8FA8 8px 16px); }
+.ngo-post .handle { position: absolute; bottom: 5cqi; left: 6cqi; font-size: 4cqi; color: var(--ngo-giay); font-weight: 500; z-index: 1; }
+.ngo-post .eyem { position: absolute; right: 5cqi; top: 5cqi; width: 18cqi; z-index: 1; }
+.ngo-stickers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; justify-items: center; padding: 8px 6px 14px; }
+.ngo-stk { width: min(100%, 150px); aspect-ratio: 1; border-radius: 50%; border: 3.5px solid var(--ngo-muc); box-shadow: 6px 5px 0 var(--ngo-hong); display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--f-ngo-d); font-weight: 900; line-height: 1.05; padding: 14px; }
+.ngo-stk:nth-child(1) { transform: rotate(-8deg); } .ngo-stk:nth-child(2) { transform: rotate(5deg); } .ngo-stk:nth-child(3) { transform: rotate(-3deg); } .ngo-stk:nth-child(4) { transform: rotate(9deg); }
+.b-ngo .voice-rules span { background: var(--ngo-vang); border: 2.5px solid var(--ngo-muc); }
+.b-ngo .voice-row .new { font-weight: 500; font-size: 17px; }
+
+/* =========================================================
+   C · MÊ LÂU ≈ MELLOW — golden hour, two languages that rhyme
+   ========================================================= */
+.ml-dusk { background: linear-gradient(180deg, #4E2744 0%, #7A3D5C 46%, #C46E6E 72%, #EE9B7E 86%, #F3C27A 100%); }
+.ml-wm { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1.02; color: var(--wm-c, var(--ml-nau)); white-space: nowrap; }
+.ml-wm .vi { font-family: var(--f-ml-d); font-weight: 400; letter-spacing: -0.005em; }
+.ml-wm .en { display: inline-flex; align-items: center; gap: .2em; font-family: var(--f-ml-en); font-style: italic; font-weight: 400; font-size: .36em; margin-top: .14em; padding-left: .08em; color: var(--wm-en, var(--ml-man)); }
+.ml-wm .en svg { width: .95em; height: .62em; flex-shrink: 0; }
+.ml-wm.center { align-items: center; }
+.b-ml { --vline: #EADBC9; color: var(--ml-nau); font-family: var(--f-ml-b); }
+.b-ml h2 { font-family: var(--f-ml-d); font-weight: 400; font-size: clamp(30px, 4vw, 42px); line-height: 1.12; }
+.b-ml .en { font-family: var(--f-ml-en); font-style: italic; font-weight: 400; }
+.b-ml .eyebrow { color: var(--ml-man); }
+.b-ml .sec-head p { color: #5E4A44; font-size: 16.5px; }
+.ml-card { background: #FFF8F0; border-radius: 18px; box-shadow: inset 0 0 0 1px #EFE2D2; }
+.ml-hero { position: relative; overflow: hidden; border-radius: 28px; color: var(--ml-kem); display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; align-items: center; padding: clamp(26px, 5vw, 56px); padding-bottom: calc(clamp(26px, 5vw, 56px) + 96px); }
+.ml-hero .water { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 64px; }
+.ml-hero-text { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; min-width: 0; }
+.ml-hero .eyebrow { color: #F6D9C8; }
+.ml-hero .ml-wm { font-size: clamp(64px, 10vw, 136px); --wm-c: var(--ml-kem); --wm-en: #F6D9C8; }
+.ml-slogan { font-family: var(--f-ml-d); font-size: clamp(24px, 3vw, 34px); line-height: 1.15; text-shadow: 0 1px 10px rgba(78,39,68,.45); }
+.ml-slogan .en { display: block; font-family: var(--f-ml-en); font-style: italic; font-size: .7em; margin-top: 6px; }
+.ml-hero-mark { position: relative; z-index: 1; display: flex; justify-content: center; }
+.ml-hero-mark svg { width: min(78%, 300px); height: auto; filter: drop-shadow(0 10px 30px rgba(43,16,36,.4)); }
+.ml-meaning-title { font-family: var(--f-ml-d); font-size: 28px; line-height: 1.1; }
+.ml-meaning-title.en { font-family: var(--f-ml-en); font-style: italic; font-size: 30px; }
+.b-ml .meaning p, .b-ml .morph p { font-size: 15.5px; color: #4E3A35; }
+.ml-lockup { display: flex; align-items: center; gap: 5cqi; }
+.ml-lockup > svg { width: 22cqi; height: auto; flex-shrink: 0; }
+.ml-stack { display: flex; flex-direction: column; align-items: center; gap: 4cqi; }
+.ml-stack > svg { width: 34cqi; height: auto; }
+.ml-menu { padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; }
+.ml-menu h3 { font-family: var(--f-ml-d); font-weight: 400; font-size: 28px; }
+.ml-menu h3 .en { font-size: .62em; color: var(--ml-man); }
+.ml-menu ul { list-style: none; margin: 0; padding: 0; }
+.ml-menu li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-bottom: 1px solid #EADBC9; }
+.ml-menu li b { font-weight: 700; font-size: 15px; display: block; }
+.ml-menu li .en { font-size: 14px; color: #7A5A55; }
+.ml-menu li .price { font-variant-numeric: tabular-nums; font-size: 12.5px; color: #7A5A55; white-space: nowrap; }
+.ml-menu .happy { margin-top: auto; border-radius: 12px; padding: 11px 14px; color: var(--ml-kem); font-size: 14px; background: linear-gradient(90deg, #6A3352, #C46E6E); }
+.ml-menu .happy b { font-family: var(--f-ml-d); font-weight: 400; font-size: 17px; }
+.ml-post { aspect-ratio: 1; border-radius: 16px; position: relative; overflow: hidden; container-type: inline-size; color: var(--ml-kem); }
+.ml-post .txt { position: absolute; left: 8cqi; right: 8cqi; top: 9cqi; display: flex; flex-direction: column; gap: 3cqi; z-index: 1; text-shadow: 0 1px 8px rgba(78,39,68,.4); }
+.ml-post small { font-size: 4.2cqi; letter-spacing: .12em; text-transform: uppercase; opacity: .9; }
+.ml-post b { font-family: var(--f-ml-d); font-weight: 400; font-size: 10cqi; line-height: 1.12; }
+.ml-post .en { font-family: var(--f-ml-en); font-style: italic; font-size: 5cqi; }
+.ml-post .sunball { position: absolute; width: 28cqi; height: 28cqi; border-radius: 50%; background: #FCE3B0; left: 50%; transform: translateX(-50%); bottom: 10cqi; }
+.ml-post .water { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 22cqi; }
+.ml-post .handle { position: absolute; left: 8cqi; bottom: 4cqi; font-size: 4cqi; z-index: 1; }
+.ml-stickers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; justify-items: center; padding: 6px 6px 12px; }
+.ml-stk { width: min(100%, 150px); aspect-ratio: 1; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14px; line-height: 1.1; box-shadow: 0 4px 12px rgba(59,36,32,.16); }
+.ml-stk b { font-family: var(--f-ml-d); font-weight: 400; font-size: clamp(18px, 2.1vw, 24px); }
+.ml-stk i { font-family: var(--f-ml-en); font-size: clamp(13px, 1.5vw, 16px); margin-top: 5px; }
+.ml-stk:nth-child(1) { transform: rotate(-6deg); } .ml-stk:nth-child(2) { transform: rotate(4deg); } .ml-stk:nth-child(3) { transform: rotate(-3deg); } .ml-stk:nth-child(4) { transform: rotate(6deg); }
+.b-ml .voice-rules span { background: #F6D9C8; color: var(--ml-nau); }
+.b-ml .voice-row .new { font-size: 17px; font-weight: 700; }
+.b-ml .voice-row .new .en { display: block; font-weight: 400; font-size: 15.5px; color: var(--ml-man); margin-top: 2px; }
+
+/* =========================================================
+   D · XÔ CAFE — the original Xo em kit: Boss, Em Ngả, Em Ngơ, web and Zalo UI
+   ========================================================= */
+.b-xk { --vline: #EADCC4; color: #2B1D16; font-family: var(--f-xk-b); }
+.b-xk h2 { font-family: var(--f-xk-d); font-weight: 800; font-size: clamp(30px, 4vw, 42px); line-height: 1.08; letter-spacing: -0.01em; }
+.b-xk .eyebrow { color: #A8432E; }
+.b-xk .sec-head p { color: #6B584A; font-size: 16.5px; }
+.xk-card { background: #FFFCF6; border-radius: 22px; box-shadow: inset 0 0 0 2px #EADCC4; }
+.xk-lockup { display: flex; align-items: center; gap: .18em; font-size: clamp(30px, 11cqi, 96px); color: var(--ink, #2B1D16); }
+.xk-lockup svg { width: 1.15em; height: 1.15em; flex-shrink: 0; }
+.xk-lockup b { font-family: var(--f-xk-d); font-weight: 800; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; padding-top: .1em; }
+.xk-lockup.stack { flex-direction: column; gap: .02em; font-size: clamp(28px, 14cqi, 80px); }
+.xk-lockup.stack svg { width: 1.4em; height: 1.4em; }
+.xk-hand { font-family: var(--f-xk-hand); font-size: clamp(24px, 3vw, 34px); line-height: 1.15; color: #C8553D; }
+.xk-hand-s { font-family: var(--f-xk-hand); font-size: clamp(16px, 4cqi, 26px); color: #F2C14E; }
+.xk-darklock { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.xk-avatar { width: 52cqi; max-width: 180px; aspect-ratio: 1; border-radius: 50%; background: #F6EEDF; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 5px rgba(246,238,223,.35); }
+.xk-avatar svg { width: 72%; height: auto; }
+.xk-hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; background: #F6EEDF; border-radius: 28px; overflow: hidden; box-shadow: inset 0 0 0 2px #EADCC4; }
+.xk-hero-text { padding: clamp(26px, 5vw, 56px); display: flex; flex-direction: column; gap: 18px; justify-content: center; min-width: 0; }
+.xk-story { font-size: 16.5px; color: #4A3B30; max-width: 52ch; }
+.xk-hero-art { position: relative; background: #C8553D; border-radius: 160px 0 0 0; min-height: 360px; display: flex; flex-direction: column; justify-content: flex-end; padding: 24px 18px 20px 30px; }
+.xk-h-ngo { position: absolute; right: 8%; top: 22px; width: 34%; height: auto; }
+.xk-h-nga { width: 82%; height: auto; }
+.xk-keep { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.xk-keep .xk-card { padding: 22px 26px; }
+.xk-keep .k { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #A8432E; }
+.xk-keep ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 15.5px; }
+.xk-mascots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.xk-m { padding: 22px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+.xk-m-art { height: 150px; width: auto; max-width: 100%; }
+.xk-m b { font-family: var(--f-xk-d); font-weight: 800; font-size: 28px; line-height: 1.1; }
+.xk-m p { font-size: 15px; color: #4A3B30; }
+.xk-m q { font-family: var(--f-xk-hand); font-size: 20px; color: #6B584A; }
+.xk-sw6 { grid-template-columns: repeat(6, 1fr); }
+/* website mock */
+.xk-browser-wrap { overflow-x: auto; }
+.xk-browser { min-width: 760px; border-radius: 16px; overflow: hidden; background: #FFFFFF; box-shadow: 0 0 0 2px #EADCC4, 0 12px 30px rgba(43,29,22,.08); container-type: inline-size; }
+.xk-bar { height: 30px; background: #EFE6D6; display: flex; align-items: center; gap: 6px; padding: 0 12px; }
+.xk-bar i { width: 10px; height: 10px; border-radius: 50%; background: #D6C8B0; }
+.xk-bar span { margin-left: 12px; background: #FFFCF6; border-radius: 999px; padding: 3px 14px; font-size: 12px; color: #6B584A; }
+.xk-site { font-size: 1.3cqi; color: #2B1D16; }
+.xk-site header { display: flex; align-items: center; justify-content: space-between; gap: 2em; padding: 1.2em 3.4em; border-bottom: 1px solid #EFE6D6; background: #F6EEDF; }
+.xk-site-logo { display: flex; align-items: center; gap: .5em; }
+.xk-site-logo svg { width: 2.4em; height: 2.4em; }
+.xk-site-logo b { font-family: var(--f-xk-d); font-weight: 800; font-size: 1.6em; }
+.xk-site nav { display: flex; gap: 2em; font-size: .95em; }
+.xk-btn { display: inline-flex; align-items: center; gap: .5em; background: #C8553D; color: #F6EEDF; border-radius: 999px; padding: .7em 1.2em; font-weight: 600; font-size: .95em; white-space: nowrap; }
+.xk-btn.ghost { background: #FFFFFF; color: #2B1D16; box-shadow: inset 0 0 0 1px #E3D6BF; }
+.xk-btn.yellow { background: #F2C14E; color: #2B1D16; }
+.xk-btn .xk-ic { width: 1.2em; height: 1.2em; }
+.xk-site-hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3em; padding: 3em 3.4em; background: #F6EEDF; align-items: center; }
+.xk-site-hero small, .xk-site-three small, .xk-site-qr small { font-size: .78em; font-weight: 700; letter-spacing: .16em; color: #C8553D; }
+.xk-site-hero h4 { margin: .4em 0; font-family: var(--f-xk-d); font-weight: 800; font-size: 3.6em; line-height: 1; }
+.xk-site-hero h4 em { font-style: normal; color: #C8553D; }
+.xk-site-hero p { font-size: 1.05em; max-width: 40ch; }
+.xk-btns { display: flex; gap: .8em; margin: 1.4em 0 1em; }
+.xk-muted { color: #6B584A !important; letter-spacing: 0 !important; font-weight: 500 !important; }
+.xk-site-art { position: relative; background: #C8553D; border-radius: 2em; aspect-ratio: 1.3; display: flex; align-items: flex-end; justify-content: center; padding: 1.4em; }
+.xk-sa-nga { width: 70%; height: auto; }
+.xk-sa-ngo { position: absolute; right: 5%; bottom: 8%; width: 22%; height: auto; }
+.xk-sa-boss { position: absolute; left: 6%; bottom: 10%; width: 18%; height: auto; --bw: #F6EEDF; }
+.xk-site-three { padding: 3em 3.4em; text-align: center; background: #FFFFFF; }
+.xk-site-three h5, .xk-site-qr h5 { margin: .3em 0 1em; font-family: var(--f-xk-d); font-weight: 800; font-size: 2.4em; line-height: 1.05; }
+.xk-site-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4em; }
+.xk-site-cards div { border-radius: 1.2em; box-shadow: inset 0 0 0 1px #EADCC4; padding: 1.4em; display: flex; flex-direction: column; align-items: center; gap: .3em; }
+.xk-site-cards svg { height: 7em; width: auto; }
+.xk-site-cards b { font-family: var(--f-xk-d); font-weight: 800; font-size: 1.4em; color: #C8553D; }
+.xk-site-cards span { font-size: .9em; color: #6B584A; }
+.xk-site-qr { display: grid; grid-template-columns: 1.3fr auto auto; gap: 2em; align-items: center; padding: 2.6em 3.4em; background: #C8553D; color: #F6EEDF; }
+.xk-site-qr small { color: #F2C14E; }
+.xk-qrbox { width: 9em; height: 9em; border-radius: 1em; border: 3px dashed #F2C14E; background: #F6EEDF; color: #6B584A; font-size: .8em; display: flex; align-items: center; justify-content: center; text-align: center; }
+.xk-qr-nga { width: 13em; height: auto; }
+/* Zalo phones */
+.xk-phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; justify-items: center; }
+.xk-phone { width: min(100%, 320px); background: #1E1611; border-radius: 34px; padding: 9px; box-shadow: 0 14px 30px rgba(43,29,22,.18); container-type: inline-size; }
+.xk-screen { aspect-ratio: 390 / 820; border-radius: 26px; overflow: hidden; background: #F6EEDF; display: flex; flex-direction: column; font-size: 3.7cqi; color: #2B1D16; }
+.xk-ic { width: 1.4em; height: 1.4em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.xk-top { display: flex; align-items: center; justify-content: space-between; padding: 1.1em 1em .8em 1.4em; border-bottom: 1px solid #EADCC4; }
+.xk-top b { font-family: var(--f-xk-d); font-weight: 800; font-size: 1.35em; }
+.xk-tr { display: flex; align-items: center; gap: .6em; }
+.xk-cap { display: inline-flex; align-items: center; gap: .5em; background: #FFFFFF; border-radius: 999px; padding: .25em .8em; font-size: .85em; box-shadow: inset 0 0 0 1px #EADCC4; }
+.xk-cap i { width: 1px; height: 1em; background: #D6C8B0; }
+.xk-body { flex: 1; padding: .9em .9em 0; display: flex; flex-direction: column; gap: .7em; overflow: hidden; }
+.xk-banner { position: relative; background: #C8553D; color: #F6EEDF; border-radius: 1.1em; padding: 1em 6.4em 1em 1em; display: flex; flex-direction: column; gap: .2em; }
+.xk-banner small { font-family: var(--f-xk-hand); color: #F2C14E; font-size: 1.05em; }
+.xk-banner b { font-family: var(--f-xk-d); font-weight: 800; font-size: 1.35em; line-height: 1.05; }
+.xk-banner span { font-size: .8em; }
+.xk-banner-boss { position: absolute; right: .4em; bottom: .4em; width: 5.6em; height: 5.6em; }
+.xk-two { display: grid; grid-template-columns: 1fr 1fr; gap: .6em; }
+.xk-two div { background: #FFFFFF; border-radius: .9em; box-shadow: inset 0 0 0 1px #EADCC4; padding: .7em .8em; display: flex; flex-direction: column; gap: .1em; color: #C8553D; }
+.xk-two b { color: #2B1D16; font-size: 1em; }
+.xk-two span { color: #6B584A; font-size: .8em; }
+.xk-loyal { display: flex; align-items: center; gap: .6em; background: #FFFCF6; border-radius: .9em; box-shadow: inset 0 0 0 1px #EADCC4; padding: .6em .8em; }
+.xk-loyal > svg { width: 4.6em; height: auto; flex-shrink: 0; }
+.xk-loyal div { display: flex; flex-direction: column; gap: .15em; min-width: 0; }
+.xk-loyal b { font-size: .95em; }
+.xk-loyal span { font-size: .75em; color: #6B584A; }
+.xk-prog { display: block; height: .45em; border-radius: 999px; background: #E8D5B5; overflow: hidden; margin-top: .2em; }
+.xk-prog i { display: block; height: 100%; background: #C8553D; border-radius: 999px; }
+.xk-sec { display: flex; justify-content: space-between; align-items: baseline; }
+.xk-sec b { font-family: var(--f-xk-d); font-weight: 800; font-size: 1.1em; }
+.xk-sec span { color: #C8553D; font-weight: 600; font-size: .85em; }
+.xk-item, .xk-gift { display: grid; grid-template-columns: 3.2em 1fr 2em; gap: .6em; align-items: center; background: #FFFFFF; border-radius: .9em; box-shadow: inset 0 0 0 1px #EADCC4; padding: .5em .6em; }
+.xk-thumb { width: 3.2em; height: 3.2em; border-radius: .7em; background: #F6EEDF; display: flex; align-items: center; justify-content: center; }
+.xk-thumb svg { width: 75%; height: auto; }
+.xk-item div, .xk-gift div { display: flex; flex-direction: column; gap: .05em; min-width: 0; }
+.xk-item b, .xk-gift b { font-size: .92em; }
+.xk-item em { font-style: normal; background: #F2C14E; border-radius: 999px; padding: 0 .5em; font-size: .75em; font-weight: 600; }
+.xk-item span, .xk-gift span { font-size: .75em; color: #6B584A; }
+.xk-item strong { color: #C8553D; font-size: .85em; }
+.xk-plus { width: 1.9em; height: 1.9em; border-radius: .5em; background: #C8553D; color: #F6EEDF; display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 600; font-size: 1em; }
+.xk-gift .xk-plus { background: #F6EEDF; color: #2B1D16; }
+.xk-search { display: flex; align-items: center; gap: .6em; background: #FFFFFF; border-radius: .9em; box-shadow: inset 0 0 0 1px #EADCC4; padding: .65em .8em; color: #6B584A; font-size: .9em; }
+.xk-chips { display: flex; gap: .4em; }
+.xk-chips span { padding: .35em .8em; border-radius: 999px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #EADCC4; font-size: .82em; font-weight: 600; }
+.xk-chips span.on { background: #2B1D16; color: #F6EEDF; box-shadow: none; }
+.xk-cart { margin-top: auto; margin-bottom: .6em; display: flex; justify-content: space-between; align-items: center; background: #2B1D16; color: #F6EEDF; border-radius: .9em; padding: .8em 1em; font-size: .95em; }
+.xk-cart span { display: inline-flex; align-items: center; gap: .2em; color: #F2C14E; font-weight: 600; }
+.xk-points { background: #C8553D; color: #F6EEDF; border-radius: 1.1em; padding: 1em; display: flex; flex-direction: column; gap: .3em; }
+.xk-points small { font-family: var(--f-xk-hand); color: #F2C14E; font-size: 1.05em; }
+.xk-points b { font-family: var(--f-xk-d); font-weight: 800; font-size: 1.8em; line-height: 1; }
+.xk-points > span { font-size: .8em; }
+.xk-stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: .4em; margin: .4em 0; }
+.xk-stamps i { aspect-ratio: 1; border-radius: 50%; background: rgba(246,238,223,.18); box-shadow: inset 0 0 0 1.5px rgba(246,238,223,.5); display: flex; align-items: center; justify-content: center; }
+.xk-stamps i.on { background: #F6EEDF; }
+.xk-stamps svg { width: 70%; height: auto; }
+.xk-pt-ngo { width: 34%; height: auto; align-self: center; margin: -.2em 0; }
+.xk-tabbar { display: grid; grid-template-columns: repeat(5, 1fr); background: #FFFFFF; border-top: 1px solid #EADCC4; padding: .5em .2em .9em; }
+.xk-tabbar span { display: flex; flex-direction: column; align-items: center; gap: .15em; font-size: .66em; color: #6B584A; }
+.xk-tabbar span .xk-ic { width: 1.9em; height: 1.9em; }
+.xk-tabbar span.on { color: #C8553D; font-weight: 600; }
+.xk-host { display: flex; align-items: center; gap: .6em; padding: .1em .2em; }
+.xk-host svg { width: 2.4em; height: 2.4em; flex-shrink: 0; }
+.xk-host span { display: flex; flex-direction: column; }
+.xk-host b { font-family: var(--f-xk-d); font-weight: 800; font-size: 1em; color: #C8553D; }
+.xk-host i { font-family: var(--f-xk-hand); font-style: normal; font-size: .85em; color: #6B584A; }
+/* printed menu */
+.xk-menu { background: #F6EEDF; border-radius: 18px; box-shadow: inset 0 0 0 2.5px #2B1D16; padding: clamp(18px, 3vw, 30px); display: flex; flex-direction: column; gap: 18px; }
+.xk-menu-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid #2B1D16; padding-bottom: 14px; }
+.xk-menu-head .xk-hand { font-size: clamp(22px, 2.6vw, 30px); }
+.xk-menu-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.xk-menu-col { background: #FFFCF6; border-radius: 16px; box-shadow: inset 0 0 0 2px #EADCC4; overflow: hidden; display: flex; flex-direction: column; }
+.xk-menu-host { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; padding: 14px 16px; }
+.xk-badge { width: 64px; height: 64px; border-radius: 50%; background: #F6EEDF; box-shadow: inset 0 0 0 2.5px #2B1D16; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.xk-badge svg { width: 78%; height: auto; max-height: 78%; }
+.xk-menu-host small { font-size: 11px; font-weight: 700; letter-spacing: .16em; opacity: .92; }
+.xk-menu-host b { display: block; font-family: var(--f-xk-d); font-weight: 800; font-size: 22px; line-height: 1.05; }
+.xk-menu-host i { font-family: var(--f-xk-hand); font-style: normal; font-size: 16px; }
+.xk-menu-col ul { list-style: none; margin: 0; padding: 4px 16px 10px; }
+.xk-menu-col li { display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; padding: 9px 0; border-bottom: 1.5px dashed #E3D6BF; }
+.xk-menu-col li b { font-weight: 600; font-size: 15.5px; }
+.xk-menu-col li em { grid-column: 2; grid-row: 1; font-style: normal; font-weight: 700; color: #C8553D; font-size: 13.5px; }
+.xk-menu-col li span { grid-column: 1; font-size: 13px; color: #6B584A; }
+.xk-tag { font-style: normal; background: #F2C14E; border-radius: 999px; padding: 0 7px; font-size: 11px; font-weight: 600; margin-left: 4px; vertical-align: 2px; }
+.xk-promo { margin: auto 16px 16px; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.45; }
+.xk-menu-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; font-size: 13.5px; color: #6B584A; }
+.xk-menu-foot .xk-hand { font-size: 22px; }
+/* stickers + voice */
+.xk-stickers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; justify-items: center; padding: 6px 6px 12px; }
+.xk-stk { width: min(100%, 150px); aspect-ratio: 1; border-radius: 50%; border: 4px solid #2B1D16; display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--f-xk-hand); font-size: clamp(20px, 2.4vw, 27px); line-height: 1.05; padding: 14px; }
+.xk-stk:nth-child(1) { transform: rotate(-6deg); } .xk-stk:nth-child(2) { transform: rotate(4deg); } .xk-stk:nth-child(3) { transform: rotate(-3deg); } .xk-stk:nth-child(4) { transform: rotate(7deg); }
+.b-xk .voice-row .new { font-weight: 600; font-size: 17px; }
+@media (max-width: 920px) {
+  .xk-hero { grid-template-columns: 1fr; }
+  .xk-hero-art { min-height: 280px; border-radius: 120px 0 0 0; }
+  .xk-sw6 { grid-template-columns: repeat(3, 1fr); }
+  .xk-phones { grid-template-columns: 1fr; }
+  .xk-menu-cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .xk-keep, .xk-mascots { grid-template-columns: 1fr; }
+  .xk-sw6 { grid-template-columns: repeat(2, 1fr); }
+  .xk-stickers { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* =========================================================
+   Comparison (shell style)
+   ========================================================= */
+.cmp-card { background: var(--card); border: 1.5px solid var(--line); border-radius: 22px; }
+.duel { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.duel-card { overflow: hidden; display: flex; flex-direction: column; }
+.duel-top { container-type: inline-size; min-height: 220px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 10px; padding: 26px 26px 22px; position: relative; overflow: hidden; }
+.duel-top.em { background: var(--em-dem); color: var(--em-kem); }
+.duel-top.ngo { background: var(--ngo-xanh); }
+.duel-top.ml { color: var(--ml-kem); }
+.duel-top .em-wm { width: 70cqi; max-width: 360px; }
+.duel-top .ngo-wm { font-size: clamp(54px, 18cqi, 108px); position: relative; z-index: 1; }
+.duel-top .tagl { font-size: 22px; line-height: 1.15; position: relative; z-index: 1; }
+.duel-top.em .tagl { font-family: var(--f-em-d); font-variation-settings: 'SOFT' 100, 'WONK' 0; }
+.duel-top.ngo .tagl { font-family: var(--f-ngo-d); font-weight: 800; color: var(--ngo-giay); text-shadow: 2px 2px 0 var(--ngo-muc); }
+.duel-top .ml-wm { font-size: clamp(44px, 15cqi, 84px); --wm-c: var(--ml-kem); --wm-en: #F6D9C8; }
+.duel-top.ml .tagl { font-family: var(--f-ml-d); text-shadow: 0 1px 8px rgba(78,39,68,.45); }
+.duel-top.xk { background: #F6EEDF; color: #2B1D16; }
+.duel-top .xk-lockup { font-size: clamp(40px, 11cqi, 66px); position: relative; z-index: 1; }
+.duel-top.xk .tagl { font-family: var(--f-xk-hand); color: #C8553D; font-size: 26px; position: relative; z-index: 1; }
+.xk-duel-nga { position: absolute; right: 4%; bottom: 10%; width: 34cqi; height: auto; }
+.xk-duel-ngo { position: absolute; right: 5%; top: 8%; width: 13cqi; height: auto; }
+.duel-body { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.duel-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+.duel-row h3 { font-size: 20px; font-weight: 700; }
+.duel-row p { color: var(--muted); font-size: 15px; margin-top: 4px; max-width: 40ch; }
+.score-big { font-weight: 700; font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.score-big small { font-size: 15px; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+.strip { display: flex; height: 14px; border-radius: 999px; overflow: hidden; border: 1px solid rgba(0,0,0,.08); }
+.strip i { flex: 1; }
+.pm { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+.pm li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; }
+.pm li::before { content: ""; width: 18px; height: 18px; border-radius: 50%; margin-top: 3px; }
+.pm li.plus::before { background: #3F7A4E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.6L13 6.6' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat; }
+.pm li.minus::before { background: #B4472F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5.5 9h7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/18px no-repeat; }
+.link-btn { align-self: flex-start; margin-top: auto; appearance: none; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font: 600 14px/1 var(--f-shell); padding: 11px 16px; border-radius: 999px; cursor: pointer; }
+.link-btn:hover { background: var(--ink); color: var(--paper); }
+.link-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.cmp h2 { font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; letter-spacing: -0.02em; }
+.cmp .sec-head p { color: var(--muted); }
+.verdict { background: var(--ink); color: var(--paper); border-radius: 26px; padding: clamp(24px, 4vw, 44px); display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; }
+.verdict .eyebrow { color: #B9B3A8; }
+.verdict h2 { font-size: clamp(32px, 4.6vw, 52px); margin-top: 10px; }
+.verdict h2 span.c { font-family: var(--f-ml-d); font-weight: 400; color: var(--ml-mat); font-variation-settings: normal; }
+.verdict h2 span { font-family: var(--f-em-d); font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 600; color: var(--em-mat); }
+.verdict .why { margin-top: 20px; display: grid; gap: 14px; }
+.verdict .why div { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; }
+.verdict .why b { width: 30px; height: 30px; border-radius: 50%; background: var(--em-mat); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 15px; }
+.verdict .why p { color: #E6E1D8; }
+.verdict .side { background: rgba(255,255,255,.06); border: 1.5px solid rgba(255,255,255,.14); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.verdict .side h3 { font-size: 19px; font-weight: 700; }
+.verdict .side h3 span { font-family: var(--f-ngo-d); font-weight: 900; color: var(--ngo-vang); }
+.verdict .side h3 span.c { font-family: var(--f-ml-d); font-weight: 400; color: var(--ml-mat); }
+.verdict .side h3 span.d { font-family: var(--f-xk-d); font-weight: 800; color: #EBA08C; }
+.verdict .side h3 span.em { font-family: var(--f-em-d); font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 600; color: #C5D3D6; }
+.verdict .side p + h3 { margin-top: 8px; }
+.verdict .runner { margin-top: 10px; color: #E6E1D8; font-size: 18px; }
+.verdict .side p { color: #D9D3C8; font-size: 15px; }
+.tbl-wrap { overflow-x: auto; }
+table.strat { width: 100%; min-width: 1180px; border-collapse: collapse; font-size: 15px; }
+.strat th, .strat td { text-align: left; vertical-align: top; padding: 14px 20px; border-top: 1.5px solid var(--line); }
+.strat thead th { border-top: 0; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); background: #F7F6F2; }
+.strat tbody th { font-weight: 600; width: 16%; }
+.strat td { width: 21%; }
+.strat td .mk { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: 2px; }
+.board { overflow: hidden; }
+.board-top { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1.5px solid var(--line); }
+.presets { display: flex; gap: 8px; flex-wrap: wrap; }
+.presets button { appearance: none; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); font: 600 13.5px/1 var(--f-shell); padding: 9px 13px; border-radius: 999px; cursor: pointer; }
+.presets button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.presets button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.totals { display: grid; gap: 10px; flex: 1; min-width: min(100%, 320px); max-width: 520px; }
+.tot { display: grid; grid-template-columns: 70px 1fr 44px; gap: 12px; align-items: center; font-weight: 600; }
+.tot .bar { height: 14px; border-radius: 999px; background: #ECE9E2; overflow: hidden; }
+.tot .bar i { display: block; height: 100%; border-radius: 999px; transition: width .35s ease; }
+.tot .n { font-weight: 700; font-size: 22px; text-align: right; font-variant-numeric: tabular-nums; }
+.crit-scroll { overflow-x: auto; }
+.crit { min-width: 1240px; }
+.crit-row { display: grid; grid-template-columns: 1fr 130px 1fr 1fr 1fr 1fr; gap: 18px; padding: 15px 24px; border-top: 1.5px solid var(--line); align-items: start; }
+.crit-row.h { border-top: 0; background: #F7F6F2; padding-block: 11px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); align-items: center; }
+.crit-name { font-weight: 600; line-height: 1.35; }
+.w-ctl { display: flex; flex-direction: column; gap: 6px; }
+.w-ctl label { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+.w-ctl input[type=range] { width: 100%; accent-color: var(--ink); }
+.sc { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; color: #3A3732; }
+.pips { display: flex; gap: 4px; align-items: center; }
+.pips i { width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--ink); }
+.pips.a i.on { background: var(--em-dem); border-color: var(--em-dem); }
+.pips.b i.on { background: var(--ngo-xanh); border-color: var(--ngo-muc); }
+.pips.c i.on { background: var(--ml-man); border-color: var(--ml-man); }
+.pips.d i.on { background: #C8553D; border-color: #C8553D; }
+.pips span { margin-left: 6px; font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums; }
+.note { padding: 14px 24px; border-top: 1.5px solid var(--line); font-size: 14px; color: var(--muted); }
+.typing { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.type-card { padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.search { display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 2px solid var(--ink); border-radius: 999px; padding: 10px 16px; font-size: 18px; font-weight: 600; }
+.search svg { width: 20px; height: 20px; flex-shrink: 0; }
+.search .caret { width: 2px; height: 20px; background: var(--ink); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .search .caret { animation: none; } .tot .bar i { transition: none; } }
+.reads { display: flex; flex-wrap: wrap; gap: 8px; }
+.read { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 12px; font-weight: 600; font-size: 15px; border: 1.5px solid var(--line); }
+.read.ok { border-color: #8DB596; background: #EEF5EF; }
+.read.bad { border-color: #E0A898; background: #FBEDE8; }
+.read small { font-weight: 400; color: var(--muted); font-size: 13px; }
+.todo { display: grid; grid-template-columns: repeat(2, 1fr); overflow: hidden; }
+.todo > div { padding: 20px 24px; display: grid; grid-template-columns: 34px 1fr; gap: 14px; border-top: 1.5px solid var(--line); }
+.todo > div:nth-child(-n+2) { border-top: 0; }
+.todo > div:nth-child(odd) { border-right: 1.5px solid var(--line); }
+.todo b { width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; font-size: 15px; }
+.todo h3 { font-size: 17px; font-weight: 700; }
+.todo p { font-size: 14.5px; color: var(--muted); margin-top: 4px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 920px) {
+  .em-hero, .ngo-hero, .ml-hero, .verdict, .duel, .typing { grid-template-columns: 1fr; }
+  .ml-hero-mark svg { width: min(50%, 220px); }
+  .em-hero-mark svg { width: min(52%, 220px); }
+  .ngo-hero-mark .sun { width: min(56%, 230px); }
+  .apps { grid-template-columns: repeat(2, 1fr); }
+  .span4, .span3, .span2, .span6 { grid-column: span 2; }
+  .logos { grid-template-columns: repeat(2, 1fr); }
+  .swatches { grid-template-columns: repeat(3, 1fr); }
+  .type-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .grid3, .duel, .typing { grid-template-columns: 1fr; }
+  .logos { grid-template-columns: 1fr; }
+  .logos .wide { grid-column: span 1; }
+  .swatches { grid-template-columns: repeat(2, 1fr); }
+  .em-stickers, .ngo-stickers, .ml-stickers { grid-template-columns: repeat(2, 1fr); }
+  .voice-row { grid-template-columns: 1fr; gap: 4px; }
+  .voice-row.h { display: none; }
+  .voice-row.h + .voice-row { border-top: 0; }
+  .ngo-menu .cols { grid-template-columns: 1fr; }
+  .todo { grid-template-columns: 1fr; }
+  .todo > div:nth-child(2) { border-top: 1.5px solid var(--line); }
+  .todo > div:nth-child(odd) { border-right: 0; }
+}
+</style>
+
+<!-- ================= shared marks ================= -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Xô Êm wordmark: rounded monoline letters; both circumflexes softened into cushion domes -->
+    <symbol id="em-wm" viewBox="-2 -40 326 106">
+      <g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--wm-ink, #243047)">
+        <path d="M10,6 C27,22 27,38 10,54 M44,6 C27,22 27,38 44,54"/>
+        <circle cx="98" cy="30" r="22.5"/>
+        <path d="M169.5,30 H214.5 A22.5,22.5 0 1 0 209.2,44.5"/>
+        <path d="M243.5,54 V26 Q243.5,7.5 260.5,7.5 Q277.5,7.5 277.5,26 V54 M277.5,26 Q277.5,7.5 294.5,7.5 Q311.5,7.5 311.5,26 V54"/>
+      </g>
+      <g fill="none" stroke-width="12" stroke-linecap="round" style="stroke: var(--wm-dome, #C98420)">
+        <path d="M84,-16 Q98,-40 112,-16"/>
+        <path d="M178,-16 Q192,-40 206,-16"/>
+      </g>
+    </symbol>
+    <!-- Xô Êm mark: the letter ô, soft hat on, resting inside a plump cushion -->
+    <symbol id="em-mark" viewBox="0 0 120 120">
+      <path d="M22,26 Q60,10 98,26 Q114,60 98,94 Q60,110 22,94 Q6,60 22,26 Z" style="fill: var(--mk-fill, #243047)"/>
+      <path d="M28,32 L35,38 M92,32 L85,38 M28,88 L35,82 M92,88 L85,82" fill="none" stroke-width="4" stroke-linecap="round" opacity=".4" style="stroke: var(--mk-ink, #F2ECE2)"/>
+      <circle cx="60" cy="74" r="13" fill="none" stroke-width="9" style="stroke: var(--mk-ink, #F2ECE2)"/>
+      <path d="M45,45 Q60,25 75,45" fill="none" stroke-width="9" stroke-linecap="round" style="stroke: var(--mk-dome, #E3A94A)"/>
+    </symbol>
+    <!-- Xô Ngơ eye: the letter ơ as an eye drifting up to the clouds (inline glyph, no misprint layer) -->
+    <symbol id="ngo-eye" viewBox="14 12 92 92">
+      <g fill="none" stroke-width="16" stroke-linecap="round" style="stroke: var(--ink, #1F1B3B)">
+        <circle cx="54" cy="66" r="30"/>
+        <path d="M75,44 Q92,40 96,20"/>
+      </g>
+      <circle cx="60" cy="57" r="10" style="fill: var(--ink, #1F1B3B)"/>
+      <circle cx="63.5" cy="53" r="3.3" style="fill: var(--hi, #FBF6EC)"/>
+    </symbol>
+    <!-- Xô Ngơ mark: same eye, with the pink layer printed a little off -->
+    <symbol id="ngo-mark" viewBox="0 0 120 120">
+      <g transform="translate(6 5)" fill="none" stroke-width="16" stroke-linecap="round" style="stroke: var(--mis, #FF6B8B)">
+        <circle cx="54" cy="66" r="30"/>
+        <path d="M75,44 Q92,40 96,20"/>
+      </g>
+      <circle cx="54" cy="66" r="22" style="fill: var(--white, transparent)"/>
+      <g fill="none" stroke-width="16" stroke-linecap="round" style="stroke: var(--ink, #1F1B3B)">
+        <circle cx="54" cy="66" r="30"/>
+        <path d="M75,44 Q92,40 96,20"/>
+      </g>
+      <circle cx="60" cy="57" r="10" style="fill: var(--ink, #1F1B3B)"/>
+      <circle cx="63.5" cy="53" r="3.3" style="fill: var(--hi, #FBF6EC)"/>
+    </symbol>
+    <symbol id="cloud" viewBox="0 0 80 40">
+      <circle cx="20" cy="24" r="14"/><circle cx="40" cy="16" r="16"/><circle cx="60" cy="24" r="13"/><rect x="20" y="22" width="40" height="16" rx="8"/>
+    </symbol>
+    <symbol id="dome" viewBox="0 0 18 10"><path d="M2,9 Q9,-1 16,9" fill="none" stroke-width="2.6" stroke-linecap="round" style="stroke: var(--dome-c, #C98420)"/></symbol>
+    <!-- Mê Lâu: the sun going down over water. The two waves double as the sign ≈ (mê lâu ≈ mellow) -->
+    <linearGradient id="mlSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3C27A"/><stop offset=".55" stop-color="#EE9B7E"/><stop offset="1" stop-color="#A65A6A"/></linearGradient>
+    <symbol id="ml-mark" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="52" fill="url(#mlSun)"/>
+      <g fill="none" stroke-width="7" stroke-linecap="round" style="stroke: var(--ml-wave, #F7ECDF)">
+        <path d="M22,66 q9.5,-9 19,0 t19,0 t19,0 t19,0"/>
+        <path d="M28,84 q8,-8 16,0 t16,0 t16,0 t16,0"/>
+      </g>
+    </symbol>
+    <symbol id="ml-approx" viewBox="0 0 40 26">
+      <g fill="none" stroke-width="3.4" stroke-linecap="round" style="stroke: currentColor"><path d="M3,9 q4.25,-5 8.5,0 t8.5,0 t8.5,0 t8.5,0"/><path d="M3,19 q4.25,-5 8.5,0 t8.5,0 t8.5,0 t8.5,0"/></g>
+    </symbol>
+    <!-- Xô Cafe on the original Xo em kit: Boss (the armchair), Em Ngả, Em Ngơ -->
+    <symbol id="xk-boss" viewBox="0 0 200 200">
+      <path d="M88,46 q-9,-8 0,-16 q9,-8 0,-16 M112,46 q-9,-8 0,-16 q9,-8 0,-16" fill="none" stroke-width="7" stroke-linecap="round" style="stroke: var(--bi, #2B1D16)"/>
+      <path d="M26,100 Q26,84 42,84 L50,84 L50,76 Q50,58 70,58 L130,58 Q150,58 150,76 L150,84 L158,84 Q174,84 174,100 L174,118 Q174,128 164,130 L154,168 Q151,180 138,180 L62,180 Q49,180 46,168 L36,130 Q26,128 26,118 Z" stroke-width="7" stroke-linejoin="round" style="fill: var(--bb, #C8553D); stroke: var(--bi, #2B1D16)"/>
+      <path d="M50,92 L50,130 M150,92 L150,130 M50,130 Q100,142 150,130" fill="none" stroke-width="5" stroke-linecap="round" style="stroke: var(--bi, #2B1D16)"/>
+      <circle cx="82" cy="98" r="14" stroke-width="4.5" style="fill: var(--bw, #F6EEDF); stroke: var(--bi, #2B1D16)"/>
+      <circle cx="88" cy="101" r="6.5" style="fill: var(--bi, #2B1D16)"/>
+      <circle cx="120" cy="102" r="8.5" stroke-width="4" style="fill: var(--bw, #F6EEDF); stroke: var(--bi, #2B1D16)"/>
+      <circle cx="116" cy="103" r="3.8" style="fill: var(--bi, #2B1D16)"/>
+      <path d="M94,118 Q102,124 110,117" fill="none" stroke-width="4.5" stroke-linecap="round" style="stroke: var(--bi, #2B1D16)"/>
+      <path d="M36,194 L164,194" stroke-width="7" stroke-linecap="round" style="stroke: var(--bi, #2B1D16)"/>
+    </symbol>
+    <symbol id="xk-nga" viewBox="0 0 320 240"><ellipse cx="160" cy="226" rx="140" ry="9" fill="rgba(43,29,22,0.14)"/><rect x="48" y="214" width="16" height="12" rx="3" fill="#2B1D16"/><rect x="256" y="214" width="16" height="12" rx="3" fill="#2B1D16"/><rect x="52" y="72" width="216" height="96" rx="32" fill="#C8553D" stroke="#2B1D16" stroke-width="6"/><path d="M118,84 L118,150 M202,84 L202,150" stroke="#2B1D16" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/><rect x="40" y="150" width="240" height="66" rx="24" fill="#C8553D" stroke="#2B1D16" stroke-width="6"/><path d="M116,130 Q128,100 140,130 Z" fill="#E8D5B5" stroke="#2B1D16" stroke-width="4" stroke-linejoin="round"/><path d="M146,130 Q158,100 170,130 Z" fill="#E8D5B5" stroke="#2B1D16" stroke-width="4" stroke-linejoin="round"/><path d="M176,130 Q188,100 200,130 Z" fill="#E8D5B5" stroke="#2B1D16" stroke-width="4" stroke-linejoin="round"/><ellipse cx="160" cy="150" rx="88" ry="32" fill="#F2C14E" stroke="#2B1D16" stroke-width="6"/><path d="M110,164 Q160,178 210,164" fill="none" stroke="#2B1D16" stroke-width="2.5" stroke-dasharray="6 6"/><path d="M172,136 q16,-28 38,-14 q-12,4 -10,18 Z" fill="#E8D5B5" stroke="#2B1D16" stroke-width="4" stroke-linejoin="round"/><path d="M236,156 Q292,136 294,176 Q296,200 276,206" fill="none" stroke="#2B1D16" stroke-width="24" stroke-linecap="round"/><path d="M236,156 Q292,136 294,176 Q296,200 276,206" fill="none" stroke="#F2C14E" stroke-width="14" stroke-linecap="round"/><path d="M266,198 L290,214 L270,220 Z" fill="#C8553D" stroke="#2B1D16" stroke-width="4" stroke-linejoin="round"/><rect x="16" y="118" width="58" height="98" rx="26" fill="#C8553D" stroke="#2B1D16" stroke-width="6"/><rect x="246" y="118" width="58" height="98" rx="26" fill="#C8553D" stroke="#2B1D16" stroke-width="6"/><path d="M246,150 Q280,140 286,170" fill="none" stroke="#2B1D16" stroke-width="24" stroke-linecap="round"/><path d="M246,150 Q280,140 286,170" fill="none" stroke="#F2C14E" stroke-width="14" stroke-linecap="round"/><path d="M58,86 q-6,-26 10,-32 q6,16 4,32 Z" fill="#E8D5B5" stroke="#2B1D16" stroke-width="4" stroke-linejoin="round"/><path d="M90,84 q2,-26 18,-26 q0,16 -6,30 Z" fill="#E8D5B5" stroke="#2B1D16" stroke-width="4" stroke-linejoin="round"/><circle cx="78" cy="116" r="42" fill="#F2C14E" stroke="#2B1D16" stroke-width="6"/><ellipse cx="50" cy="130" rx="26" ry="19" fill="#F2C14E" stroke="#2B1D16" stroke-width="6"/><circle cx="40" cy="126" r="3" fill="#2B1D16"/><circle cx="52" cy="124" r="3" fill="#2B1D16"/><path d="M64,110 q8,7 16,0 M92,106 q8,7 16,0" fill="none" stroke="#2B1D16" stroke-width="4.5" stroke-linecap="round"/><ellipse cx="98" cy="126" rx="8" ry="5" fill="#EBA08C"/><path d="M58,142 q6,4 12,0" fill="none" stroke="#2B1D16" stroke-width="4" stroke-linecap="round"/><text x="122" y="70" font-family="Patrick Hand, cursive" font-size="26" fill="#2B1D16">z</text><text x="146" y="46" font-family="Patrick Hand, cursive" font-size="34" fill="#2B1D16">z</text><text x="176" y="20" font-family="Patrick Hand, cursive" font-size="42" fill="#2B1D16">z</text></symbol>
+    <symbol id="xk-ngo" viewBox="0 0 260 300"><ellipse cx="130" cy="288" rx="86" ry="9" fill="rgba(43,29,22,0.14)"/><path d="M176,246 Q236,256 232,206 Q230,180 248,172" fill="none" stroke="#2B1D16" stroke-width="24" stroke-linecap="round"/><path d="M176,246 Q236,256 232,206 Q230,180 248,172" fill="none" stroke="#5E7A4A" stroke-width="14" stroke-linecap="round"/><path d="M240,178 L256,156 L258,182 Z" fill="#C8553D" stroke="#2B1D16" stroke-width="4" stroke-linejoin="round"/><ellipse cx="102" cy="276" rx="28" ry="13" fill="#5E7A4A" stroke="#2B1D16" stroke-width="5"/><ellipse cx="160" cy="276" rx="28" ry="13" fill="#5E7A4A" stroke="#2B1D16" stroke-width="5"/><path d="M130,128 C70,128 58,204 70,250 Q80,282 130,282 Q180,282 190,250 C202,204 190,128 130,128 Z" fill="#5E7A4A" stroke="#2B1D16" stroke-width="6"/><ellipse cx="130" cy="228" rx="40" ry="46" fill="#E8D5B5" stroke="#2B1D16" stroke-width="4"/><path d="M130,186 L130,270" stroke="#2B1D16" stroke-width="2.5" stroke-dasharray="6 6"/><path d="M124,196 L136,196" stroke="#2B1D16" stroke-width="2"/><path d="M124,214 L136,214" stroke="#2B1D16" stroke-width="2"/><path d="M124,232 L136,232" stroke="#2B1D16" stroke-width="2"/><path d="M124,250 L136,250" stroke="#2B1D16" stroke-width="2"/><path d="M80,200 Q54,208 58,232" fill="none" stroke="#2B1D16" stroke-width="22" stroke-linecap="round"/><path d="M80,200 Q54,208 58,232" fill="none" stroke="#5E7A4A" stroke-width="13" stroke-linecap="round"/><path d="M180,200 Q206,204 208,228" fill="none" stroke="#2B1D16" stroke-width="22" stroke-linecap="round"/><path d="M180,200 Q206,204 208,228" fill="none" stroke="#5E7A4A" stroke-width="13" stroke-linecap="round"/><path d="M86,70 q-14,-40 6,-50 q8,24 16,44 Z" fill="#E8D5B5" stroke="#2B1D16" stroke-width="4" stroke-linejoin="round"/><path d="M172,66 q12,-40 -8,-50 q-6,24 -16,44 Z" fill="#E8D5B5" stroke="#2B1D16" stroke-width="4" stroke-linejoin="round"/><g transform="rotate(16 168 30)"><path d="M152,14 L184,14 L179,44 Q178,48 174,48 L162,48 Q158,48 157,44 Z" fill="#F6EEDF" stroke="#2B1D16" stroke-width="3.5" stroke-linejoin="round"/><rect x="155" y="26" width="26" height="8" fill="#C8553D"/><path d="M184,20 q10,2 8,12 q-2,6 -10,6" fill="none" stroke="#2B1D16" stroke-width="3.5"/><path d="M166,8 q-5,-5 0,-10" fill="none" stroke="#2B1D16" stroke-width="3" stroke-linecap="round"/></g><ellipse cx="62" cy="96" rx="16" ry="9" fill="#86A266" stroke="#2B1D16" stroke-width="4" transform="rotate(-30 62 96)"/><ellipse cx="198" cy="100" rx="16" ry="9" fill="#86A266" stroke="#2B1D16" stroke-width="4" transform="rotate(30 198 100)"/><ellipse cx="130" cy="112" rx="72" ry="60" fill="#5E7A4A" stroke="#2B1D16" stroke-width="6"/><circle cx="92" cy="74" r="4" fill="#86A266"/><circle cx="170" cy="76" r="4" fill="#86A266"/><circle cx="80" cy="136" r="4" fill="#86A266"/><circle cx="184" cy="138" r="4" fill="#86A266"/><circle cx="104" cy="104" r="23" fill="#F6EEDF" stroke="#2B1D16" stroke-width="4.5"/><circle cx="112" cy="110" r="9.5" fill="#2B1D16"/><circle cx="115" cy="106" r="3" fill="#F6EEDF"/><circle cx="160" cy="108" r="12" fill="#F6EEDF" stroke="#2B1D16" stroke-width="4"/><circle cx="155" cy="111" r="5" fill="#2B1D16"/><circle cx="124" cy="130" r="3" fill="#2B1D16"/><circle cx="138" cy="130" r="3" fill="#2B1D16"/><path d="M108,142 Q132,160 158,140" fill="none" stroke="#2B1D16" stroke-width="5" stroke-linecap="round"/><rect x="118" y="146" width="9" height="9" rx="2" fill="#F6EEDF" stroke="#2B1D16" stroke-width="2.5"/><path d="M136,150 q1,22 14,19 q9,-4 3,-22 Z" fill="#C8553D" stroke="#2B1D16" stroke-width="3.5" stroke-linejoin="round"/><text x="212" y="68" font-family="Patrick Hand, cursive" font-size="48" fill="#C8553D">?</text></symbol>
+  </defs>
+</svg>
+
+<header class="wrap head">
+  <div class="eyebrow">Đổi tên Xofa · 93 Marina, Ecopark · 4 ý tưởng</div>
+  <h1><span class="a">Xô Êm</span><span class="or">,</span> <span class="b">Xô Ngơ</span><span class="or">,</span> <span class="c">Mê Lâu</span> <span class="or">hay</span> <span class="d">Xô Cafe</span>?</h1>
+  <p class="lead">Bốn phương án. Ba bộ đầu dựng riêng từ nghĩa của từng tên: “êm” thành một quán yên và mềm, “ngơ” thành một quán lơ mơ và vui, “mê lâu” (đọc lên như chữ “mellow” tiếng Anh) thành một quán dịu, nói hai thứ tiếng. Bộ thứ tư, “Xô Cafe”, giữ nguyên bộ nhận diện gốc trong kho: Boss, Em Ngả, Em Ngơ, màu Đất Nung, các màn hình web và Zalo, chỉ đổi chữ trên logo. Phần so sánh đặt bốn phương án cạnh nhau và đưa ra đề xuất.</p>
+</header>
+
+<nav class="rail" aria-label="Chọn phần">
+  <div class="wrap tabs" role="tablist">
+    <button class="tab" role="tab" id="t-so-sanh" aria-controls="so-sanh" data-view="so-sanh">So sánh &amp; đề xuất</button>
+    <button class="tab" role="tab" id="t-xo-em" aria-controls="xo-em" data-view="xo-em"><span class="dot" style="background:var(--em-dem)"></span>A · Xô Êm</button>
+    <button class="tab" role="tab" id="t-xo-ngo" aria-controls="xo-ngo" data-view="xo-ngo"><span class="dot" style="background:var(--ngo-xanh);box-shadow:2px 2px 0 var(--ngo-hong)"></span>B · Xô Ngơ</button>
+    <button class="tab" role="tab" id="t-me-lau" aria-controls="me-lau" data-view="me-lau"><span class="dot" style="background:linear-gradient(#5B2D4E,#F3C27A)"></span>C · Mê Lâu</button>
+    <button class="tab" role="tab" id="t-xo-cafe" aria-controls="xo-cafe" data-view="xo-cafe"><span class="dot" style="background:#C8553D;box-shadow:inset 0 0 0 2px #F2C14E"></span>D · Xô Cafe</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- =====================================================================
+     SO SÁNH
+     ===================================================================== -->
+<div id="so-sanh" class="cmp" role="tabpanel" aria-labelledby="t-so-sanh">
+
+  <section>
+    <div class="duel">
+      <div class="cmp-card duel-card">
+        <div class="duel-top em">
+          <svg class="em-wm" viewBox="0 0 326 106" role="img" aria-label="Xô Êm" style="--wm-ink:#F2ECE2;--wm-dome:#E3A94A"><use href="#em-wm"/></svg>
+          <div class="tagl">Ngồi xuống. Êm rồi.</div>
+        </div>
+        <div class="duel-body">
+          <div class="duel-row">
+            <div><h3>A · Một chỗ êm</h3><p>Quán là chỗ đáp mềm sau một ngày dài. Dấu mũ bo tròn như mặt gối.</p></div>
+            <div class="score-big"><span data-total="a">–</span><small> / 100</small></div>
+          </div>
+          <div class="strip" aria-label="Bảng màu Xô Êm"><i style="background:#F2ECE2"></i><i style="background:#243047"></i><i style="background:#C5D3D6"></i><i style="background:#E3A94A"></i><i style="background:#E6C2B4"></i></div>
+          <ul class="pm">
+            <li class="plus">Hợp người ngồi lâu và cả gia đình; giọng nhỏ nhẹ, ai cũng thấy dễ chịu</li>
+            <li class="plus">Gõ không dấu ra “xoem”, giữ được @xoem.ecopark</li>
+            <li class="minus">Hiền, cần làm kỹ ghế, đèn, nhạc thì mới thấy khác</li>
+          </ul>
+          <button class="link-btn" data-go="xo-em">Xem bộ Xô Êm</button>
+        </div>
+      </div>
+      <div class="cmp-card duel-card">
+        <div class="duel-top ngo">
+          <svg class="clouds" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;fill:#FBF6EC;opacity:.9"><use href="#cloud" x="250" y="14" width="96" height="48"/><use href="#cloud" x="318" y="130" width="70" height="35"/></svg>
+          <span class="ngo-wm" role="img" aria-label="Xô Ngơ"><span style="--r:-7deg;--y:.02em">x</span><span style="--r:5deg;--y:-.05em">ô</span><span class="gap"></span><span style="--r:-3deg;--y:.03em">n</span><span style="--r:6deg;--y:-.01em">g</span><span class="eye" style="--r:-6deg;--y:-.05em"><svg viewBox="0 0 92 92" aria-hidden="true"><use href="#ngo-eye"/></svg></span></span>
+          <div class="tagl">Cho phép mình ngơ.</div>
+        </div>
+        <div class="duel-body">
+          <div class="duel-row">
+            <div><h3>B · Cho phép mình ngơ</h3><p>Nơi được thả trôi đầu óc. Chữ ơ thành con mắt, màu in lệch.</p></div>
+            <div class="score-big"><span data-total="b">–</span><small> / 100</small></div>
+          </div>
+          <div class="strip" aria-label="Bảng màu Xô Ngơ"><i style="background:#FBF6EC"></i><i style="background:#1F1B3B"></i><i style="background:#4C7CF0"></i><i style="background:#FF6B8B"></i><i style="background:#FFD447"></i></div>
+          <ul class="pm">
+            <li class="plus">Nhìn một lần là nhớ, rất dễ lan trên mạng xã hội</li>
+            <li class="minus">Giọng đùa cần người viết giỏi; trò đùa cũ đi rất nhanh</li>
+            <li class="minus">“xongo” dễ đọc thành “xô ngô”, “xó ngõ”; “ngơ” còn gợi “làm ngơ”</li>
+          </ul>
+          <button class="link-btn" data-go="xo-ngo">Xem bộ Xô Ngơ</button>
+        </div>
+      </div>
+      <div class="cmp-card duel-card">
+        <div class="duel-top ml ml-dusk">
+          <span class="ml-wm" role="img" aria-label="Mê Lâu, đọc như mellow"><span class="vi">mê lâu</span><span class="en"><svg viewBox="0 0 40 26" aria-hidden="true"><use href="#ml-approx"/></svg>mellow</span></span>
+          <div class="tagl">Ghé một lần, mê lâu.</div>
+        </div>
+        <div class="duel-body">
+          <div class="duel-row">
+            <div><h3>C · Mê Lâu ≈ mellow</h3><p>Tên mình đề xuất. Đọc lên gần như “mellow”: dịu, thư thả, muốn ngồi thêm.</p></div>
+            <div class="score-big"><span data-total="c">–</span><small> / 100</small></div>
+          </div>
+          <div class="strip" aria-label="Bảng màu Mê Lâu"><i style="background:#F7ECDF"></i><i style="background:#3B2420"></i><i style="background:#F3C27A"></i><i style="background:#EE9B7E"></i><i style="background:#5B2D4E"></i></div>
+          <ul class="pm">
+            <li class="plus">Nghĩa hay ở cả tiếng Việt lẫn tiếng Anh</li>
+            <li class="plus">Mỗi câu chữ là một cặp Việt ≈ Anh: dễ nhớ, dễ chia sẻ</li>
+            <li class="minus">“Mellow” đã có quán ở nơi khác dùng; cần tra trùng tên</li>
+          </ul>
+          <button class="link-btn" data-go="me-lau">Xem bộ Mê Lâu</button>
+        </div>
+      </div>
+      <div class="cmp-card duel-card">
+        <div class="duel-top xk">
+          <svg class="xk-duel-nga" viewBox="0 0 320 240" aria-hidden="true"><use href="#xk-nga"/></svg>
+          <div class="xk-lockup" role="img" aria-label="Logo Xô Cafe"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#xk-boss"/></svg><b>xô cafe</b></div>
+          <div class="tagl">Ghé vào. Ngồi xuống. Có em lo.</div>
+        </div>
+        <div class="duel-body">
+          <div class="duel-row">
+            <div><h3>D · Xô Cafe với bộ gốc</h3><p>Giữ ba linh vật Boss, Em Ngả, Em Ngơ, màu Đất Nung và các màn hình web, Zalo đã làm; chỉ đổi chữ trên logo thành “xô cafe”.</p></div>
+            <div class="score-big"><span data-total="d">–</span><small> / 100</small></div>
+          </div>
+          <div class="strip" aria-label="Bảng màu Xô Cafe"><i style="background:#C8553D"></i><i style="background:#F6EEDF"></i><i style="background:#2B1D16"></i><i style="background:#F2C14E"></i><i style="background:#5E7A4A"></i><i style="background:#E8D5B5"></i></div>
+          <ul class="pm">
+            <li class="plus">Dùng lại mọi thứ đã làm: cẩm nang, web, ứng dụng Zalo, mô hình 3D</li>
+            <li class="plus">Ba linh vật làm quán khác biệt và dễ lên mạng xã hội</li>
+            <li class="minus">Nghe lần đầu vẫn có người nghĩ tới cái xô; gõ “xocafe” còn ra “xó cafe”</li>
+          </ul>
+          <button class="link-btn" data-go="xo-cafe">Xem bộ Xô Cafe</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="verdict">
+      <div>
+        <div class="eyebrow">Đề xuất</div>
+        <h2>Chọn <span class="c">Mê Lâu</span>.</h2>
+        <p class="runner">90 điểm ở cả bốn bộ trọng số. Xô Cafe về nhì ở ba bộ; Xô Êm về nhì khi ưu tiên khách ngồi lâu.</p>
+        <div class="why">
+          <div><b>1</b><p>Nghĩa đẹp ở cả hai thứ tiếng. Người Việt nghe “mê lâu”, người nước ngoài nghe “mellow”, và cả hai cùng một cảm giác: dịu, thư thả, muốn ngồi thêm.</p></div>
+          <div><b>2</b><p>Không có điểm yếu lớn. Mê Lâu được 4 hoặc 5 ở cả 8 tiêu chí. Xô Êm thua ở tiếng Anh và độ khác biệt, Xô Ngơ và Xô Cafe thua ở cách gõ và cách hiểu.</p></div>
+          <div><b>3</b><p>Tiếng Anh là phần cộng thêm, không phải lý do duy nhất. Bỏ hẳn tiêu chí tiếng Anh, Mê Lâu vẫn đứng đầu (88, Xô Cafe 83, Xô Êm 81, Xô Ngơ 68).</p></div>
+        </div>
+      </div>
+      <div class="side">
+        <h3>Điểm yếu của <span class="c">Mê Lâu</span></h3>
+        <p>Chữ “Mellow” đã có quán ở nơi khác dùng, cần tra trùng tên trước khi in. “Mê” cũng có trong “hôn mê”, có thể bị đùa. Câu tiếng Anh phải có người viết chuẩn, sai sẽ lộ ngay.</p>
+        <h3>Khi nào vẫn chọn <span class="em">Xô Êm</span></h3>
+        <p>Khi khách gần như toàn người Việt và bạn muốn giữ tài khoản @xoem.ecopark đã dự định. Xô Ngơ không đứng đầu ở bộ trọng số nào.</p>
+        <h3>Khi nào chọn <span class="d">Xô Cafe</span></h3>
+        <p>Khi muốn giữ trọn bộ nhận diện đã làm (ba linh vật, màu Đất Nung, web, Zalo, mô hình 3D) và chỉ đổi chữ trên logo. Chấp nhận việc nghe lần đầu vẫn có người nghĩ tới cái xô. Lưu ý: ba linh vật gắn được với tên nào cũng được, kể cả Mê Lâu.</p>
+        <p>Chọn bộ nào thì giữ bộ đó cho nhất quán, đừng trộn.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Bốn chiến lược</div><h2>Đặt cạnh nhau</h2></div>
+    <div class="cmp-card tbl-wrap">
+      <table class="strat">
+        <thead><tr><th scope="col">Khía cạnh</th><th scope="col">A · Xô Êm</th><th scope="col">B · Xô Ngơ</th><th scope="col">C · Mê Lâu</th><th scope="col">D · Xô Cafe</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Từ nghĩa của tên</th><td class="em"><span class="mk" style="background:#243047"></span>êm ái, êm đềm, êm tai</td><td><span class="mk" style="background:#4C7CF0"></span>ngơ ngẩn, lơ đãng, ngây ngô</td><td><span class="mk" style="background:#5B2D4E"></span>mê lâu (say mê, ở lại lâu) ≈ mellow (dịu, thư thả)</td><td><span class="mk" style="background:#C8553D"></span>Tên riêng “Xô” (gọi tắt của Xofa), giữ bộ nhận diện gốc</td></tr>
+          <tr><th scope="row">Ý tưởng</th><td class="em">Một chỗ êm: chỗ đáp mềm sau ngày dài</td><td>Cho phép mình ngơ: chỗ thả trôi đầu óc</td><td>Hai thứ tiếng, một cảm giác: dịu và muốn ở lại</td><td>Ghé vào. Ngồi xuống. Có em lo: ba em linh vật lo cho khách</td></tr>
+          <tr><th scope="row">Dấu hiệu nhận biết</th><td class="em">Dấu mũ bo tròn như mặt gối, lặp ở cửa vòm, thực đơn, ly</td><td>Chữ ơ thành con mắt nhìn mây; màu in lệch khỏi nét</td><td>Dấu ≈ vẽ thành hai làn sóng dưới mặt trời lúc hoàng hôn</td><td>Boss (chiếc ghế biết nói) trên logo; Em Ngả, Em Ngơ đi kèm</td></tr>
+          <tr><th scope="row">Cảm giác</th><td class="em">Yên, ấm, chậm. Màu đêm và ánh đèn vàng</td><td>Vui, lơ mơ, bất ngờ. Màu trời và kẹo</td><td>Ấm, dịu, hơi lãng mạn. Màu giờ hoàng hôn</td><td>Chậm, mềm, thân. Đất Nung, Kem Sữa, Vàng Bơ, Rêu Sồi</td></tr>
+          <tr><th scope="row">Khách hợp nhất</th><td class="em">Người ngồi lâu: làm việc, đọc sách, gia đình, hẹn hò</td><td>Người trẻ, nhóm bạn, khách ghé chụp ảnh</td><td>Người ngồi lâu, cặp đôi, gia đình, khách nước ngoài trong khu</td><td>Gia đình có con nhỏ, khách quen, người thích linh vật</td></tr>
+          <tr><th scope="row">Kênh mạnh nhất</th><td class="em">Google Maps, đánh giá chỗ ngồi, truyền miệng</td><td>TikTok, Instagram, Facebook</td><td>Instagram, Google Maps (song ngữ), Facebook</td><td>Zalo (gọi món, tích điểm), Facebook, TikTok với linh vật</td></tr>
+          <tr><th scope="row">Không gian phải làm theo</th><td class="em">Ghế nệm sâu, đèn vàng ấm, nhạc vặn nhỏ, cửa vòm</td><td>Ghế lười, tường màu trời, góc chụp ảnh, tường sticker</td><td>Ghế sâu, đèn vàng, cửa sổ tròn, “giờ mellow” lúc chiều xuống</td><td>Sofa đỏ đất nung, góc ngồi theo từng em, mã QR trên bàn</td></tr>
+          <tr><th scope="row">Việc phải duy trì</th><td class="em">Giữ ghế, đèn, âm thanh đúng chuẩn; bài đăng ít mà đều</td><td>Ra nội dung vui mỗi tuần; trò đùa cũ đi rất nhanh</td><td>Viết mọi câu thành cặp Việt ≈ Anh cho chuẩn</td><td>Giữ giọng “em” nhất quán; dùng lại web, Zalo, 3D đã có</td></tr>
+          <tr><th scope="row">Rủi ro lớn nhất</th><td class="em">Hiền quá thì lẫn với quán khác</td><td>Bị hiểu là “làm ngơ” khách; khó gõ, khó tìm</td><td>Có thể trùng tên “Mellow” ở nơi khác; “mê” có thể bị đùa thành “hôn mê”</td><td>Nghe lần đầu vẫn gợi cái xô; khó tìm nếu không kèm Ecopark</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Bảng điểm</div><h2>Chấm bốn tên theo 8 tiêu chí</h2>
+      <p>Có thêm tiêu chí “Nghĩa hiểu được bằng tiếng Anh” theo ưu tiên của bạn, nên Xô Êm và Xô Ngơ thấp hơn bản trước. Theo ưu tiên của bạn (nghĩa + tiếng Anh): Mê Lâu 90, Xô Cafe 78, Xô Êm 72, Xô Ngơ 61. Kéo thanh “mức quan trọng” để thử, tổng điểm tính lại ngay.</p></div>
+    <div class="cmp-card board">
+      <div class="board-top">
+        <div class="presets" role="group" aria-label="Bộ trọng số có sẵn">
+          <button type="button" data-preset="uu-tien" aria-pressed="false">Theo ưu tiên của bạn</button>
+          <button type="button" data-preset="can-bang" aria-pressed="false">Cân bằng</button>
+          <button type="button" data-preset="mxh" aria-pressed="false">Ưu tiên mạng xã hội</button>
+          <button type="button" data-preset="ngoi-lau" aria-pressed="false">Ưu tiên khách ngồi lâu</button>
+        </div>
+        <div class="totals" aria-live="polite">
+          <div class="tot"><span>Xô Êm</span><div class="bar"><i data-bar="a" style="background:#243047;width:0"></i></div><span class="n" data-total="a">–</span></div>
+          <div class="tot"><span>Xô Ngơ</span><div class="bar"><i data-bar="b" style="background:#4C7CF0;width:0"></i></div><span class="n" data-total="b">–</span></div>
+          <div class="tot"><span>Mê Lâu</span><div class="bar"><i data-bar="c" style="background:#5B2D4E;width:0"></i></div><span class="n" data-total="c">–</span></div>
+          <div class="tot"><span>Xô Cafe</span><div class="bar"><i data-bar="d" style="background:#C8553D;width:0"></i></div><span class="n" data-total="d">–</span></div>
+        </div>
+      </div>
+      <div class="crit-scroll"><div class="crit" id="crit"></div></div>
+      <div class="note">Tổng điểm = trung bình điểm từng tiêu chí (thang 5) nhân mức quan trọng, quy về thang 100. Điểm là đánh giá sơ bộ, chưa phải ý kiến khách. Chưa chấm pháp lý vì cả bốn tên đều chưa tra cứu nhãn hiệu.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Thử như khách</div><h2>Khách gõ không dấu sẽ ra gì</h2>
+      <p>Nhiều người tìm quán trên Facebook, Zalo, Google Maps bằng bàn phím tắt dấu. Chuỗi chữ càng ít cách đọc, khách càng ít tìm sai.</p></div>
+    <div class="typing">
+      <div class="cmp-card type-card">
+        <div class="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="#1C1A17" stroke-width="2.4"/><path d="M13 13l5 5" stroke="#1C1A17" stroke-width="2.4" stroke-linecap="round"/></svg><span>xoem</span><span class="caret"></span></div>
+        <div class="reads"><span class="read ok">Xô Êm <small>tên mới</small></span><span class="read ok">Xo em <small>tên trong bộ hiện có</small></span></div>
+        <p class="muted" style="color:var(--muted)">Cả hai cách đọc đều dẫn về quán. Tài khoản @xoem.ecopark và tên miền xoem.vn đang dự định vẫn dùng được.</p>
+      </div>
+      <div class="cmp-card type-card">
+        <div class="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="#1C1A17" stroke-width="2.4"/><path d="M13 13l5 5" stroke="#1C1A17" stroke-width="2.4" stroke-linecap="round"/></svg><span>xongo</span><span class="caret"></span></div>
+        <div class="reads"><span class="read ok">Xô Ngơ <small>tên mới</small></span><span class="read bad">xô ngô <small>xô bắp</small></span><span class="read bad">xó ngõ <small>góc hẻm</small></span></div>
+        <p class="muted" style="color:var(--muted)">Một tên, ba cách đọc. Cần tài khoản và tên miền mới, và biển, bài đăng luôn phải có dấu đủ.</p>
+      </div>
+      <div class="cmp-card type-card">
+        <div class="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="#1C1A17" stroke-width="2.4"/><path d="M13 13l5 5" stroke="#1C1A17" stroke-width="2.4" stroke-linecap="round"/></svg><span>melau</span><span class="caret"></span></div>
+        <div class="reads"><span class="read ok">Mê Lâu <small>tên mới</small></span><span class="read ok">mellow <small>khách nước ngoài gõ</small></span></div>
+        <p class="muted" style="color:var(--muted)">Một cách đọc tiếng Việt, một chữ tiếng Anh cùng nghĩa. Cần tài khoản mới, ví dụ @melau.ecopark.</p>
+      </div>
+      <div class="cmp-card type-card">
+        <div class="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="#1C1A17" stroke-width="2.4"/><path d="M13 13l5 5" stroke="#1C1A17" stroke-width="2.4" stroke-linecap="round"/></svg><span>xocafe</span><span class="caret"></span></div>
+        <div class="reads"><span class="read ok">Xô Cafe <small>tên mới</small></span><span class="read bad">xó cafe <small>góc khuất</small></span></div>
+        <p class="muted" style="color:var(--muted)">Tìm phải kèm “Ecopark”. Cần tài khoản mới, ví dụ @xocafe.ecopark.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Trước khi chốt</div><h2>Bốn việc nên làm trong tuần này</h2></div>
+    <div class="cmp-card todo">
+      <div><b>1</b><div><h3>Tra cứu nhãn hiệu</h3><p>Tìm “Mê Lâu”, “Mellow”, “Xô Êm”, “Xô Ngơ” và “Xô Cafe” trên thư viện số của Cục Sở hữu trí tuệ, nhóm 43 (dịch vụ quán cà phê).</p></div></div>
+      <div><b>2</b><div><h3>Giữ chỗ tên trên mạng</h3><p>Kiểm tra trang Facebook, Zalo OA, TikTok, Instagram và tên miền còn trống, giữ chỗ ngay khi chốt.</p></div></div>
+      <div><b>3</b><div><h3>Cho 10 khách quen xem cả bốn</h3><p>Đưa bốn trang hero, có cả khách nước ngoài, hỏi “muốn ghé quán nào hơn, vì sao”, rồi nhờ gõ thử để tìm quán.</p></div></div>
+      <div><b>4</b><div><h3>Thử nhỏ trước khi in nhiều</h3><p>In logo lên ly và tem 3 cm: xem dấu mũ êm, mắt ơ, dấu ≈ và nét thanh của chữ Mê Lâu còn rõ không, lớp màu lệch có bị xưởng in “sửa” mất không.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <p style="color:var(--muted);font-size:14.5px;max-width:80ch">Ba bộ A, B, C không dùng lại Boss, Em Ngả, Em Ngơ và màu Đất Nung của bộ Xo em hiện có; bộ D dùng nguyên bộ gốc. Ba linh vật gắn được với tên nào cũng được: Em Ngả hợp tinh thần Xô Êm và Mê Lâu, Em Ngơ hợp Xô Ngơ, và các mô hình 3D đã dựng vẫn dùng được.</p>
+  </section>
+</div>
+
+<!-- =====================================================================
+     A · XÔ ÊM
+     ===================================================================== -->
+<div id="xo-em" class="b-em" role="tabpanel" aria-labelledby="t-xo-em" hidden>
+
+  <section>
+    <div class="em-hero">
+      <div class="em-hero-text">
+        <div class="eyebrow">Phương án A · Ý tưởng “Một chỗ êm”</div>
+        <svg class="em-wm" viewBox="0 0 326 106" role="img" aria-label="Xô Êm" style="--wm-ink:#F2ECE2;--wm-dome:#E3A94A"><use href="#em-wm"/></svg>
+        <p class="em-slogan">Ngồi xuống. Êm rồi.</p>
+      </div>
+      <div class="em-hero-mark">
+        <svg viewBox="0 0 120 120" role="img" aria-label="Biểu tượng Xô Êm: chữ ô trong chiếc gối" style="--mk-fill:#F2ECE2;--mk-ink:#243047;--mk-dome:#C98420"><use href="#em-mark"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Từ nghĩa đến hình</div><h2>“Êm” là thứ quán bán</h2></div>
+    <div class="grid3">
+      <div class="em-card meaning"><div class="k">Nghĩa</div><div class="em-meaning-title">êm</div><p>Êm ái, êm đềm, êm tai, êm ru. Cảm giác lưng vừa chạm nệm và tiếng ồn lùi ra xa.</p></div>
+      <div class="em-card meaning"><div class="k">Ý tưởng</div><div class="em-meaning-title">Một chỗ êm</div><p>Quán là chỗ đáp mềm sau một ngày dài. Mọi thứ khách chạm vào đều phải êm: ghế, ánh đèn, tiếng nhạc, cả câu chữ.</p></div>
+      <div class="em-card meaning"><div class="k">Dấu hiệu</div><div class="em-meaning-title">Dấu mũ êm</div><p>Hai dấu mũ trong “Xô Êm” được bo tròn như mặt gối. Đường cong ấy lặp lại ở cửa vòm, khay thực đơn, đường may trên ly.</p></div>
+    </div>
+    <div class="em-card morph">
+      <svg viewBox="0 0 460 120" role="img" aria-label="Dấu mũ nhọn được bo dần thành vòm mềm">
+        <g fill="none" stroke-linecap="round">
+          <g transform="translate(60 0)"><circle cx="0" cy="80" r="20" stroke="#243047" stroke-width="10"/><path d="M-17,46 L0,26 L17,46" stroke="#243047" stroke-width="8" stroke-linejoin="miter"/></g>
+          <g transform="translate(230 0)"><circle cx="0" cy="80" r="20" stroke="#243047" stroke-width="10"/><path d="M-17,46 Q0,18 17,46" stroke="#243047" stroke-width="9" stroke-linejoin="round"/></g>
+          <g transform="translate(400 0)"><circle cx="0" cy="80" r="20" stroke="#243047" stroke-width="10"/><path d="M-19,48 Q0,14 19,48" stroke="#C98420" stroke-width="11"/></g>
+          <path d="M112,72 H170 M162,64 L170,72 L162,80" stroke="#9AA9AE" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M282,72 H340 M332,64 L340,72 L332,80" stroke="#9AA9AE" stroke-width="3" stroke-linejoin="round"/>
+        </g>
+        <g font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#5A6577" text-anchor="middle"><text x="60" y="116">dấu mũ</text><text x="230" y="116">bo góc</text><text x="400" y="116">dấu mũ êm</text></g>
+      </svg>
+      <p>Dấu mũ thường nhọn như mái nhà. Ở Xô Êm, nó được bo cho tới khi giống mặt chiếc gối vừa có người ngồi. Chỉ một chi tiết nhỏ, nhưng là thứ không quán nào khác có.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Logo</div><h2>Chữ tròn nét, không góc nhọn</h2>
+      <p>Chữ vẽ bằng một nét tròn đều, đầu nét bo tròn. Chữ x là hai nét cong tựa vào nhau. Màu Mật Đèn chỉ dành cho hai dấu mũ.</p></div>
+    <div class="logos">
+      <div class="tile wide" style="background:#FBF8F3;border-radius:24px"><span class="tile-label">Chữ · nền Kem Gối</span>
+        <svg class="em-wm" viewBox="0 0 326 106" role="img" aria-label="Xô Êm" style="max-width:none;width:78cqi;--wm-ink:#243047;--wm-dome:#C98420"><use href="#em-wm"/></svg></div>
+      <div class="tile" style="background:#C5D3D6;border-radius:24px"><span class="tile-label">Biểu tượng</span>
+        <svg viewBox="0 0 120 120" role="img" aria-label="Biểu tượng Xô Êm" style="width:56cqi;max-width:200px"><use href="#em-mark"/></svg></div>
+      <div class="tile" style="background:#E6C2B4;border-radius:24px"><span class="tile-label">Con dấu</span>
+        <svg viewBox="0 0 200 200" role="img" aria-label="Con dấu Xô Êm" style="width:70cqi;max-width:240px">
+          <defs><path id="sealPath" d="M100,100 m-68,0 a68,68 0 1 1 136,0 a68,68 0 1 1 -136,0"/></defs>
+          <circle cx="100" cy="100" r="94" fill="#243047"/>
+          <text font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="500" fill="#F2ECE2" letter-spacing="2"><textPath href="#sealPath" textLength="420" lengthAdjust="spacing">XÔ ÊM · CÀ PHÊ · 93 MARINA · ECOPARK ·</textPath></text>
+          <use href="#em-mark" x="62" y="60" width="76" height="76" style="--mk-fill:#F2ECE2;--mk-ink:#243047;--mk-dome:#C98420"/>
+        </svg></div>
+      <div class="tile wide" style="background:#243047;color:#F2ECE2;border-radius:24px"><span class="tile-label">Ngang · nền Xanh Đêm</span>
+        <div class="em-lockup">
+          <svg class="mk" viewBox="0 0 120 120" aria-hidden="true" style="--mk-fill:#E6C2B4;--mk-ink:#243047;--mk-dome:#243047"><use href="#em-mark"/></svg>
+          <div class="txt"><svg viewBox="0 0 326 106" role="img" aria-label="Xô Êm" style="--wm-ink:#F2ECE2;--wm-dome:#E3A94A"><use href="#em-wm"/></svg></div>
+        </div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Màu &amp; chữ</div><h2>Chiều muộn, đèn vàng</h2>
+      <p>Màu của một buổi tối yên: trời xanh sẫm, sương nhạt, gối hồng phấn và một ngọn đèn. Tỉ lệ gợi ý: Kem 50%, Xanh Đêm 30%, Sương và Hồng 15%, Mật Đèn 5%.</p></div>
+    <div class="swatches">
+      <div class="sw" style="background:#F2ECE2;border-radius:20px;box-shadow:inset 0 0 0 1.5px #E0D6C7"><b>Kem Gối</b><span>Nền, giấy, tường</span><code>#F2ECE2</code></div>
+      <div class="sw" style="background:#243047;color:#F2ECE2;border-radius:20px"><b>Xanh Đêm</b><span>Chữ, mặt tiền, ly</span><code>#243047</code></div>
+      <div class="sw" style="background:#C5D3D6;border-radius:20px"><b>Sương Sớm</b><span>Nền phụ, vải ghế</span><code>#C5D3D6</code></div>
+      <div class="sw" style="background:#E3A94A;border-radius:20px"><b>Mật Đèn</b><span>Dấu mũ, ánh đèn. Dùng ít</span><code>#E3A94A</code></div>
+      <div class="sw" style="background:#E6C2B4;border-radius:20px"><b>Hồng Gối</b><span>Gối, cửa, sticker</span><code>#E6C2B4</code></div>
+    </div>
+    <div class="type-row">
+      <div class="em-card spec"><div class="k">Tiêu đề · Fraunces, trục Soft = 100</div>
+        <div class="disp" style="font-size:clamp(34px,4.6vw,52px);line-height:1.05;font-weight:500">Ngồi xuống. Êm rồi.</div>
+        <p style="font-weight:300;color:#4E5A6C">Phông có trục độ mềm. Đặt ở mức mềm nhất, chân chữ bo tròn như mép nệm.</p></div>
+      <div class="em-card spec"><div class="k">Nội dung · Be Vietnam Pro Light</div>
+        <p style="font-weight:300;font-size:18px;line-height:1.6">Cà phê phin nhỏ giọt chậm, sữa vừa đủ ngọt. Ghế nệm sâu, đèn vàng ấm, nhạc vặn nhỏ.</p>
+        <p style="font-weight:300;color:#4E5A6C;font-size:14.5px">Không viết hoa cả câu, không dấu chấm than.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Lên đồ thật</div><h2>Mặt tiền, ly, thực đơn, bài đăng</h2></div>
+    <div class="apps">
+      <div class="em-card app span4"><div class="cap">Mặt tiền · 93 Marina</div>
+        <svg class="art" viewBox="0 0 600 420" role="img" aria-label="Mặt tiền quán Xô Êm: mái vòm, cửa sổ vòm sáng đèn vàng">
+          <defs>
+            <clipPath id="emStoreClip"><rect width="600" height="420" rx="18"/></clipPath>
+            <radialGradient id="emGlow" cx="50%" cy="72%" r="72%"><stop offset="0" stop-color="#F9DDA2"/><stop offset="1" stop-color="#E3A94A"/></radialGradient>
+          </defs>
+          <g clip-path="url(#emStoreClip)">
+            <rect width="600" height="420" fill="#C5D3D6"/>
+            <circle cx="530" cy="56" r="16" fill="#F2ECE2" opacity=".85"/>
+            <path d="M64,400 V112 Q300,44 536,112 V400 Z" fill="#243047"/>
+            <use href="#em-wm" x="205" y="96" width="190" height="62" style="--wm-ink:#F2ECE2;--wm-dome:#E3A94A"/>
+            <path d="M96,396 V276 A80,80 0 0 1 256,276 V396 Z" fill="url(#emGlow)"/>
+            <circle cx="228" cy="304" r="24" fill="#FFF3D6" opacity=".55"/>
+            <path d="M228,300 V396" stroke="#2B3A57" stroke-width="3"/>
+            <path d="M214,300 L242,300 L236,282 L220,282 Z" fill="#2B3A57"/>
+            <rect x="122" y="318" width="68" height="52" rx="20" fill="#2B3A57"/>
+            <rect x="110" y="340" width="22" height="46" rx="11" fill="#2B3A57"/>
+            <rect x="180" y="340" width="22" height="46" rx="11" fill="#2B3A57"/>
+            <rect x="122" y="358" width="68" height="26" rx="9" fill="#33446A"/>
+            <path d="M176,196 V396" stroke="#243047" stroke-width="4"/>
+            <rect x="88" y="390" width="176" height="10" rx="5" fill="#1B2436"/>
+            <path d="M372,400 V300 A50,50 0 0 1 472,300 V400 Z" fill="#E6C2B4"/>
+            <path d="M398,332 V306 A24,24 0 0 1 446,306 V332 Z" fill="url(#emGlow)"/>
+            <circle cx="458" cy="356" r="4.5" fill="#243047"/>
+            <text x="422" y="372" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10" fill="#243047" letter-spacing="1">07:00–23:00</text>
+            <circle cx="356" cy="300" r="14" fill="#E3A94A" opacity=".25"/><circle cx="356" cy="300" r="5" fill="#F4C978"/>
+            <path d="M536,214 H524" stroke="#F2ECE2" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="500" cy="214" r="24" fill="#F2ECE2"/>
+            <use href="#em-mark" x="482" y="196" width="36" height="36"/>
+            <rect y="400" width="600" height="20" fill="#AFC0C4"/>
+          </g>
+        </svg></div>
+      <div class="em-card app span2"><div class="cap">Ly giấy 12 oz</div>
+        <svg class="art" viewBox="0 0 260 330" role="img" aria-label="Ly giấy Xô Êm">
+          <ellipse cx="130" cy="318" rx="76" ry="7" fill="rgba(36,48,71,.12)"/>
+          <path d="M52,62 L208,62 L190,304 Q189,312 181,312 L79,312 Q71,312 70,304 Z" fill="#FFFDF8"/>
+          <path d="M150,62 L208,62 L190,304 Q189,312 181,312 L160,312 Z" fill="#EFE8DC" opacity=".6"/>
+          <use href="#em-mark" x="105" y="84" width="50" height="50"/>
+          <path d="M59,152 L201,152 L194,244 L66,244 Z" fill="#243047"/>
+          <use href="#em-wm" x="80" y="166" width="100" height="33" style="--wm-ink:#F2ECE2;--wm-dome:#E3A94A"/>
+          <g fill="none" stroke="#E3A94A" stroke-width="3" stroke-linecap="round"><path d="M74,228 q8,-10 16,0 q8,-10 16,0 q8,-10 16,0 q8,-10 16,0 q8,-10 16,0 q8,-10 16,0 q8,-10 16,0"/></g>
+          <path d="M42,62 Q42,44 60,44 L200,44 Q218,44 218,62 Z" fill="#243047"/>
+          <rect x="36" y="56" width="188" height="12" rx="6" fill="#243047"/>
+        </svg></div>
+      <div class="app span3" style="padding:0">
+        <div class="em-menu">
+          <h3>Thực đơn theo độ êm</h3>
+          <div class="legend">Thay vì xếp theo độ đậm, món xếp theo độ êm <span class="domes" style="vertical-align:-1px"><svg viewBox="0 0 18 10"><use href="#dome"/></svg></span></div>
+          <ul>
+            <li><span>Cà phê phin đen</span><span class="domes" aria-label="êm 1 trên 3"><svg viewBox="0 0 18 10"><use href="#dome"/></svg></span><span class="price">[GIÁ]</span></li>
+            <li><span>Cà phê muối</span><span class="domes" aria-label="êm 2 trên 3"><svg viewBox="0 0 18 10"><use href="#dome"/></svg><svg viewBox="0 0 18 10"><use href="#dome"/></svg></span><span class="price">[GIÁ]</span></li>
+            <li><span>Cà phê phin sữa</span><span class="domes" aria-label="êm 2 trên 3"><svg viewBox="0 0 18 10"><use href="#dome"/></svg><svg viewBox="0 0 18 10"><use href="#dome"/></svg></span><span class="price">[GIÁ]</span></li>
+            <li><span>Bạc xỉu</span><span class="domes" aria-label="êm 3 trên 3"><svg viewBox="0 0 18 10"><use href="#dome"/></svg><svg viewBox="0 0 18 10"><use href="#dome"/></svg><svg viewBox="0 0 18 10"><use href="#dome"/></svg></span><span class="price">[GIÁ]</span></li>
+            <li><span>Trà sen vàng</span><span class="domes" aria-label="êm 3 trên 3"><svg viewBox="0 0 18 10"><use href="#dome"/></svg><svg viewBox="0 0 18 10"><use href="#dome"/></svg><svg viewBox="0 0 18 10"><use href="#dome"/></svg></span><span class="price">[GIÁ]</span></li>
+            <li><span>Matcha sữa</span><span class="domes" aria-label="êm 3 trên 3"><svg viewBox="0 0 18 10"><use href="#dome"/></svg><svg viewBox="0 0 18 10"><use href="#dome"/></svg><svg viewBox="0 0 18 10"><use href="#dome"/></svg></span><span class="price">[GIÁ]</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="em-card app span3"><div class="cap">Bài đăng Facebook, Instagram</div>
+        <div class="em-post">
+          <svg viewBox="0 0 18 10" aria-hidden="true" style="width:14cqi;height:auto;--dome-c:#E3A94A"><use href="#dome"/></svg>
+          <div class="q">Trời mưa.<br>Ghế vẫn êm.</div>
+          <div class="foot"><svg viewBox="0 0 120 120" aria-hidden="true" style="--mk-fill:#E6C2B4;--mk-ink:#243047;--mk-dome:#243047"><use href="#em-mark"/></svg>@xoem.ecopark · mở tới 23:00</div>
+        </div></div>
+      <div class="em-card app span6"><div class="cap">Sticker hình gối · dán ly, laptop, cửa kính</div>
+        <div class="em-stickers">
+          <svg viewBox="0 0 120 120" role="img" aria-label="Sticker: suỵt… đang êm"><path d="M22,26 Q60,10 98,26 Q114,60 98,94 Q60,110 22,94 Q6,60 22,26 Z" fill="#E6C2B4"/><text x="60" y="56" text-anchor="middle" font-family="Fraunces, serif" font-size="17" fill="#243047" style="font-variation-settings:'SOFT' 100">suỵt…</text><text x="60" y="78" text-anchor="middle" font-family="Fraunces, serif" font-size="17" fill="#243047" style="font-variation-settings:'SOFT' 100">đang êm</text></svg>
+          <svg viewBox="0 0 120 120" role="img" aria-label="Sticker: ngồi lâu cũng được"><path d="M22,26 Q60,10 98,26 Q114,60 98,94 Q60,110 22,94 Q6,60 22,26 Z" fill="#243047"/><text x="60" y="56" text-anchor="middle" font-family="Fraunces, serif" font-size="16" fill="#F2ECE2" style="font-variation-settings:'SOFT' 100">ngồi lâu</text><text x="60" y="77" text-anchor="middle" font-family="Fraunces, serif" font-size="16" fill="#F2ECE2" style="font-variation-settings:'SOFT' 100">cũng được</text></svg>
+          <svg viewBox="0 0 120 120" role="img" aria-label="Sticker: êm rồi"><path d="M22,26 Q60,10 98,26 Q114,60 98,94 Q60,110 22,94 Q6,60 22,26 Z" fill="#C5D3D6"/><path d="M46,48 Q60,32 74,48" fill="none" stroke="#C98420" stroke-width="5" stroke-linecap="round"/><text x="60" y="76" text-anchor="middle" font-family="Fraunces, serif" font-size="20" fill="#243047" style="font-variation-settings:'SOFT' 100">êm rồi</text></svg>
+          <svg viewBox="0 0 120 120" role="img" aria-label="Sticker: nhỏ giọt từ từ"><path d="M22,26 Q60,10 98,26 Q114,60 98,94 Q60,110 22,94 Q6,60 22,26 Z" fill="#E3A94A"/><text x="60" y="56" text-anchor="middle" font-family="Fraunces, serif" font-size="16" fill="#243047" style="font-variation-settings:'SOFT' 100">nhỏ giọt</text><text x="60" y="77" text-anchor="middle" font-family="Fraunces, serif" font-size="16" fill="#243047" style="font-variation-settings:'SOFT' 100">từ từ</text></svg>
+        </div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Giọng nói</div><h2>Nói nhỏ, như trong thư viện ấm</h2>
+      <p>Quán xưng “mình”, gọi khách là “bạn”. Câu ngắn, không giục, không đùa ồn.</p></div>
+    <div class="voice-rules"><span>Nói nhỏ</span><span>Câu ngắn</span><span>Không chấm than</span><span>Không giục khách</span></div>
+    <div class="em-card voice">
+      <div class="voice-row h"><span>Thay vì</span><span>Xô Êm nói</span></div>
+      <div class="voice-row"><span class="old">“Vui lòng chờ trong giây lát.”</span><span class="new">“Cà phê đang nhỏ giọt, bạn ngồi thêm chút nhé.”</span></div>
+      <div class="voice-row"><span class="old">“Món này đã hết.”</span><span class="new">“Món này hết rồi. Mình gợi ý ly khác, cũng êm lắm.”</span></div>
+      <div class="voice-row"><span class="old">“Wi-Fi miễn phí.”</span><span class="new">“Wi-Fi có sẵn. Ngồi bao lâu cũng được.”</span></div>
+      <div class="voice-row"><span class="old">“Quán sắp đóng cửa.”</span><span class="new">“Còn 30 phút nữa quán nghỉ. Cứ uống hết ly đã.”</span></div>
+      <div class="voice-row"><span class="old">“Cảm ơn quý khách.”</span><span class="new">“Cảm ơn bạn. Về cẩn thận nhé.”</span></div>
+    </div>
+  </section>
+</div>
+
+<!-- =====================================================================
+     B · XÔ NGƠ
+     ===================================================================== -->
+<div id="xo-ngo" class="b-ngo" role="tabpanel" aria-labelledby="t-xo-ngo" hidden>
+
+  <section>
+    <div class="ngo-hero">
+      <svg class="clouds" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="fill:#FBF6EC">
+        <use href="#cloud" x="40" y="24" width="150" height="75" opacity=".9"/>
+        <use href="#cloud" x="520" y="40" width="120" height="60" opacity=".75"/>
+        <use href="#cloud" x="820" y="380" width="160" height="80" opacity=".9"/>
+        <use href="#cloud" x="300" y="440" width="110" height="55" opacity=".7"/>
+      </svg>
+      <div class="ngo-hero-text">
+        <div class="eyebrow">Phương án B · Ý tưởng “Cho phép mình ngơ”</div>
+        <span class="ngo-wm" role="img" aria-label="Xô Ngơ"><span style="--r:-7deg;--y:.02em">x</span><span style="--r:5deg;--y:-.05em">ô</span><span class="gap"></span><span style="--r:-3deg;--y:.03em">n</span><span style="--r:6deg;--y:-.01em">g</span><span class="eye" style="--r:-6deg;--y:-.05em"><svg viewBox="0 0 92 92" aria-hidden="true"><use href="#ngo-eye"/></svg></span></span>
+        <p class="ngo-slogan">Cho phép mình ngơ.</p>
+      </div>
+      <div class="ngo-hero-mark">
+        <div class="sun"><svg viewBox="0 0 120 120" role="img" aria-label="Biểu tượng Xô Ngơ: con mắt hình chữ ơ" style="--white:#FBF6EC"><use href="#ngo-mark"/></svg></div>
+        <div class="bub">ơ?</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Từ nghĩa đến hình</div><h2>“Ngơ” là được phép thả trôi</h2></div>
+    <div class="grid3">
+      <div class="ngo-card meaning"><div class="k">Nghĩa</div><div class="ngo-meaning-title">ngơ</div><p>Ngơ ngẩn, lơ đãng, ngây ngô. Lúc đầu óc đi chơi đâu mất, mắt nhìn mây mà chẳng thấy mây.</p></div>
+      <div class="ngo-card meaning"><div class="k">Ý tưởng</div><div class="ngo-meaning-title">Cho phép mình ngơ</div><p>Ngoài kia ai cũng phải tỉnh táo. Ở đây bạn được ngồi thừ ra, quên deadline, quên cả ly nước đang cầm.</p></div>
+      <div class="ngo-card meaning"><div class="k">Dấu hiệu</div><div class="ngo-meaning-title">Mắt ơ, nét in lệch</div><p>Chữ ơ thành con mắt đang ngước lên trời. Màu in lệch khỏi nét một chút, như người thợ in vừa ngơ mất một giây.</p></div>
+    </div>
+    <div class="ngo-card morph">
+      <svg viewBox="0 0 460 130" role="img" aria-label="Chữ ơ thêm con ngươi thành con mắt, rồi in lệch màu">
+        <g transform="translate(60 6) scale(.9)"><g fill="none" stroke="#1F1B3B" stroke-width="16" stroke-linecap="round"><circle cx="0" cy="66" r="30"/><path d="M21,44 Q38,40 42,20"/></g></g>
+        <g transform="translate(230 6) scale(.9)"><g fill="none" stroke="#1F1B3B" stroke-width="16" stroke-linecap="round"><circle cx="0" cy="66" r="30"/><path d="M21,44 Q38,40 42,20"/></g><circle cx="0" cy="66" r="10" fill="#1F1B3B"/></g>
+        <g transform="translate(352 -6) scale(.9)"><use href="#ngo-mark" width="120" height="120" style="--white:#FFFFFF"/></g>
+        <g fill="none" stroke="#9A95B5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M112,66 H170 M162,58 L170,66 L162,74"/><path d="M282,66 H340 M332,58 L340,66 L332,74"/></g>
+        <g font-family="Lexend, sans-serif" font-size="12" fill="#4A4666" text-anchor="middle"><text x="60" y="124">chữ ơ</text><text x="230" y="124">thêm con ngươi</text><text x="404" y="124">nhìn lên, in lệch</text></g>
+      </svg>
+      <p>Chữ cuối của tên quán tự thành biểu tượng. Con ngươi luôn nhìn lên phía trên bên phải, như đang mải nhìn mây. Lớp hồng in lệch xuống dưới bên phải 4–6 px, không bao giờ in khớp.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Logo</div><h2>Chữ nảy, mỗi chữ nghiêng một kiểu</h2>
+      <p>Phông Grandstander nét đậm, mỗi chữ lệch lên xuống và nghiêng nhẹ như đang lơ đễnh. Chữ ơ luôn là con mắt.</p></div>
+    <div class="logos">
+      <div class="tile wide ngo-card" style="box-shadow:none;border-width:2px"><span class="tile-label">Chữ · nền Giấy Nháp</span>
+        <span class="ngo-wm" role="img" aria-label="Xô Ngơ" style="font-size:clamp(56px,19cqi,150px)"><span style="--r:-7deg;--y:.02em">x</span><span style="--r:5deg;--y:-.05em">ô</span><span class="gap"></span><span style="--r:-3deg;--y:.03em">n</span><span style="--r:6deg;--y:-.01em">g</span><span class="eye" style="--r:-6deg;--y:-.05em"><svg viewBox="0 0 92 92" aria-hidden="true"><use href="#ngo-eye"/></svg></span></span></div>
+      <div class="tile" style="background:#FFD447;border:2px solid #1F1B3B;border-radius:22px"><span class="tile-label">Biểu tượng</span>
+        <svg viewBox="0 0 120 120" role="img" aria-label="Biểu tượng Xô Ngơ" style="width:58cqi;max-width:200px;--white:#FBF6EC"><use href="#ngo-mark"/></svg></div>
+      <div class="tile" style="background:#4C7CF0;border:2px solid #1F1B3B;border-radius:22px"><span class="tile-label" style="color:#FBF6EC">Bong bóng “ơ?”</span>
+        <svg viewBox="0 0 200 160" role="img" aria-label="Bong bóng thoại ơ?" style="width:72cqi;max-width:240px">
+          <path d="M36,26 H170 Q186,26 186,42 V100 Q186,116 170,116 H84 L52,142 L58,116 H36 Q20,116 20,100 V42 Q20,26 36,26 Z" fill="#FF6B8B" transform="translate(7 6)"/>
+          <path d="M36,26 H170 Q186,26 186,42 V100 Q186,116 170,116 H84 L52,142 L58,116 H36 Q20,116 20,100 V42 Q20,26 36,26 Z" fill="#FBF6EC" stroke="#1F1B3B" stroke-width="5" stroke-linejoin="round"/>
+          <text x="103" y="96" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="64" fill="#1F1B3B">ơ?</text>
+        </svg></div>
+      <div class="tile wide" style="background:#1F1B3B;border-radius:22px;color:#FBF6EC"><span class="tile-label">Chữ · nền Mực Tím</span>
+        <span class="ngo-wm" role="img" aria-label="Xô Ngơ" style="font-size:clamp(56px,19cqi,150px);--wm-c:#FBF6EC;--wm-hi:#1F1B3B;--wm-mis:#FF6B8B"><span style="--r:-7deg;--y:.02em">x</span><span style="--r:5deg;--y:-.05em">ô</span><span class="gap"></span><span style="--r:-3deg;--y:.03em">n</span><span style="--r:6deg;--y:-.01em">g</span><span class="eye" style="--r:-6deg;--y:-.05em"><svg viewBox="0 0 92 92" aria-hidden="true"><use href="#ngo-eye"/></svg></span></span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Màu &amp; chữ</div><h2>Trời mơ, kẹo hồng</h2>
+      <p>Màu của một buổi chiều nhìn mây: xanh trời, vàng nắng, hồng kẹo, viền mực tím. Màu hồng luôn đi thành lớp lệch phía sau.</p></div>
+    <div class="swatches">
+      <div class="sw" style="background:#FBF6EC;border:2.5px solid #1F1B3B;border-radius:18px"><b>Giấy Nháp</b><span>Nền, giấy in</span><code>#FBF6EC</code></div>
+      <div class="sw" style="background:#1F1B3B;color:#FBF6EC;border-radius:18px"><b>Mực Tím</b><span>Nét viền, chữ</span><code>#1F1B3B</code></div>
+      <div class="sw" style="background:#4C7CF0;color:#FBF6EC;border:2.5px solid #1F1B3B;border-radius:18px"><b>Xanh Mơ</b><span>Trời, mặt tiền, ly</span><code>#4C7CF0</code></div>
+      <div class="sw" style="background:#FF6B8B;border:2.5px solid #1F1B3B;border-radius:18px"><b>Hồng Lệch</b><span>Lớp in lệch, điểm nhấn</span><code>#FF6B8B</code></div>
+      <div class="sw" style="background:#FFD447;border:2.5px solid #1F1B3B;border-radius:18px"><b>Vàng Nắng</b><span>Biển, sticker</span><code>#FFD447</code></div>
+    </div>
+    <div class="type-row">
+      <div class="ngo-card spec"><div class="k">Tiêu đề · Grandstander Black</div>
+        <div style="font-family:var(--f-ngo-d);font-weight:900;font-size:clamp(34px,4.6vw,52px);line-height:1.05">Cho phép mình ngơ.</div>
+        <p style="color:#4A4666">Nét nảy, hơi trẻ con, đủ dấu tiếng Việt. Dùng cho tên món, khẩu hiệu, sticker.</p></div>
+      <div class="ngo-card spec"><div class="k">Nội dung · Lexend</div>
+        <p style="font-size:18px;line-height:1.6">Uống cho tỉnh hay uống cho ngơ? Ghế lười, cửa sổ nhìn mây, Wi-Fi mạnh.</p>
+        <p style="color:#4A4666;font-size:14.5px">Viền mực dày 3 px, lớp hồng lệch 4–6 px xuống dưới bên phải.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Lên đồ thật</div><h2>Mặt tiền, ly, thực đơn, bài đăng</h2></div>
+    <div class="apps">
+      <div class="ngo-card app span4"><div class="cap">Mặt tiền · 93 Marina</div>
+        <svg class="art" viewBox="0 0 600 420" role="img" aria-label="Mặt tiền quán Xô Ngơ: tường giấy, cửa sổ hình mây, cửa có con mắt">
+          <defs><clipPath id="ngoStoreClip"><rect width="600" height="420" rx="18"/></clipPath></defs>
+          <g clip-path="url(#ngoStoreClip)">
+            <rect width="600" height="420" fill="#4C7CF0"/>
+            <g style="fill:#FBF6EC"><use href="#cloud" x="10" y="10" width="110" height="55"/><use href="#cloud" x="470" y="6" width="120" height="60"/></g>
+            <rect x="66" y="66" width="470" height="336" fill="#FBF6EC"/>
+            <rect x="60" y="60" width="470" height="336" fill="none" stroke="#1F1B3B" stroke-width="5" stroke-linejoin="round"/>
+            <g transform="rotate(-3 300 120)">
+              <rect x="156" y="86" width="296" height="76" rx="16" fill="#FFD447"/>
+              <rect x="150" y="80" width="296" height="76" rx="16" fill="none" stroke="#1F1B3B" stroke-width="5"/>
+            </g>
+            <foreignObject x="150" y="72" width="296" height="92">
+              <div xmlns="http://www.w3.org/1999/xhtml" style="height:100%;display:flex;align-items:center;justify-content:center;transform:rotate(-3deg)">
+                <span class="ngo-wm" style="font-size:52px"><span style="--r:-7deg;--y:.02em">x</span><span style="--r:5deg;--y:-.05em">ô</span><span class="gap"></span><span style="--r:-3deg;--y:.03em">n</span><span style="--r:6deg;--y:-.01em">g</span><span class="eye" style="--r:-6deg;--y:-.05em"><svg viewBox="0 0 92 92"><use href="#ngo-eye"/></svg></span></span>
+              </div>
+            </foreignObject>
+            <g fill="#1F1B3B" stroke="#1F1B3B" stroke-width="10" stroke-linejoin="round">
+              <circle cx="150" cy="300" r="44"/><circle cx="214" cy="266" r="56"/><circle cx="284" cy="294" r="46"/><rect x="108" y="300" width="220" height="76"/>
+            </g>
+            <g fill="#CFE0FF">
+              <circle cx="150" cy="300" r="44"/><circle cx="214" cy="266" r="56"/><circle cx="284" cy="294" r="46"/><rect x="108" y="300" width="220" height="76"/>
+            </g>
+            <g style="fill:#FBF6EC"><use href="#cloud" x="232" y="236" width="60" height="30"/></g>
+            <ellipse cx="176" cy="356" rx="36" ry="19" fill="#FF6B8B" stroke="#1F1B3B" stroke-width="4"/>
+            <ellipse cx="262" cy="358" rx="32" ry="17" fill="#FFD447" stroke="#1F1B3B" stroke-width="4"/>
+            <text x="150" y="300" font-family="Grandstander, sans-serif" font-weight="900" font-size="30" fill="#1F1B3B" transform="rotate(-8 150 300)">ơ?</text>
+            <rect x="100" y="374" width="236" height="12" rx="6" fill="#1F1B3B"/>
+            <path d="M412,402 V262 Q412,226 448,226 H470 Q506,226 506,262 V402 Z" fill="#FF6B8B"/>
+            <path d="M406,398 V256 Q406,220 442,220 H464 Q500,220 500,256 V398" fill="none" stroke="#1F1B3B" stroke-width="5" stroke-linejoin="round"/>
+            <circle cx="453" cy="286" r="28" fill="#FBF6EC"/>
+            <use href="#ngo-mark" x="423" y="252" width="60" height="60"/>
+            <circle cx="486" cy="338" r="6" fill="#FFD447" stroke="#1F1B3B" stroke-width="3"/>
+            <text x="352" y="234" font-family="Grandstander, sans-serif" font-weight="900" font-size="34" fill="#FF6B8B" stroke="#1F1B3B" stroke-width="2" paint-order="stroke" transform="rotate(6 370 222)">ơ?</text>
+            <rect y="398" width="600" height="22" fill="#2F57C8"/>
+          </g>
+        </svg></div>
+      <div class="ngo-card app span2"><div class="cap">Ly giấy 12 oz</div>
+        <svg class="art" viewBox="0 0 260 330" role="img" aria-label="Ly giấy Xô Ngơ với con mắt chữ ơ">
+          <ellipse cx="130" cy="320" rx="76" ry="7" fill="rgba(31,27,59,.14)"/>
+          <path d="M58,68 L214,68 L196,310 Q195,318 187,318 L85,318 Q77,318 76,310 Z" fill="#4C7CF0"/>
+          <path d="M52,62 L208,62 L190,304 Q189,312 181,312 L79,312 Q71,312 70,304 Z" fill="none" stroke="#1F1B3B" stroke-width="4.5" stroke-linejoin="round"/>
+          <use href="#ngo-mark" x="72" y="76" width="112" height="112" style="--white:#FBF6EC"/>
+          <path d="M70,204 L198,204 L192,272 L76,272 Z" fill="#FFD447" transform="translate(5 4)"/>
+          <path d="M66,202 L200,202 L194,270 L72,270 Z" fill="none" stroke="#1F1B3B" stroke-width="4" stroke-linejoin="round"/>
+          <text x="137" y="252" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="34" fill="#FF6B8B">ngơ tí</text>
+          <text x="134" y="249" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="34" fill="#1F1B3B">ngơ tí</text>
+          <path d="M42,62 Q42,44 60,44 L200,44 Q218,44 218,62 Z" fill="#1F1B3B"/>
+          <rect x="36" y="56" width="188" height="12" rx="6" fill="#1F1B3B"/>
+        </svg></div>
+      <div class="app span3" style="padding:0">
+        <div class="ngo-card ngo-menu" style="height:100%">
+          <h3>Hôm nay uống gì?</h3>
+          <div class="cols">
+            <div><h4 style="background:#FFFFFF">Uống cho tỉnh</h4>
+              <ul><li><span>Cà phê phin đen</span><span class="price">[GIÁ]</span></li><li><span>Cà phê muối</span><span class="price">[GIÁ]</span></li><li><span>Cà phê phin sữa</span><span class="price">[GIÁ]</span></li><li><span>Bạc xỉu</span><span class="price">[GIÁ]</span></li></ul></div>
+            <div><h4 style="background:#CFE0FF">Uống cho ngơ</h4>
+              <ul><li><span>Trà sen vàng</span><span class="price">[GIÁ]</span></li><li><span>Matcha sữa</span><span class="price">[GIÁ]</span></li><li><span>Cacao nóng</span><span class="price">[GIÁ]</span></li><li><span>Trà đào cam sả</span><span class="price">[GIÁ]</span></li></ul></div>
+          </div>
+          <div class="happy"><b>Giờ ngơ</b> 14:00–16:00, lúc đầu óc hay đi vắng nhất · [ƯU ĐÃI]</div>
+        </div>
+      </div>
+      <div class="ngo-card app span3"><div class="cap">Bài đăng TikTok, Instagram</div>
+        <div class="ngo-post">
+          <svg class="clouds" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="fill:#FBF6EC"><use href="#cloud" x="10" y="20" width="90" height="45"/><use href="#cloud" x="190" y="230" width="100" height="50"/></svg>
+          <svg class="eyem" viewBox="0 0 120 120" aria-hidden="true" style="--white:#FBF6EC"><use href="#ngo-mark"/></svg>
+          <div class="meme"><small>trạng thái hôm nay:</small><b>ngơ 80%</b><div class="bar"><i></i></div><small>20% còn lại đang tìm cái điện thoại</small></div>
+          <div class="handle">@xongo.ecopark</div>
+        </div></div>
+      <div class="ngo-card app span6"><div class="cap">Sticker · dán ly, laptop, cửa kính</div>
+        <div class="ngo-stickers">
+          <div class="ngo-stk" style="background:#FFD447;font-size:44px">ơ?</div>
+          <div class="ngo-stk" style="background:#4C7CF0;color:#FBF6EC;font-size:21px">đang ngơ, đừng gọi</div>
+          <div class="ngo-stk" style="background:#FBF6EC;font-size:22px">quên mất rồi</div>
+          <div class="ngo-stk" style="background:#FF6B8B;font-size:26px">ngơ 100%</div>
+        </div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Giọng nói</div><h2>Hay quên, hay “ơ”, tự trêu mình trước</h2>
+      <p>Quán xưng “em” hoặc “tụi em”, gọi khách là “bạn”. Đùa về chính quán, không bao giờ đùa về khách.</p></div>
+    <div class="voice-rules"><span>Hay “ơ”, hay “ủa”</span><span>Tự trêu mình</span><span>Không trêu khách</span><span>Câu cụt, có dấu hỏi</span></div>
+    <div class="ngo-card voice" style="box-shadow:none;border-width:2px">
+      <div class="voice-row h"><span>Thay vì</span><span>Xô Ngơ nói</span></div>
+      <div class="voice-row"><span class="old">“Vui lòng chờ trong giây lát.”</span><span class="new">“Ơ, đợi xíu nha, ly của bạn sắp xong rồi.”</span></div>
+      <div class="voice-row"><span class="old">“Món này đã hết.”</span><span class="new">“Ủa… món này hết từ lúc nào ta. Bạn chọn ly khác nha?”</span></div>
+      <div class="voice-row"><span class="old">“Wi-Fi miễn phí.”</span><span class="new">“Mật khẩu Wi-Fi dán dưới ly. Tụi em hay quên nên dán sẵn rồi.”</span></div>
+      <div class="voice-row"><span class="old">“Quý khách vui lòng tự dọn bàn.”</span><span class="new">“Bạn dọn ly giúp quán nha, tụi em hay quên lắm.”</span></div>
+      <div class="voice-row"><span class="old">“Cảm ơn quý khách.”</span><span class="new">“Cảm ơn bạn đã ghé Xô Ngơ. Mai nhớ quay lại ngơ tiếp!”</span></div>
+    </div>
+  </section>
+</div>
+
+<!-- =====================================================================
+     C · MÊ LÂU ≈ MELLOW (tên đề xuất thêm)
+     ===================================================================== -->
+<div id="me-lau" class="b-ml" role="tabpanel" aria-labelledby="t-me-lau" hidden>
+
+  <section>
+    <div class="ml-hero ml-dusk">
+      <svg class="water" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="1000" height="64" fill="#5B2D4E"/>
+        <g fill="none" stroke="#F7ECDF" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M40,24 q14,-10 28,0 t28,0 t28,0 t28,0"/><path d="M300,40 q14,-10 28,0 t28,0 t28,0"/><path d="M520,22 q14,-10 28,0 t28,0 t28,0 t28,0"/><path d="M880,44 q14,-10 28,0 t28,0"/></g>
+        <path d="M740,16 H840 M760,30 H820 M776,44 H804" stroke="#F3C27A" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <div class="ml-hero-text">
+        <div class="eyebrow">Phương án C · Tên mình đề xuất · Ý tưởng “Mê lâu ≈ mellow”</div>
+        <span class="ml-wm" role="img" aria-label="Mê Lâu, đọc như mellow"><span class="vi">mê lâu</span><span class="en"><svg viewBox="0 0 40 26" aria-hidden="true"><use href="#ml-approx"/></svg>mellow</span></span>
+        <p class="ml-slogan">Ghé một lần, mê lâu.<span class="en">Come once, stay mellow.</span></p>
+      </div>
+      <div class="ml-hero-mark"><svg viewBox="0 0 120 120" role="img" aria-label="Biểu tượng Mê Lâu: mặt trời xuống trên mặt nước, hai làn sóng thành dấu ≈"><use href="#ml-mark"/></svg></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Từ nghĩa đến hình</div><h2>Hai thứ tiếng, một cảm giác</h2></div>
+    <div class="grid3">
+      <div class="ml-card meaning"><div class="k">Tiếng Việt</div><div class="ml-meaning-title">mê lâu</div><p>Mê là thích tới mức không muốn về. Lâu là ở lại thêm. Ghép lại: quán làm khách mê, và khách ngồi lâu.</p></div>
+      <div class="ml-card meaning"><div class="k">Tiếng Anh</div><div class="ml-meaning-title en">mellow</div><p>Dịu, êm, tròn vị như quả chín; cũng là tâm trạng thư thả, không vội. Người nước ngoài đọc “Mê Lâu” sẽ nghe ra gần đúng chữ này.</p></div>
+      <div class="ml-card meaning"><div class="k">Dấu hiệu</div><div class="ml-meaning-title">Dấu ≈ lúc hoàng hôn</div><p>Dấu ≈ nghĩa là “gần bằng”: mê lâu ≈ mellow. Hai làn sóng ấy cũng là mặt hồ lúc mặt trời xuống. Mọi câu chữ của quán đi thành cặp Việt ≈ Anh.</p></div>
+    </div>
+    <div class="ml-card morph">
+      <svg viewBox="0 0 460 130" role="img" aria-label="mê lâu gần bằng mellow, rồi thành biểu tượng mặt trời trên mặt nước">
+        <text x="62" y="70" text-anchor="middle" font-family="Yeseva One, serif" font-size="30" fill="#3B2420">mê lâu</text>
+        <use href="#ml-approx" x="124" y="47" width="40" height="26" style="color:#5B2D4E"/>
+        <text x="226" y="70" text-anchor="middle" font-family="Lora, serif" font-style="italic" font-size="30" fill="#5B2D4E">mellow</text>
+        <g fill="none" stroke="#B9A08F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M296,60 H346 M338,52 L346,60 L338,68"/></g>
+        <use href="#ml-mark" x="360" y="10" width="90" height="90"/>
+        <g font-family="Nunito Sans, sans-serif" font-size="12" fill="#6E5650" text-anchor="middle"><text x="62" y="118">tiếng Việt</text><text x="226" y="118">tiếng Anh</text><text x="405" y="118">biểu tượng</text></g>
+      </svg>
+      <p>Hai chữ ở hai thứ tiếng, đọc lên gần giống nhau và cùng một cảm giác. Dấu ≈ nối chúng lại; vẽ thành hai làn sóng dưới mặt trời, nó thành biểu tượng của quán.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Logo</div><h2>Chữ Việt trước, tiếng Anh theo sau</h2>
+      <p>“mê lâu” viết bằng Yeseva One, nét thanh nét đậm mềm. Ngay dưới là “≈ mellow” nghiêng, nhỏ hơn, như một lời dịch khẽ.</p></div>
+    <div class="logos">
+      <div class="tile wide" style="background:#FFF8F0;border-radius:18px;box-shadow:inset 0 0 0 1px #EFE2D2"><span class="tile-label">Chữ · nền Kem Bọt</span>
+        <span class="ml-wm" role="img" aria-label="Mê Lâu, đọc như mellow" style="font-size:clamp(48px,15cqi,128px)"><span class="vi">mê lâu</span><span class="en"><svg viewBox="0 0 40 26" aria-hidden="true"><use href="#ml-approx"/></svg>mellow</span></span></div>
+      <div class="tile" style="background:#3B2420;color:#F7ECDF;border-radius:18px"><span class="tile-label">Biểu tượng</span>
+        <svg viewBox="0 0 120 120" role="img" aria-label="Biểu tượng Mê Lâu" style="width:58cqi;max-width:200px"><use href="#ml-mark"/></svg></div>
+      <div class="tile" style="background:#F3C27A;border-radius:18px"><span class="tile-label">Dọc · nền Mật Chiều</span>
+        <div class="ml-stack"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ml-mark"/></svg><span class="ml-wm center" role="img" aria-label="Mê Lâu, đọc như mellow" style="font-size:14cqi"><span class="vi">mê lâu</span><span class="en"><svg viewBox="0 0 40 26" aria-hidden="true"><use href="#ml-approx"/></svg>mellow</span></span></div></div>
+      <div class="tile wide" style="background:#5B2D4E;color:#F7ECDF;border-radius:18px"><span class="tile-label">Ngang · nền Tím Mận</span>
+        <div class="ml-lockup"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ml-mark"/></svg><span class="ml-wm" role="img" aria-label="Mê Lâu, đọc như mellow" style="font-size:12cqi;--wm-c:#F7ECDF;--wm-en:#F6D9C8"><span class="vi">mê lâu</span><span class="en"><svg viewBox="0 0 40 26" aria-hidden="true"><use href="#ml-approx"/></svg>mellow</span></span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Màu &amp; chữ</div><h2>Màu của giờ hoàng hôn</h2>
+      <p>Trời chạng vạng tím mận, ánh mật chiều, hồng đào trên mặt nước, kem bọt sữa và nâu cà phê rang. Tỉ lệ gợi ý: Kem Bọt 45%, Tím Mận 25%, Mật Chiều và Hồng Đào 20%, Nâu Rang 10%. Dải chuyển màu hoàng hôn dùng cho mặt tiền, ly, bài đăng.</p></div>
+    <div class="swatches">
+      <div class="sw" style="background:#F7ECDF;border-radius:16px;box-shadow:inset 0 0 0 1px #EADBC9"><b>Kem Bọt</b><span>Nền, giấy, ly</span><code>#F7ECDF</code></div>
+      <div class="sw" style="background:#3B2420;color:#F7ECDF;border-radius:16px"><b>Nâu Rang</b><span>Chữ, viền</span><code>#3B2420</code></div>
+      <div class="sw" style="background:#F3C27A;border-radius:16px"><b>Mật Chiều</b><span>Ánh hoàng hôn, nền phụ</span><code>#F3C27A</code></div>
+      <div class="sw" style="background:#EE9B7E;border-radius:16px"><b>Hồng Đào</b><span>Điểm nhấn, sticker</span><code>#EE9B7E</code></div>
+      <div class="sw" style="background:#5B2D4E;color:#F7ECDF;border-radius:16px"><b>Tím Mận</b><span>Trời chạng vạng, mặt nước</span><code>#5B2D4E</code></div>
+    </div>
+    <div class="type-row">
+      <div class="ml-card spec"><div class="k">Tiêu đề · Yeseva One</div>
+        <div style="font-family:var(--f-ml-d);font-size:clamp(32px,4.4vw,50px);line-height:1.1">Ghé một lần, mê lâu.</div>
+        <p style="color:#5E4A44">Chữ có chân, nét thanh nét đậm mềm mại, đủ dấu tiếng Việt.</p></div>
+      <div class="ml-card spec"><div class="k">Tiếng Anh · Lora nghiêng · Nội dung · Nunito Sans</div>
+        <p class="en" style="font-size:26px;line-height:1.2;color:#5B2D4E">Come once, stay mellow.</p>
+        <p style="font-size:17px;line-height:1.6">Cà phê phin, sữa vừa ngọt, đèn vàng lúc chiều xuống.</p>
+        <p style="color:#5E4A44;font-size:14.5px">Câu tiếng Anh luôn đi sau dấu ≈, viết nghiêng, nhỏ hơn câu tiếng Việt.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Lên đồ thật</div><h2>Mặt tiền, ly, thực đơn, bài đăng</h2></div>
+    <div class="apps">
+      <div class="ml-card app span4"><div class="cap">Mặt tiền · 93 Marina</div>
+        <svg class="art" viewBox="0 0 600 420" role="img" aria-label="Mặt tiền quán Mê Lâu lúc hoàng hôn: cửa sổ tròn, đèn dây, mặt nước và thuyền nhỏ">
+          <defs>
+            <clipPath id="mlStoreClip"><rect width="600" height="420" rx="14"/></clipPath>
+            <linearGradient id="mlDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E2744"/><stop offset=".45" stop-color="#8A4663"/><stop offset=".72" stop-color="#D8806F"/><stop offset=".9" stop-color="#F3C27A"/></linearGradient>
+            <radialGradient id="mlWin" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#FCE3B0"/><stop offset="1" stop-color="#F3B566"/></radialGradient>
+            <clipPath id="mlWinClip"><circle cx="170" cy="264" r="58"/></clipPath>
+          </defs>
+          <g clip-path="url(#mlStoreClip)">
+            <rect width="600" height="380" fill="url(#mlDusk)"/>
+            <circle cx="524" cy="318" r="40" fill="#FCE3B0" opacity=".95"/>
+            <rect y="370" width="600" height="50" fill="#5B2D4E"/>
+            <path d="M500,384 H548 M508,396 H540 M516,408 H532" stroke="#F3C27A" stroke-width="3" stroke-linecap="round"/>
+            <g fill="none" stroke="#F7ECDF" stroke-width="2.5" stroke-linecap="round" opacity=".7"><path d="M30,400 q8,-6 16,0 t16,0 t16,0 t16,0"/><path d="M200,410 q8,-6 16,0 t16,0 t16,0"/><path d="M330,398 q8,-6 16,0 t16,0 t16,0 t16,0"/></g>
+            <rect x="60" y="98" width="400" height="276" fill="#F7ECDF"/>
+            <rect x="52" y="88" width="416" height="14" rx="4" fill="#3B2420"/>
+            <path d="M60,106 Q160,126 260,106 Q360,126 460,106" fill="none" stroke="#3B2420" stroke-width="1.5"/>
+            <g fill="#FCE3B0"><circle cx="85" cy="110.4" r="3.5"/><circle cx="110" cy="113.5" r="3.5"/><circle cx="135" cy="115.4" r="3.5"/><circle cx="160" cy="116" r="3.5"/><circle cx="185" cy="115.4" r="3.5"/><circle cx="210" cy="113.5" r="3.5"/><circle cx="235" cy="110.4" r="3.5"/><circle cx="285" cy="110.4" r="3.5"/><circle cx="310" cy="113.5" r="3.5"/><circle cx="335" cy="115.4" r="3.5"/><circle cx="360" cy="116" r="3.5"/><circle cx="385" cy="115.4" r="3.5"/><circle cx="410" cy="113.5" r="3.5"/><circle cx="435" cy="110.4" r="3.5"/></g>
+            <text x="260" y="170" text-anchor="middle" font-family="Yeseva One, serif" font-size="50" fill="#3B2420">mê lâu</text>
+            <text x="260" y="196" text-anchor="middle" font-family="Lora, serif" font-style="italic" font-size="18" fill="#5B2D4E">≈ mellow</text>
+            <circle cx="170" cy="264" r="64" fill="#3B2420"/>
+            <circle cx="170" cy="264" r="58" fill="url(#mlWin)"/>
+            <g clip-path="url(#mlWinClip)">
+              <circle cx="170" cy="262" r="20" fill="#FCEFD2"/>
+              <rect x="110" y="276" width="120" height="50" fill="#C46E6E"/>
+              <g fill="none" stroke="#F7ECDF" stroke-width="4" stroke-linecap="round"><path d="M114,286 q7,-6 14,0 t14,0 t14,0 t14,0 t14,0 t14,0 t14,0 t14,0"/><path d="M118,300 q7,-6 14,0 t14,0 t14,0 t14,0 t14,0 t14,0 t14,0"/></g>
+            </g>
+            <rect x="112" y="334" width="116" height="12" rx="6" fill="#EE9B7E"/>
+            <rect x="108" y="344" width="124" height="9" rx="4" fill="#3B2420"/>
+            <rect x="114" y="353" width="6" height="19" fill="#3B2420"/><rect x="220" y="353" width="6" height="19" fill="#3B2420"/>
+            <path d="M302,374 V266 Q302,234 334,234 H350 Q382,234 382,266 V374 Z" fill="#5B2D4E"/>
+            <circle cx="342" cy="272" r="14" fill="#FCE3B0"/>
+            <circle cx="370" cy="322" r="4" fill="#F3C27A"/>
+            <rect x="262" y="350" width="30" height="24" rx="4" fill="#C46E6E"/>
+            <ellipse cx="270" cy="338" rx="7" ry="15" fill="#7C8B5A" transform="rotate(-18 270 338)"/><ellipse cx="284" cy="336" rx="7" ry="16" fill="#8E9C68" transform="rotate(16 284 336)"/>
+            <rect x="394" y="350" width="30" height="24" rx="4" fill="#C46E6E"/>
+            <ellipse cx="402" cy="338" rx="7" ry="15" fill="#7C8B5A" transform="rotate(-18 402 338)"/><ellipse cx="416" cy="336" rx="7" ry="16" fill="#8E9C68" transform="rotate(16 416 336)"/>
+            <rect x="0" y="372" width="472" height="10" fill="#8A5A3C"/>
+            <path d="M40,372 V382 M100,372 V382 M160,372 V382 M220,372 V382 M280,372 V382 M340,372 V382 M400,372 V382 M460,372 V382" stroke="#6E4630" stroke-width="2"/>
+            <path d="M488,388 L566,388 L556,400 L498,400 Z" fill="#3B2420"/>
+            <path d="M494,392 H560" stroke="#F3C27A" stroke-width="2"/>
+            <path d="M526,388 V336" stroke="#3B2420" stroke-width="2.5"/>
+            <path d="M528,340 L528,384 L558,384 Z" fill="#F7ECDF"/>
+          </g>
+        </svg></div>
+      <div class="ml-card app span2"><div class="cap">Ly giấy 12 oz</div>
+        <svg class="art" viewBox="0 0 260 330" role="img" aria-label="Ly giấy Mê Lâu với dải hoàng hôn">
+          <defs>
+            <linearGradient id="mlCupG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6A3352"/><stop offset=".62" stop-color="#D8806F"/><stop offset="1" stop-color="#F3C27A"/></linearGradient>
+            <clipPath id="mlCupClip"><path d="M52,62 L208,62 L190,304 Q189,312 181,312 L79,312 Q71,312 70,304 Z"/></clipPath>
+          </defs>
+          <ellipse cx="130" cy="318" rx="76" ry="7" fill="rgba(59,36,32,.13)"/>
+          <path d="M52,62 L208,62 L190,304 Q189,312 181,312 L79,312 Q71,312 70,304 Z" fill="#F7ECDF"/>
+          <text x="130" y="122" text-anchor="middle" font-family="Yeseva One, serif" font-size="30" fill="#3B2420">mê lâu</text>
+          <text x="130" y="144" text-anchor="middle" font-family="Lora, serif" font-style="italic" font-size="14" fill="#5B2D4E">≈ mellow</text>
+          <g clip-path="url(#mlCupClip)">
+            <rect x="40" y="172" width="180" height="88" fill="url(#mlCupG)"/>
+            <circle cx="130" cy="226" r="16" fill="#FCE3B0"/>
+            <rect x="40" y="228" width="180" height="32" fill="#5B2D4E"/>
+            <g fill="none" stroke="#F7ECDF" stroke-width="3.5" stroke-linecap="round"><path d="M46,238 q8,-7 16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0"/><path d="M54,250 q8,-7 16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0"/></g>
+          </g>
+          <path d="M42,62 Q42,44 60,44 L200,44 Q218,44 218,62 Z" fill="#3B2420"/>
+          <rect x="36" y="56" width="188" height="12" rx="6" fill="#3B2420"/>
+        </svg></div>
+      <div class="app span3" style="padding:0">
+        <div class="ml-card ml-menu" style="height:100%">
+          <h3>Thực đơn <span class="en">≈ menu</span></h3>
+          <ul>
+            <li><span><b>Cà phê phin đen</b><span class="en">≈ black phin coffee</span></span><span class="price">[GIÁ]</span></li>
+            <li><span><b>Cà phê muối</b><span class="en">≈ salted cream coffee</span></span><span class="price">[GIÁ]</span></li>
+            <li><span><b>Bạc xỉu</b><span class="en">≈ milky white coffee</span></span><span class="price">[GIÁ]</span></li>
+            <li><span><b>Trà sen vàng</b><span class="en">≈ golden lotus tea</span></span><span class="price">[GIÁ]</span></li>
+            <li><span><b>Matcha sữa</b><span class="en">≈ matcha latte</span></span><span class="price">[GIÁ]</span></li>
+          </ul>
+          <div class="happy"><b>Giờ mellow</b> <span class="en">≈ golden hour</span> · 16:30–18:30 · [ƯU ĐÃI]</div>
+        </div>
+      </div>
+      <div class="ml-card app span3"><div class="cap">Bài đăng Instagram, Facebook</div>
+        <div class="ml-post ml-dusk">
+          <div class="sunball" aria-hidden="true"></div>
+          <svg class="water" viewBox="0 0 300 66" preserveAspectRatio="none" aria-hidden="true"><rect width="300" height="66" fill="#5B2D4E"/><path d="M118,14 H182 M128,26 H172 M138,38 H162" stroke="#F3C27A" stroke-width="3" stroke-linecap="round"/><g fill="none" stroke="#F7ECDF" stroke-width="2.5" stroke-linecap="round" opacity=".7"><path d="M20,30 q7,-6 14,0 t14,0 t14,0"/><path d="M220,44 q7,-6 14,0 t14,0 t14,0"/></g></svg>
+          <div class="txt"><small>17:42 · Marina</small><b>Nắng xuống rồi.<br>Ngồi thêm chút?</b><span class="en">≈ Sun’s going down. Stay a little longer?</span></div>
+          <div class="handle">@melau.ecopark</div>
+        </div></div>
+      <div class="ml-card app span6"><div class="cap">Sticker tròn · dán ly, laptop, cửa kính</div>
+        <div class="ml-stickers">
+          <div class="ml-stk ml-dusk" style="color:#F7ECDF"><b>mê lâu</b><i>≈ mellow</i></div>
+          <div class="ml-stk" style="background:#EE9B7E;color:#3B2420"><b>ngồi thêm</b><i>≈ stay</i></div>
+          <div class="ml-stk" style="background:#F7ECDF;color:#5B2D4E;box-shadow:inset 0 0 0 3px #5B2D4E, 0 4px 12px rgba(59,36,32,.16)"><b>dịu thôi</b><i>≈ easy now</i></div>
+          <div class="ml-stk" style="background:#5B2D4E;color:#F7ECDF"><b>giờ mellow</b><i>≈ golden hour</i></div>
+        </div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Giọng nói</div><h2>Nói hai thứ tiếng, cùng một giọng dịu</h2>
+      <p>Quán xưng “mình”, gọi khách là “bạn”. Câu tiếng Việt đi trước, câu tiếng Anh ngắn đi sau dấu ≈. Không dịch từng chữ, chỉ cần cùng ý.</p></div>
+    <div class="voice-rules"><span>Mỗi câu một cặp Việt ≈ Anh</span><span>Dịu, không vội</span><span>Tiếng Anh ngắn, dễ hiểu</span><span>Không dịch máy</span></div>
+    <div class="ml-card voice">
+      <div class="voice-row h"><span>Thay vì</span><span>Mê Lâu nói</span></div>
+      <div class="voice-row"><span class="old">“Vui lòng chờ trong giây lát.”</span><span class="new">“Đợi chút nha, ly của bạn đang lên.”<span class="en">≈ Your cup is on its way.</span></span></div>
+      <div class="voice-row"><span class="old">“Món này đã hết.”</span><span class="new">“Món này hết mất rồi, thử ly khác nha?”<span class="en">≈ Sold out. Try another one?</span></span></div>
+      <div class="voice-row"><span class="old">“Wi-Fi miễn phí.”</span><span class="new">“Wi-Fi có sẵn, ngồi bao lâu cũng được.”<span class="en">≈ Free Wi-Fi. Stay as long as you like.</span></span></div>
+      <div class="voice-row"><span class="old">“Quán sắp đóng cửa.”</span><span class="new">“Còn 30 phút nữa quán nghỉ, cứ thong thả.”<span class="en">≈ Closing in 30. No rush.</span></span></div>
+      <div class="voice-row"><span class="old">“Cảm ơn quý khách.”</span><span class="new">“Mai ghé tiếp nha.”<span class="en">≈ See you tomorrow. Stay mellow.</span></span></div>
+    </div>
+  </section>
+</div>
+
+<!-- =====================================================================
+     D · XÔ CAFE (bộ nhận diện gốc: Boss, Em Ngả, Em Ngơ, web và Zalo)
+     ===================================================================== -->
+<div id="xo-cafe" class="b-xk" role="tabpanel" aria-labelledby="t-xo-cafe" hidden>
+
+  <section>
+    <div class="xk-hero">
+      <div class="xk-hero-text">
+        <div class="eyebrow">Phương án D · Xô Cafe trong bộ nhận diện gốc</div>
+        <div class="xk-lockup" role="img" aria-label="Logo Xô Cafe" style="font-size:clamp(46px,7vw,96px)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#xk-boss"/></svg><b>xô cafe</b></div>
+        <p class="xk-hand">Ghé vào. Ngồi xuống. Có em lo.</p>
+        <p class="xk-story">Xô Cafe giữ trọn bộ nhận diện đã làm: chiếc ghế Boss trên logo, ba em linh vật, màu Đất Nung, phông Baloo, và các màn hình web, ứng dụng Zalo. Chỉ đổi chữ trên logo thành “xô cafe”.</p>
+      </div>
+      <div class="xk-hero-art">
+        <svg class="xk-h-ngo" viewBox="0 0 260 300" role="img" aria-label="Em Ngơ"><use href="#xk-ngo"/></svg>
+        <svg class="xk-h-nga" viewBox="0 0 320 240" role="img" aria-label="Em Ngả ngủ trên sofa"><use href="#xk-nga"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Đổi gì, giữ gì</div><h2>Chỉ đổi chữ trên logo</h2>
+      <p>“Xô” là tên riêng, gọi tắt của Xofa. Mọi thứ khác trong kho đều dùng tiếp được.</p></div>
+    <div class="xk-keep">
+      <div class="xk-card"><div class="k">Đổi</div><ul><li>Chữ logo “xo em” thành “xô cafe”</li><li>Tên quán trên web, ứng dụng Zalo, cẩm nang</li><li>Tài khoản mạng xã hội, ví dụ @xocafe.ecopark</li></ul></div>
+      <div class="xk-card"><div class="k">Giữ nguyên</div><ul><li>Boss, Em Ngả, Em Ngơ, cả bản 2D lẫn mô hình 3D</li><li>Màu Đất Nung, phông Baloo, họa tiết, khẩu hiệu “Có em lo”</li><li>38 màn hình web và Zalo đã thiết kế</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Linh vật</div><h2>Ba em nhà Xô</h2>
+      <p>Boss giữ ghế, Em Ngả ngủ, Em Ngơ canh nhưng canh được năm phút là ngủ theo.</p></div>
+    <div class="xk-mascots">
+      <div class="xk-card xk-m"><svg class="xk-m-art" viewBox="0 0 200 200" role="img" aria-label="Boss"><use href="#xk-boss"/></svg><b>Boss</b><p>Chiếc ghế biết nói, cũng là biểu tượng trên logo. Ra vẻ nghiêm nhưng mềm nhất quán.</p><q>Ngồi đi, vội gì.</q></div>
+      <div class="xk-card xk-m"><svg class="xk-m-art" viewBox="0 0 320 240" role="img" aria-label="Em Ngả"><use href="#xk-nga"/></svg><b style="color:#C8553D">Em Ngả</b><p>Rồng nệm vàng bơ, sống trên chiếc sofa đỏ đất nung. Chậm, mềm, ngủ là chuyên môn chính.</p><q>Năm phút nữa thôi…</q></div>
+      <div class="xk-card xk-m"><svg class="xk-m-art" viewBox="0 0 260 300" role="img" aria-label="Em Ngơ"><use href="#xk-ngo"/></svg><b style="color:#5E7A4A">Em Ngơ</b><p>Rồng rêu mọc ra từ chậu cây cạnh quầy pha. Nhiệt tình, hay quên, không bao giờ cáu.</p><q>Ơ… mình vừa định làm gì nhỉ?</q></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Logo</div><h2>Boss vẫn ngồi trên logo</h2>
+      <p>Chữ “xô cafe” viết thường bằng Baloo 2 ExtraBold, đặt cạnh chiếc ghế Boss như logo “xo em” cũ.</p></div>
+    <div class="logos">
+      <div class="tile wide" style="background:#FFFCF6;border-radius:22px;box-shadow:inset 0 0 0 2px #E8DCC6"><span class="tile-label">Ngang · nền Kem Sữa</span><div class="xk-lockup" role="img" aria-label="Logo Xô Cafe"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#xk-boss"/></svg><b>xô cafe</b></div></div>
+      <div class="tile" style="background:#C8553D;border-radius:22px"><span class="tile-label" style="color:#F6EEDF">Ảnh đại diện Zalo</span><span class="xk-avatar"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#xk-boss"/></svg></span></div>
+      <div class="tile" style="background:#E8D5B5;border-radius:22px"><span class="tile-label">Dọc · nền Cát Mịn</span><div class="xk-lockup stack" role="img" aria-label="Logo Xô Cafe" style="font-size:clamp(46px,16cqi,88px)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#xk-boss"/></svg><b>xô cafe</b></div></div>
+      <div class="tile wide" style="background:#2B1D16;border-radius:22px;color:#F6EEDF"><span class="tile-label">Ngang · nền Nâu Cà Phê</span><div class="xk-darklock"><div class="xk-lockup" role="img" aria-label="Logo Xô Cafe" style="--ink:#F6EEDF"><svg viewBox="0 0 200 200" aria-hidden="true" style="--bi:#F6EEDF;--bb:#C8553D;--bw:#2B1D16"><use href="#xk-boss"/></svg><b>xô cafe</b></div><span class="xk-hand-s">Ghé vào. Ngồi xuống. Có em lo.</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Màu &amp; chữ</div><h2>Ấm như ghế, ngọt như sữa</h2>
+      <p>Giữ nguyên bảng màu của bộ gốc. Tỉ lệ gợi ý: Kem Sữa 60%, Đất Nung 20%, Nâu Cà Phê 10%, Vàng Bơ, Rêu Sồi, Cát Mịn 10%.</p></div>
+    <div class="swatches xk-sw6">
+      <div class="sw" style="background:#C8553D;color:#F6EEDF;border-radius:18px"><b>Đất Nung</b><span>Màu chính · logo, biển</span><code>#C8553D</code></div>
+      <div class="sw" style="background:#F6EEDF;border-radius:18px;box-shadow:inset 0 0 0 2px #E8DCC6"><b>Kem Sữa</b><span>Màu nền · giấy, tường</span><code>#F6EEDF</code></div>
+      <div class="sw" style="background:#2B1D16;color:#F6EEDF;border-radius:18px"><b>Nâu Cà Phê</b><span>Chữ · đường viền</span><code>#2B1D16</code></div>
+      <div class="sw" style="background:#F2C14E;border-radius:18px"><b>Vàng Bơ</b><span>Điểm nhấn · nhà Em Ngả</span><code>#F2C14E</code></div>
+      <div class="sw" style="background:#5E7A4A;color:#F6EEDF;border-radius:18px"><b>Rêu Sồi</b><span>Trà, cây · nhà Em Ngơ</span><code>#5E7A4A</code></div>
+      <div class="sw" style="background:#E8D5B5;border-radius:18px"><b>Cát Mịn</b><span>Màu phụ · bụng linh vật</span><code>#E8D5B5</code></div>
+    </div>
+    <div class="type-row">
+      <div class="xk-card spec"><div class="k">Tiêu đề · Baloo 2 ExtraBold</div>
+        <div style="font-family:var(--f-xk-d);font-weight:800;font-size:clamp(32px,4.4vw,50px);line-height:1.05">Ngồi xuống, có em lo</div>
+        <p style="color:#6B584A">Tròn, mập, đủ dấu tiếng Việt. Dùng cho tên món, khẩu hiệu, tiêu đề.</p></div>
+      <div class="xk-card spec"><div class="k">Nội dung · Be Vietnam Pro · Chữ viết tay · Patrick Hand</div>
+        <p style="font-size:17px;line-height:1.6">Cà phê phin pha chậm, sữa đặc vừa đủ ngọt, đá viên to để tan từ từ.</p>
+        <p class="xk-hand" style="font-size:26px">psst… ly này Em Ngơ pha đấy</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Website</div><h2>Trang chủ xocafe.vn</h2>
+      <p>Cùng bố cục với trang chủ đã thiết kế trong kho, đổi tên thành Xô Cafe. Tên miền là gợi ý, chưa kiểm tra còn trống.</p></div>
+    <div class="xk-browser-wrap">
+      <div class="xk-browser">
+        <div class="xk-bar"><i></i><i></i><i></i><span>xocafe.vn</span></div>
+        <div class="xk-site">
+          <header><span class="xk-site-logo"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#xk-boss"/></svg><b>xô cafe</b></span><nav><span>Thực đơn</span><span>Quà lưu niệm</span><span>Sự kiện</span><span>Câu chuyện</span><span>Đặt bàn</span></nav><span class="xk-btn"><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2v2h-2zM18 14h2v2h-2z"/></svg>Gọi món qua Zalo</span></header>
+          <div class="xk-site-hero">
+            <div><small>QUÁN CÀ PHÊ · ECOPARK</small><h4>Ghé vào.<br>Ngồi xuống.<br><em>Có em lo.</em></h4><p>Ghế mềm, cà phê pha phin, Wi-Fi mạnh và ba em Boss, Em Ngả, Em Ngơ lo cho bạn từ ly đầu tiên tới lúc về.</p><div class="xk-btns"><span class="xk-btn"><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2v2h-2zM18 14h2v2h-2z"/></svg>Gọi món qua Zalo</span><span class="xk-btn ghost"><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Chỉ đường</span></div><small class="xk-muted">Mở cửa 07:00–23:00 mỗi ngày · 93 Marina, Ecopark</small></div>
+            <div class="xk-site-art"><svg class="xk-sa-boss" viewBox="0 0 200 200" aria-hidden="true"><use href="#xk-boss"/></svg><svg class="xk-sa-nga" viewBox="0 0 320 240" aria-hidden="true"><use href="#xk-nga"/></svg><svg class="xk-sa-ngo" viewBox="0 0 260 300" aria-hidden="true"><use href="#xk-ngo"/></svg></div>
+          </div>
+          <div class="xk-site-three"><small>GẶP CÁC EM</small><h5>Ba em nhà Xô</h5>
+            <div class="xk-site-cards">
+              <div><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#xk-boss"/></svg><b>Boss</b><span>Chiếc ghế đầu tiên của quán.</span></div>
+              <div><svg viewBox="0 0 320 240" aria-hidden="true"><use href="#xk-nga"/></svg><b>Em Ngả</b><span>Rồng nệm ngủ trên ghế sofa.</span></div>
+              <div><svg viewBox="0 0 260 300" aria-hidden="true"><use href="#xk-ngo"/></svg><b>Em Ngơ</b><span>Rồng rêu hay quên ly trên sừng.</span></div>
+            </div>
+          </div>
+          <div class="xk-site-qr"><div><small>GỌI MÓN KHÔNG CẦN ĐỨNG DẬY</small><h5>Quét QR ở bàn,<br>gọi món qua Zalo</h5><span class="xk-btn yellow"><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2v2h-2zM18 14h2v2h-2z"/></svg>Mở trong Zalo</span></div><div class="xk-qrbox">[MÃ QR ZALO]</div><svg class="xk-qr-nga" viewBox="0 0 320 240" aria-hidden="true"><use href="#xk-nga"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Ứng dụng Zalo</div><h2>Gọi món, thực đơn, tích điểm</h2>
+      <p>Ba màn hình chính của ứng dụng cho khách, giữ nguyên thiết kế đã có, chỉ đổi tên quán.</p></div>
+    <div class="xk-phones">
+      <div class="xk-phone"><div class="xk-screen">
+        <div class="xk-top"><b>Xô Cafe</b><span class="xk-tr"><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><span class="xk-cap">•••<i></i>✕</span></span></div>
+        <div class="xk-body">
+          <div class="xk-banner"><small>chào bạn, bàn 12 nè</small><b>Ghé vào. Ngồi xuống. Có em lo.</b><span>Gọi món tại bàn, em mang ra tận nơi.</span><svg class="xk-banner-boss" viewBox="0 0 200 200" aria-hidden="true"><use href="#xk-boss"/></svg></div>
+          <div class="xk-two"><div><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M6 5v14M18 5v14M6 10h12"/></svg><b>Gọi tại bàn</b><span>Bàn 12 · tầng 1</span></div><div><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><b>Mang đi</b><span>Hẹn giờ lấy</span></div></div>
+          <div class="xk-loyal"><svg viewBox="0 0 320 240" aria-hidden="true"><use href="#xk-nga"/></svg><div><b>Thẻ thân với em</b><span>Còn 6 ly nữa, ly thứ 10 Em Ngơ mời</span><i class="xk-prog"><i style="width:40%"></i></i></div></div>
+          <div class="xk-sec"><b>Món quen của bạn</b><span>Xem thực đơn</span></div>
+          <div class="xk-item"><span class="xk-thumb"><svg viewBox="0 0 200 200" aria-hidden="true" style="--bb:#C8553D"><use href="#xk-boss"/></svg></span><div><b>Cà phê phin sữa <em>Món quen</em></b><span>Lần trước: ít đá, ít ngọt</span><strong>[GIÁ]</strong></div><i class="xk-plus">+</i></div>
+        </div>
+        <nav class="xk-tabbar"><span class="on"><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Trang chủ</span><span class=""><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 11h2a2 2 0 0 1 0 4h-2M9 3c0 2 2 2 2 4M13 3c0 2 2 2 2 4"/></svg>Thực đơn</span><span class=""><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Đơn hàng</span><span class=""><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Tích điểm</span><span class=""><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Tôi</span></nav>
+      </div></div>
+      <div class="xk-phone"><div class="xk-screen">
+        <div class="xk-top"><b>Thực đơn</b><span class="xk-tr"><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><span class="xk-cap">•••<i></i>✕</span></span></div>
+        <div class="xk-body">
+          <div class="xk-search"><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>Tìm món…</div>
+          <div class="xk-chips"><span class="on">Boss pha</span><span>Nhà Ngơ</span><span>Nhà Ngả</span></div>
+          <div class="xk-host"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#xk-boss"/></svg><span><b>Boss pha · cà phê phin</b><i>“Ngồi đi, vội gì.”</i></span></div>
+          <div class="xk-item"><span class="xk-thumb"><svg viewBox="0 0 200 200" aria-hidden="true" style="--bb:#C8553D"><use href="#xk-boss"/></svg></span><div><b>Cà phê phin đen</b><span>Đậm, đắng nhẹ, pha phin tại chỗ</span><strong>[GIÁ]</strong></div><i class="xk-plus">+</i></div>
+          <div class="xk-item"><span class="xk-thumb"><svg viewBox="0 0 200 200" aria-hidden="true" style="--bb:#C8553D"><use href="#xk-boss"/></svg></span><div><b>Cà phê phin sữa</b><span>Sữa đặc vừa đủ ngọt</span><strong>[GIÁ]</strong></div><i class="xk-plus">+</i></div>
+          <div class="xk-item"><span class="xk-thumb"><svg viewBox="0 0 200 200" aria-hidden="true" style="--bb:#F2C14E"><use href="#xk-boss"/></svg></span><div><b>Bạc xỉu</b><span>Nhiều sữa, ít cà phê</span><strong>[GIÁ]</strong></div><i class="xk-plus">+</i></div>
+          <div class="xk-cart"><b>2 món · [TỔNG]</b><span>Xem giỏ <svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></div>
+        </div>
+        <nav class="xk-tabbar"><span class=""><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Trang chủ</span><span class="on"><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 11h2a2 2 0 0 1 0 4h-2M9 3c0 2 2 2 2 4M13 3c0 2 2 2 2 4"/></svg>Thực đơn</span><span class=""><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Đơn hàng</span><span class=""><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Tích điểm</span><span class=""><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Tôi</span></nav>
+      </div></div>
+      <div class="xk-phone"><div class="xk-screen">
+        <div class="xk-top"><b>Tích điểm</b><span class="xk-tr"><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><span class="xk-cap">•••<i></i>✕</span></span></div>
+        <div class="xk-body">
+          <div class="xk-points"><small>Thẻ thân với em</small><b>4 / 10 ly</b><div class="xk-stamps"><i class="on"><svg viewBox="0 0 200 200" aria-hidden="true" style="--bb:#F2C14E"><use href="#xk-boss"/></svg></i><i class="on"><svg viewBox="0 0 200 200" aria-hidden="true" style="--bb:#F2C14E"><use href="#xk-boss"/></svg></i><i class="on"><svg viewBox="0 0 200 200" aria-hidden="true" style="--bb:#F2C14E"><use href="#xk-boss"/></svg></i><i class="on"><svg viewBox="0 0 200 200" aria-hidden="true" style="--bb:#F2C14E"><use href="#xk-boss"/></svg></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><span>Ly thứ 10 Em Ngơ mời</span></div>
+          <svg class="xk-pt-ngo" viewBox="0 0 260 300" role="img" aria-label="Em Ngơ"><use href="#xk-ngo"/></svg>
+          <div class="xk-sec"><b>Đổi quà</b><span>Xem tất cả</span></div>
+          <div class="xk-gift"><span class="xk-thumb"><svg viewBox="0 0 200 200" aria-hidden="true" style="--bb:#5E7A4A"><use href="#xk-boss"/></svg></span><div><b>Bộ sticker ba em</b><span>Đổi bằng 3 ly</span></div><i class="xk-plus"><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></i></div>
+          <div class="xk-gift"><span class="xk-thumb"><svg viewBox="0 0 200 200" aria-hidden="true" style="--bb:#C9A27A"><use href="#xk-boss"/></svg></span><div><b>Bánh chuối nướng</b><span>Đổi bằng 5 ly</span></div><i class="xk-plus"><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></i></div>
+        </div>
+        <nav class="xk-tabbar"><span class=""><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Trang chủ</span><span class=""><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 11h2a2 2 0 0 1 0 4h-2M9 3c0 2 2 2 2 4M13 3c0 2 2 2 2 4"/></svg>Thực đơn</span><span class=""><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Đơn hàng</span><span class="on"><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Tích điểm</span><span class=""><svg class="xk-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Tôi</span></nav>
+      </div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Lên đồ thật</div><h2>Mặt tiền, ly, thực đơn, sticker</h2></div>
+    <div class="apps">
+      <div class="xk-card app span4"><div class="cap">Mặt tiền · 93 Marina</div>
+        <svg class="art" viewBox="0 0 600 420" role="img" aria-label="Mặt tiền quán Xô Cafe: biển tối có Boss và chữ xô cafe, mái hiên sọc, Em Ngả trong cửa sổ, Em Ngơ đứng cạnh">
+          <defs><clipPath id="xkStoreClip"><rect width="600" height="420" rx="18"/></clipPath></defs>
+          <g clip-path="url(#xkStoreClip)">
+            <rect width="600" height="420" fill="#E8D5B5"/>
+            <rect x="0" y="392" width="600" height="28" fill="#BBA88C"/>
+            <rect x="56" y="42" width="488" height="352" fill="#F6EEDF" stroke="#2B1D16" stroke-width="4"/>
+            <rect x="110" y="58" width="380" height="82" rx="16" fill="#2B1D16"/>
+            <use href="#xk-boss" x="164" y="66" width="64" height="64" style="--bi:#F6EEDF;--bb:#C8553D;--bw:#2B1D16"/>
+            <text x="244" y="114" font-family="Baloo 2, sans-serif" font-weight="800" font-size="50" fill="#F6EEDF" letter-spacing="-1">xô cafe</text>
+            <path d="M52.0,150 h41.3 v22 a20.65,16 0 0 1 -41.3,0 Z" fill="#C8553D" stroke="#2B1D16" stroke-width="3"/><path d="M93.3,150 h41.3 v22 a20.65,16 0 0 1 -41.3,0 Z" fill="#F6EEDF" stroke="#2B1D16" stroke-width="3"/><path d="M134.6,150 h41.3 v22 a20.65,16 0 0 1 -41.3,0 Z" fill="#C8553D" stroke="#2B1D16" stroke-width="3"/><path d="M175.9,150 h41.3 v22 a20.65,16 0 0 1 -41.3,0 Z" fill="#F6EEDF" stroke="#2B1D16" stroke-width="3"/><path d="M217.2,150 h41.3 v22 a20.65,16 0 0 1 -41.3,0 Z" fill="#C8553D" stroke="#2B1D16" stroke-width="3"/><path d="M258.5,150 h41.3 v22 a20.65,16 0 0 1 -41.3,0 Z" fill="#F6EEDF" stroke="#2B1D16" stroke-width="3"/><path d="M299.8,150 h41.3 v22 a20.65,16 0 0 1 -41.3,0 Z" fill="#C8553D" stroke="#2B1D16" stroke-width="3"/><path d="M341.1,150 h41.3 v22 a20.65,16 0 0 1 -41.3,0 Z" fill="#F6EEDF" stroke="#2B1D16" stroke-width="3"/><path d="M382.4,150 h41.3 v22 a20.65,16 0 0 1 -41.3,0 Z" fill="#C8553D" stroke="#2B1D16" stroke-width="3"/><path d="M423.7,150 h41.3 v22 a20.65,16 0 0 1 -41.3,0 Z" fill="#F6EEDF" stroke="#2B1D16" stroke-width="3"/><path d="M465.0,150 h41.3 v22 a20.65,16 0 0 1 -41.3,0 Z" fill="#C8553D" stroke="#2B1D16" stroke-width="3"/><path d="M506.3,150 h41.3 v22 a20.65,16 0 0 1 -41.3,0 Z" fill="#F6EEDF" stroke="#2B1D16" stroke-width="3"/>
+            <rect x="84" y="208" width="256" height="178" rx="6" fill="#3B2C24" stroke="#2B1D16" stroke-width="4"/>
+            <use href="#xk-nga" x="96" y="250" width="198" height="149"/>
+            <text x="322" y="240" text-anchor="end" font-family="Patrick Hand, cursive" font-size="22" fill="#F2C14E" transform="rotate(-4 322 240)">còn ghế cho bạn nè!</text>
+            <path d="M372,394 V262 a70,70 0 0 1 140,0 V394 Z" fill="#C8553D" stroke="#2B1D16" stroke-width="4"/>
+            <circle cx="442" cy="276" r="44" fill="#F6EEDF" stroke="#2B1D16" stroke-width="4"/>
+            <use href="#xk-boss" x="410" y="244" width="64" height="64"/>
+            <circle cx="388" cy="322" r="5" fill="#F2C14E" stroke="#2B1D16" stroke-width="2"/>
+            <use href="#xk-ngo" x="2" y="292" width="88" height="101"/>
+          </g>
+        </svg></div>
+      <div class="xk-card app span2"><div class="cap">Ly giấy 12 oz</div>
+        <svg class="art" viewBox="0 0 260 330" role="img" aria-label="Ly giấy Xô Cafe">
+          <ellipse cx="130" cy="316" rx="78" ry="8" fill="rgba(43,29,22,0.13)"/>
+          <path d="M50,58 L210,58 L190,306 Q189,312 182,312 L78,312 Q71,312 70,306 Z" fill="#FFFFFF" stroke="#2B1D16" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M58,150 L202,150 L195,236 L65,236 Z" fill="#C8553D" stroke="#2B1D16" stroke-width="4" stroke-linejoin="round"/>
+          <text x="130" y="201" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="27" fill="#F6EEDF">xô cafe</text>
+          <use href="#xk-boss" x="100" y="78" width="60" height="60"/>
+          <text x="130" y="276" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="22" fill="#C8553D">có em lo</text>
+          <path d="M40,58 Q40,40 58,40 L202,40 Q220,40 220,58 Z" fill="#2B1D16"/>
+          <rect x="34" y="54" width="192" height="12" rx="6" fill="#2B1D16"/>
+        </svg></div>
+      <div class="xk-card app span6"><div class="cap">Thực đơn in · mỗi em lo một góc</div>
+        <div class="xk-menu">
+          <div class="xk-menu-head"><div class="xk-lockup" role="img" aria-label="Logo Xô Cafe" style="font-size:clamp(30px,4vw,44px)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#xk-boss"/></svg><b>xô cafe</b></div><span class="xk-hand">thực đơn nhà Xô</span></div>
+          <div class="xk-menu-cols">
+            <div class="xk-menu-col">
+              <div class="xk-menu-host" style="background:#C8553D;color:#F6EEDF"><span class="xk-badge"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#xk-boss"/></svg></span><div><small>BOSS PHA</small><b>Cà phê phin</b><i>“Ngồi đi, vội gì.”</i></div></div>
+              <ul>
+                <li><b>Cà phê phin đen</b><em>[GIÁ]</em><span>Đậm, đắng nhẹ, pha phin tại chỗ</span></li>
+                <li><b>Cà phê phin sữa</b><em>[GIÁ]</em><span>Sữa đặc vừa đủ ngọt</span></li>
+                <li><b>Bạc xỉu</b><em>[GIÁ]</em><span>Nhiều sữa, ít cà phê</span></li>
+                <li><b>Cà phê muối <i class="xk-tag">Bán chạy</i></b><em>[GIÁ]</em><span>Kem muối béo mặn nhẹ</span></li>
+              </ul>
+            </div>
+            <div class="xk-menu-col">
+              <div class="xk-menu-host" style="background:#5E7A4A;color:#F6EEDF"><span class="xk-badge"><svg viewBox="0 0 260 300" aria-hidden="true"><use href="#xk-ngo"/></svg></span><div><small>NHÀ NGƠ</small><b>Trà &amp; cây</b><i>“Ơ… mình vừa định làm gì nhỉ?”</i></div></div>
+              <ul>
+                <li><b>Trà đào cam sả</b><em>[GIÁ]</em><span>Thanh mát, nhiều miếng đào</span></li>
+                <li><b>Trà sen vàng</b><em>[GIÁ]</em><span>Thơm sen, uống nóng hay đá đều ngon</span></li>
+                <li><b>Matcha sữa</b><em>[GIÁ]</em><span>Ngọt nhẹ, béo vừa</span></li>
+              </ul>
+              <div class="xk-promo" style="background:#E3EBDC">Ly nào của nhà Ngơ cũng có thể quên đường, bạn dặn em nha.</div>
+            </div>
+            <div class="xk-menu-col">
+              <div class="xk-menu-host" style="background:#F2C14E;color:#2B1D16"><span class="xk-badge"><svg viewBox="0 0 320 240" aria-hidden="true"><use href="#xk-nga"/></svg></span><div><small>NHÀ NGẢ</small><b>Bánh &amp; giờ chiều</b><i>“Năm phút nữa thôi…”</i></div></div>
+              <ul>
+                <li><b>Bánh chuối nướng</b><em>[GIÁ]</em><span>Nướng mới mỗi sáng</span></li>
+                <li><b>Croissant bơ</b><em>[GIÁ]</em><span>Giòn ngoài, mềm trong</span></li>
+              </ul>
+              <div class="xk-promo" style="background:#FBE7B0"><b>Giờ ngả lưng · 14:00–17:00</b><br>Ly thứ hai [ƯU ĐÃI], ghế sofa ưu tiên cho bạn.</div>
+            </div>
+          </div>
+          <div class="xk-menu-foot"><span>Gọi tại bàn: quét mã QR, gọi qua Zalo. Tên món, mô tả là minh họa; điền món và giá thật trước khi in.</span><span class="xk-hand">psst… ly nào cũng có em lo</span></div>
+        </div></div>
+      <div class="xk-card app span6"><div class="cap">Sticker · dán ly, laptop, cửa kính</div>
+        <div class="xk-stickers">
+          <div class="xk-stk" style="background:#F2C14E;color:#2B1D16">có em<br>lo</div>
+          <div class="xk-stk" style="background:#C8553D;color:#F6EEDF">đang ngả,<br>đừng gọi</div>
+          <div class="xk-stk" style="background:#F6EEDF;color:#C8553D">qua Xô<br>ngồi chút</div>
+          <div class="xk-stk" style="background:#5E7A4A;color:#F6EEDF">ơ?</div>
+        </div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Giọng nói</div><h2>Nói như một người bạn hơi lơ đãng</h2>
+      <p>Giữ giọng của bộ gốc: quán xưng “em”, gọi khách là “bạn”, câu ngắn và thân, được phép lôi Em Ngả và Em Ngơ vào câu chuyện.</p></div>
+    <div class="xk-card voice">
+      <div class="voice-row h"><span>Thay vì</span><span>Xô Cafe nói</span></div>
+      <div class="voice-row"><span class="old">“Vui lòng chờ trong giây lát.”</span><span class="new">“Đợi xíu nha, Em Ngơ đang pha.”</span></div>
+      <div class="voice-row"><span class="old">“Món này đã hết.”</span><span class="new">“Món này Em Ngả ngủ quên, chưa kịp làm. Thử ly khác nha?”</span></div>
+      <div class="voice-row"><span class="old">“Wi-Fi miễn phí.”</span><span class="new">“Wi-Fi mạnh, ghế mềm, cứ ngồi lâu, có em lo.”</span></div>
+      <div class="voice-row"><span class="old">“Quý khách vui lòng tự dọn bàn.”</span><span class="new">“Giúp Em Ngơ dọn ly nha, Em Ngơ hay quên lắm.”</span></div>
+      <div class="voice-row"><span class="old">“Cảm ơn quý khách.”</span><span class="new">“Cảm ơn bạn đã ghé Xô. Mai lại ghé nhé!”</span></div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer class="wrap">Bản đề xuất ý tưởng, chưa phải file in. Tài khoản, tên miền là gợi ý, chưa kiểm tra còn trống. Giá món ghi [GIÁ], cần điền trước khi dùng.</footer>
+
+<script>
+(function () {
+  /* ---------- scorecard ---------- */
+  var CRIT = [
+    { id: 'stay', name: 'Hợp khách ngồi lâu, cả gia đình', a: 5, b: 3, c: 5, d: 5, dn: 'Ghế mềm, pha chậm, quán xưng “em” lo cho khách: gia đình và người ngồi lâu đều hợp.', cn: 'Tên nói thẳng chuyện ngồi lâu; không khí dịu, hợp mọi lứa tuổi.',
+      an: 'Không gian yên, đèn ấm, giọng nhỏ nhẹ: lứa tuổi nào cũng dễ chịu.', bn: 'Người trẻ thích; người lớn tuổi có thể thấy hơi “nhí”.' },
+    { id: 'social', name: 'Sức kéo trên mạng xã hội', a: 3, b: 5, c: 5, d: 5, dn: 'Ba linh vật và mô hình 3D có sẵn: sticker, video, bài đăng đều có nhân vật.', cn: 'Cặp “mê lâu ≈ mellow” là sẵn một câu chơi chữ; mỗi bài đăng là một cặp Việt ≈ Anh.',
+      an: 'Đẹp, dễ chịu, nhưng ít khoảnh khắc buồn cười để chia sẻ.', bn: 'Mắt ơ, chữ lệch, meme “trạng thái: ngơ” rất dễ lan.' },
+    { id: 'distinct', name: 'Khác biệt, nhìn một lần là nhớ', a: 3, b: 5, c: 4, d: 5, dn: 'Boss, Em Ngả, Em Ngơ là nhân vật riêng, nhìn là nhớ; nhưng ba em gắn được với tên nào cũng được.', cn: 'Chơi chữ song ngữ còn hiếm; nhưng “Mellow” đã có quán ở nơi khác dùng.',
+      an: '“Êm” là từ quen; phải dựa vào dấu mũ êm để khác.', bn: 'Chưa quán nào trông như vậy.' },
+    { id: 'meaning', name: 'Nghe lần đầu không hiểu sai', a: 4, b: 3, c: 4, d: 3, dn: 'Viết như tên riêng thì đỡ hơn, nhưng nghe “Xô Cafe” lần đầu vẫn có người nghĩ tới cái xô, “xô bồ”.', cn: 'Nghĩa tốt. “Mê” cũng có trong “hôn mê”, có thể bị đùa.',
+      an: 'Nghĩa tốt. “Xô” đứng riêng là cái xô, nhưng đi với “êm” thì ổn.', bn: '“Ngơ” cũng gợi “ngơ ngác”, “làm ngơ”: không hay với chỗ phục vụ.' },
+    { id: 'type', name: 'Gõ không dấu, tìm trên mạng', a: 5, b: 2, c: 4, d: 3, dn: '“xocafe” cũng đọc được là “xó cafe”; tìm phải kèm Ecopark.', cn: '“melau” ra đúng “mê lâu”; khách nước ngoài sẽ gõ “mellow”. Cần tài khoản mới.',
+      an: '“xoem” ra đúng quán, giữ được @xoem.ecopark.', bn: '“xongo” lẫn với “xô ngô”, “xó ngõ”; cần tài khoản mới.' },
+    { id: 'last', name: 'Bền 5–10 năm', a: 4, b: 3, c: 5, d: 4, dn: 'Linh vật cần làm mới cách kể chuyện theo năm, nhưng không lỗi thời.', cn: '“Mê” và “mellow” đều là chữ thường ngày, không theo trào lưu.',
+      an: 'Cảm giác êm không lỗi thời.', bn: 'Kiểu hài lơ ngơ hợp bây giờ, vài năm nữa có thể cũ.' },
+    { id: 'ops', name: 'Dễ giữ đúng giọng hằng ngày', a: 4, b: 3, c: 4, d: 4, dn: 'Giọng “em” đã có sẵn mẫu câu trong cẩm nang, dễ giữ.', cn: 'Cần một người viết tiếng Anh chuẩn cho các câu song ngữ.',
+      an: 'Nhân viên chỉ cần nói nhỏ nhẹ, lịch sự.', bn: 'Đùa cần người viết giỏi; đùa sai dễ thành vô duyên.' },
+    { id: 'en', name: 'Nghĩa hiểu được bằng tiếng Anh', a: 2, b: 1, c: 5, d: 3, dn: 'Người nước ngoài hiểu ngay đây là quán mang tên riêng, như “Joe’s Cafe”; tên không mang thêm nghĩa.',
+      an: '“Xô Êm” đọc được nhưng không có nghĩa với người nói tiếng Anh.', bn: '“Ngơ” khó đọc với người nói tiếng Anh, không có nghĩa.', cn: 'Đọc lên gần như “mellow”: dịu, êm, thư thả. Khách nước ngoài hiểu ngay.' }
+  ];
+  var PRESETS = {
+    'uu-tien':  { stay: 3, social: 3, distinct: 4, meaning: 5, type: 3, last: 3, ops: 2, en: 5 },
+    'can-bang': { stay: 4, social: 3, distinct: 4, meaning: 3, type: 4, last: 3, ops: 3, en: 4 },
+    'mxh':      { stay: 2, social: 5, distinct: 5, meaning: 2, type: 2, last: 1, ops: 1, en: 3 },
+    'ngoi-lau': { stay: 5, social: 1, distinct: 2, meaning: 3, type: 4, last: 5, ops: 4, en: 2 }
+  };
+  var WLABEL = ['Bỏ qua', 'Rất ít', 'Ít', 'Vừa', 'Quan trọng', 'Rất quan trọng'];
+
+  function pips(n, cls) {
+    var s = '<div class="pips ' + cls + '" aria-label="' + n + ' trên 5">';
+    for (var i = 1; i <= 5; i++) s += '<i class="' + (i <= n ? 'on' : '') + '"></i>';
+    return s + '<span>' + n + '/5</span></div>';
+  }
+  var html = '<div class="crit-row h"><span>Tiêu chí</span><span>Mức quan trọng</span><span>Xô Êm</span><span>Xô Ngơ</span><span>Mê Lâu</span><span>Xô Cafe</span></div>';
+  CRIT.forEach(function (c) {
+    var w = PRESETS['uu-tien'][c.id];
+    html += '<div class="crit-row"><div class="crit-name">' + c.name + '</div>' +
+      '<div class="w-ctl"><input type="range" min="0" max="5" step="1" id="w-' + c.id + '" value="' + w + '" aria-label="Mức quan trọng: ' + c.name + '"><label for="w-' + c.id + '" data-wl="' + c.id + '">' + WLABEL[w] + '</label></div>' +
+      '<div class="sc">' + pips(c.a, 'a') + '<span>' + c.an + '</span></div>' +
+      '<div class="sc">' + pips(c.b, 'b') + '<span>' + c.bn + '</span></div>' +
+      '<div class="sc">' + pips(c.c, 'c') + '<span>' + c.cn + '</span></div>' +
+      '<div class="sc">' + pips(c.d, 'd') + '<span>' + c.dn + '</span></div></div>';
+  });
+  document.getElementById('crit').innerHTML = html;
+
+  function score(weights, key) {
+    var sw = 0, s = 0;
+    CRIT.forEach(function (c) { sw += weights[c.id]; s += weights[c.id] * c[key]; });
+    return sw ? Math.round(s / (sw * 5) * 100) : null;
+  }
+  function paint() {
+    var w = {};
+    CRIT.forEach(function (c) { w[c.id] = +document.getElementById('w-' + c.id).value; });
+    var t = { a: score(w, 'a'), b: score(w, 'b'), c: score(w, 'c'), d: score(w, 'd') };
+    document.querySelectorAll('[data-total]').forEach(function (el) { var v = t[el.dataset.total]; el.textContent = v == null ? '–' : v; });
+    document.querySelectorAll('[data-bar]').forEach(function (el) { el.style.width = (t[el.dataset.bar] || 0) + '%'; });
+    CRIT.forEach(function (c) { document.querySelector('[data-wl="' + c.id + '"]').textContent = WLABEL[w[c.id]]; });
+    document.querySelectorAll('[data-preset]').forEach(function (btn) {
+      var p = PRESETS[btn.dataset.preset];
+      btn.setAttribute('aria-pressed', CRIT.every(function (c) { return p[c.id] === w[c.id]; }) ? 'true' : 'false');
+    });
+  }
+  CRIT.forEach(function (c) { document.getElementById('w-' + c.id).addEventListener('input', paint); });
+  document.querySelectorAll('[data-preset]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var p = PRESETS[btn.dataset.preset];
+      CRIT.forEach(function (c) { document.getElementById('w-' + c.id).value = p[c.id]; });
+      paint();
+    });
+  });
+  paint();
+
+  /* ---------- tabs routed on the hash ---------- */
+  var VIEWS = ['so-sanh', 'xo-em', 'xo-ngo', 'me-lau', 'xo-cafe'];
+  function show(view, focusTab) {
+    if (VIEWS.indexOf(view) < 0) view = 'so-sanh';
+    VIEWS.forEach(function (id) {
+      document.getElementById(id).hidden = id !== view;
+      var t = document.getElementById('t-' + id);
+      t.setAttribute('aria-selected', id === view ? 'true' : 'false');
+      t.tabIndex = id === view ? 0 : -1;
+    });
+    if (focusTab) document.getElementById('t-' + view).focus();
+  }
+  function go(view) {
+    if (location.hash !== '#' + view) location.hash = view; else show(view);
+    var rail = document.querySelector('.rail');
+    if (window.scrollY > rail.offsetTop) window.scrollTo(0, Math.max(0, rail.offsetTop - 4));
+  }
+  document.querySelectorAll('.tab').forEach(function (t) { t.addEventListener('click', function () { go(t.dataset.view); }); });
+  document.querySelector('.tabs').addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var cur = VIEWS.findIndex(function (id) { return document.getElementById('t-' + id).getAttribute('aria-selected') === 'true'; });
+    var next = VIEWS[(cur + (e.key === 'ArrowRight' ? 1 : VIEWS.length - 1)) % VIEWS.length];
+    go(next); show(next, true);
+  });
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+  show(location.hash.slice(1));
+})();
+</script>
+
+</body>
+</html>

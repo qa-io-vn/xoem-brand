@@ -16,6 +16,7 @@ Quán cà phê pha chậm ở 93 Marina, Ecopark (Văn Giang, Hưng Yên). Tên 
 | `04-ma-nguon-thiet-ke/` | Tệp nguồn của canvas thiết kế và các script Python đã dùng để dựng | Chỉnh sửa, dựng lại khi đổi màu, đổi chữ |
 | `05-luu-tru/` | Bộ Xô Ngơ, bản so sánh logo Xofa · Xô Ngơ · Xo em, bộ cốc giấy Chử Đồng Tử | Tham khảo, không dùng chính thức |
 | `07-mo-hinh-3d/` | Boss, Em Ngả, Em Ngơ dạng 3D: tệp `.glb` có khung xương và hoạt ảnh, tệp Blender, ảnh dựng, trang xem 3D | Làm game, Zalo Mini App, video, standee |
+| `08-chon-ten/` | Bốn bộ nhận diện ý tưởng Xô Êm, Xô Ngơ, Mê Lâu (≈ mellow), Xô Cafe dựng từ nghĩa của tên, bảng so sánh có chấm điểm và đề xuất (HTML + ảnh PNG) | Chọn tên mới trước khi làm bộ file chính thức |
 
 ## Màu
 
