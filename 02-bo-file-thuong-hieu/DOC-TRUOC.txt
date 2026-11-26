@@ -1,13 +1,19 @@
-BỘ FILE THƯƠNG HIỆU XO EM
+BỘ FILE THƯƠNG HIỆU XÔ CAFE
 
-1-Logo        Logo chính (biểu tượng ghế-ly + chữ "xo em"): ngang, dọc, chỉ biểu tượng, chỉ chữ.
+1-Logo        Logo chính (biểu tượng ghế-ly Boss + chữ "xô cafe"): ngang, dọc, chỉ biểu tượng, chỉ chữ.
               4 bản màu: mau (nền sáng), nen-toi (nền tối), den (in một màu đen), trang (in một màu trắng).
               SVG: gửi xưởng in, làm biển, khắc, phóng to không vỡ. Chữ đã chuyển thành nét, không cần cài phông.
               PNG: nền trong suốt, dùng cho mạng xã hội, tài liệu, thiết kế nhanh.
-2-Logo-4-o    Logo 4 ô X-O-E-M (bảng chữ trên tường quầy, tem, con dấu).
+2-Dau-tron    Dấu tròn: Boss ở giữa, vòng chữ "XÔ CAFE · GHÉ VÀO · NGỒI XUỐNG · CÓ EM LO".
+              Dùng cho tem dán, con dấu, ly giấy, túi. Cùng 4 bản màu như logo. Thay cho logo 4 ô của bản Xo em.
 3-Linh-vat    Boss, Em Ngả, Em Ngơ: SVG và PNG nền trong suốt.
 4-Hoa-tiet    3 mẫu họa tiết lặp (Đất Nung, Kem, Rêu): giấy gói, ly, túi, tường.
-5-Bo-nhan-dien  Cẩm nang thương hiệu đầy đủ (PDF).
+Cẩm nang thương hiệu đầy đủ (PDF): 01-cam-nang/XoCafe-Bo-nhan-dien.pdf
+
+TÊN
+Xô Cafe. "Xô" là tên gọi thân của Xofa. Quán tự xưng "em", gọi khách là "bạn".
+Chữ logo viết thường: xô cafe. Trong câu văn viết: Xô Cafe. Khi nói thân mật có thể gọi tắt: "ghé Xô", "ba em nhà Xô".
+Không dùng hình cái xô trong nhận diện.
 
 MÀU
 Đất Nung   #C8553D   (màu chính)
@@ -19,8 +25,8 @@ Cát Mịn    #E8D5B5   (màu phụ)
 Mã CMYK trong cẩm nang chỉ là quy đổi tham khảo, cần in thử để chốt màu.
 
 PHÔNG CHỮ (miễn phí, Google Fonts, giấy phép mở OFL)
-Baloo 2 ExtraBold   tiêu đề, tên món
+Baloo 2 ExtraBold   chữ logo, tiêu đề, tên món
 Be Vietnam Pro      nội dung, giá
 Patrick Hand        chữ viết tay, sticker
 
-TÊN TÀI KHOẢN GỢI Ý: @xoem.ecopark (kiểm tra còn trống trước khi tạo)
+TÊN TÀI KHOẢN GỢI Ý: @xocafe.ecopark, tên miền xocafe.vn (kiểm tra còn trống trước khi tạo)
