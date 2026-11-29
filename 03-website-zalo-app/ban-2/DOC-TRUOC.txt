@@ -1,0 +1,29 @@
+MÀN HÌNH BẢN 2 · “BẠN GỌI, XÔ ĐÂY.” (29/11/2026)
+
+Đây là bản đang dùng làm chuẩn cho website, màn quầy và ứng dụng Zalo. Lấy từ bản đề xuất bản 2 đã được chủ quán giao quyền chốt.
+Các màn hình bản 1 ở thư mục website/, app-khach/, app-nhan-vien/, tong-hop/ và bản bấm thử docs/ vẫn giữ để đối chiếu luồng
+và các màn chưa vẽ lại; logo trong các bản đó đã đổi sang A2 “Ô đây”.
+
+web/
+  trang-chu-1280.png, trang-chu-360.png     Trang chủ website, máy tính và điện thoại.       Thay website/W01_Home.jpg
+  thuc-don-1280.png, thuc-don-360.png       Đầu trang Thực đơn.                              Thay phần đầu website/W02_Menu.jpg
+  dat-ban-1280.png, dat-ban-360.png         Đầu trang Đặt bàn.                               Thay phần đầu website/W03_Booking.jpg
+  quay-hang-doi-1280x800.png                Màn quầy trên máy tính bảng: hàng đợi.           Thay app-nhan-vien/S16_Bar.png (thanh trên, hàng đợi)
+  quay-don-1280x800.png                     Màn quầy: một đơn.                               Thay phần chi tiết đơn của S16_Bar.png
+zalo/
+  c01-trang-chu.png                         Ứng dụng khách: Trang chủ.                       Thay app-khach/C01_Home.png
+  c02-thuc-don.png                          Ứng dụng khách: Thực đơn.                        Thay app-khach/C02_Menu.png
+  c06-don-cua-ban.png                       Ứng dụng khách: Đơn của bạn (“Món của bạn đây!”). Thay app-khach/C06_Track.png
+  c08-toi.png                               Ứng dụng khách: Tôi.                             Thay app-khach/C08_Account.png
+  s01-vao-ca.png                            Ứng dụng nhân viên: Vào ca (“Em đây!”).          Thay app-nhan-vien/S01_CheckIn.png
+
+KHÁC BẢN 1 Ở ĐÂU
+- Câu mở trang và lời chào là “Bạn gọi, Xô đây.” / “chào bạn, Xô đây!”. Khẩu hiệu “Ghé vào. Ngồi xuống. Có em lo.” giữ nguyên.
+- Hình minh họa là món thật (10 món có sao) và mặt tiền vẽ tay, thay ghế-cốc đổi màu. Ba em linh vật vẫn có mục riêng.
+- Logo A2 “Ô đây”; họa tiết ô nói, ô ghim, ô chỉ.
+- Chữ “đây” không dùng cho lỗi, tiền, pháp lý: các màn đó giữ lời của bản 1.
+
+LƯU Ý
+- Giá trên hình lấy từ máy POS (11/2026); thành phần món là suy ra từ tên món. Chủ quán kiểm lại trước khi đưa lên website, ứng dụng.
+- Số đánh giá, khoảng cách, ngày tháng trên hình là ví dụ.
+- Những màn bản 2 chưa vẽ (giỏ hàng, thanh toán, tích điểm, các màn quản lý…) dùng bản 1 với logo A2 và quy tắc giọng nói ở cẩm nang trang 10, 11.
