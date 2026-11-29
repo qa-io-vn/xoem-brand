@@ -32,6 +32,9 @@ BỘ FILE THƯƠNG HIỆU XÔ ĐÂY
               do-phu-sa (in trên nền ngà), nau-mot-mau (in tem, khắc, đóng dấu; ấn đỏ thành ấn đục chữ).
               SVG chữ đã chuyển thành nét, PNG nền trong suốt. Ảnh ghép lên ly: 05-luu-tru/coc-giay-chu-dong-tu/XO-20-ban/.
               Chọn xong 1 bản thì gửi nhà in file SVG đó cùng file gốc của bộ ly.
+7-O-day       Họa tiết "ô đây" của bản 2: ô trái tim của logo, một góc nhọn. Ba dáng: ô nói (lời đáp, bài đăng),
+              ô ghim (bản đồ, cửa kính, số bàn, túi), ô chỉ (tem tên, nhãn giá, thẻ tên). SVG và PNG nền trong suốt.
+              Đọc HUONG-DAN.txt và xem Xem-truoc-o-day.jpg trước.
 Cẩm nang thương hiệu đầy đủ (PDF): 01-cam-nang/XoDay-Bo-nhan-dien.pdf
 
 TÊN

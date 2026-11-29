@@ -1,0 +1,26 @@
+Ô ĐÂY · HỌA TIẾT CỦA XÔ ĐÂY (bản 2, 29/11/2026)
+
+Ô đây là chính ô trái tim của logo, một góc ngoài kéo nhọn lại. Ý tưởng: "Bạn gọi, Xô đây."
+Xem Xem-truoc-o-day.jpg trước. File SVG để in và cắt decal, PNG nền trong suốt để dùng nhanh. Các ô để trống: chữ đặt lên sau.
+
+BA DÁNG
+O-noi   Ô nói: đứng thẳng, góc nhọn ở dưới trái như đuôi bóng nói. Dùng cho lời đáp, lời chào, bài đăng.
+        Ví dụ: "Xô đây!", "Món của bạn đây!", "Em đây!".
+O-ghim  Ô ghim: xoay 45°, bo tròn hết cỡ, trái tim ở giữa, góc nhọn là mũi ghim. Dùng cho bản đồ, cửa kính, số bàn, túi.
+        Bản có viền Nâu dùng khi ghim đặt trên hình vẽ hoặc ảnh.
+O-chi   Ô chỉ: ô ngang viền Nâu, góc nhọn chĩa vào món hay người. Dùng cho tem tên trên ly, nhãn giá, thẻ tên.
+        Ví dụ: "của Lan đây", "Em Linh đây!".
+
+QUY TẮC
+- Bo góc 20% cạnh ngắn như ô logo; góc nhọn bo 3%. Giữ đúng tỉ lệ, không kéo méo.
+- Màu Đất Nung #C8553D, hoặc Kem #F6EEDF viền Nâu #2B1D16. Mỗi bố cục chỉ một ô đây.
+- Góc nhọn luôn chĩa về phía người hay thứ đang được nói tới. Cần chĩa hướng khác thì lật cả ô.
+- Chữ Kem trên ô Đất Nung chỉ dùng nét đậm (Baloo 2 ExtraBold) từ 24 px. Chữ nhỏ hơn đặt trên Đất Nung đậm #B44C37.
+- Không dùng chữ Vàng Bơ trên nền sáng.
+- Không thêm mắt, tai, tay. Không biến thành hình khác. Không vẽ cái xô.
+- Linh vật không cầm, không đội, không đứng trong ô đây.
+- Ghim trái tim không thay ảnh đại diện: ảnh đại diện luôn là bốn ô của logo.
+- Chữ "đây" trong ô luôn đủ dấu, đứng cuối câu, mỗi màn hình hay mỗi tấm biển tối đa một lần. Không dùng cho lỗi, tiền, pháp lý.
+- Họa tiết lặp của bản 1 (thư mục 4-Hoa-tiet) vẫn dùng cho giấy gói, ly, túi.
+
+Dựng lại: node 04-ma-nguon-thiet-ke/scripts-xocafe/motif.js (chạy từ thư mục gốc của kho).
