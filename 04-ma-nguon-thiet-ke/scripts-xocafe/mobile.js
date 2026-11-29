@@ -24,8 +24,11 @@ const AFTER = {
     Object.assign(root.style, { display: 'flex', flexDirection: 'column', gap: '22px', padding: '36px 22px 28px' });
     const logo = hero.querySelector('svg'); logo.setAttribute('width', 92); logo.setAttribute('height', 92);
     hero.firstElementChild.style.gap = '14px';
-    const word = [...hero.querySelectorAll('div')].find(d => d.textContent.trim() === 'xô đây');
+    const word = hero.querySelector('[data-wordmark]'); // chữ logo đã thành nét (relockup.js): thu cả khung chữ lẫn hình
+    const wk = 88 / parseFloat(word.style.fontSize), ws = word.querySelector('svg');
     Object.assign(word.style, { fontSize: '88px', paddingTop: '10px' });
+    for (const at of ['width', 'height']) ws.setAttribute(at, ws.getAttribute(at) * wk);
+    ws.style.margin = ws.style.margin.replace(/-?[\d.]+px/g, m => parseFloat(m) * wk + 'px');
     const [tag, intro] = [...hero.children].slice(1);
     tag.style.fontSize = '32px'; intro.style.fontSize = '17px';
     hero.style.gap = '18px';
