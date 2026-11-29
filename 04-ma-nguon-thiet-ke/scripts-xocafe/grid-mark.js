@@ -1,4 +1,4 @@
-// Logo 4 ô của Xô Cafe: X O / trái tim + ly cà phê, đọc “Xô yêu cà phê” (chủ quán chốt ngày 27/11/2026,
+// Logo 4 ô của Xô Đây: X O / trái tim + ly cà phê, đọc “Xô yêu cà phê” (chủ quán chốt ngày 27/11/2026,
 // theo khung logo Xofa; thay cho bản X O / X X dùng trước đó cùng ngày).
 // Dùng chung cho file logo, dấu tròn, trang cẩm nang, website và app.
 //   inner(opt)        nội dung vẽ trong hệ tọa độ 0..212
@@ -65,7 +65,7 @@ function inner(opt = {}) {
 }
 function svg(size, opt = {}, o = {}) {
   const pad = o.pad === false ? 0 : PAD, vb = SIZE + 2 * pad;
-  return `<svg width="${size}" height="${size}" viewBox="${-pad} ${-pad} ${vb} ${vb}" role="img" aria-label="Logo Xô Cafe" style="${o.style || 'display: block; flex-shrink: 0'}">${inner(opt)}</svg>`;
+  return `<svg width="${size}" height="${size}" viewBox="${-pad} ${-pad} ${vb} ${vb}" role="img" aria-label="Logo Xô Đây" style="${o.style || 'display: block; flex-shrink: 0'}">${inner(opt)}</svg>`;
 }
 // một ô đứng riêng (0..100, cộng tràn viền), để in miếng dán đè lên từng ô của biển cũ
 function cell(i, opt = 'mau', bleed = 0) {

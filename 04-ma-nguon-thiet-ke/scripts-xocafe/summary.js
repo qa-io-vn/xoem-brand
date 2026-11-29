@@ -1,5 +1,5 @@
-// One-image overview board of the Xô Cafe identity. Run from repo root.
-// node 04-ma-nguon-thiet-ke/scripts-xocafe/summary.js 01-cam-nang/XoCafe-Tong-quan.jpg
+// One-image overview board of the Xô Đây identity. Run from repo root.
+// node 04-ma-nguon-thiet-ke/scripts-xocafe/summary.js 01-cam-nang/XoDay-Tong-quan.jpg
 const fs = require('fs'), path = require('path');
 const puppeteer = require('puppeteer-core');
 const R = process.cwd();
@@ -7,7 +7,7 @@ const u = p => 'file:///' + path.resolve(R, p).split(path.sep).join('/');
 const out = process.argv[2];
 
 const BOOK = require('./book-order.json');
-const bookTitle = n => fs.readFileSync(`${R}/04-ma-nguon-thiet-ke/cam-nang/${n}.dc.html`, 'utf8').match(/<title>([^<]*)<\/title>/)[1].replace(/^Xô Cafe – /, '');
+const bookTitle = n => fs.readFileSync(`${R}/04-ma-nguon-thiet-ke/cam-nang/${n}.dc.html`, 'utf8').match(/<title>([^<]*)<\/title>/)[1].replace(/^Xô Đây – /, '');
 const WEB = [['W01_Home', 'Trang chủ'], ['W02_Menu', 'Thực đơn'], ['W03_Booking', 'Đặt bàn'], ['W04_Shop', 'Quà lưu niệm'], ['W05_Story', 'Câu chuyện'], ['W06_Events', 'Sự kiện'], ['W07_Careers', 'Tuyển dụng'], ['W08_Blog', 'Góc đọc']];
 const APP = [['app-khach/C01_Home', 'Trang chủ'], ['app-khach/C02_Menu', 'Thực đơn'], ['app-khach/C03_Item', 'Chi tiết món'], ['app-khach/C04_Cart', 'Giỏ hàng'], ['app-khach/C06_Track', 'Theo dõi đơn'], ['app-khach/C07_Points', 'Tích điểm'],
   ['app-nhan-vien/S09_Login', 'NV · Đăng nhập'], ['app-nhan-vien/S01_CheckIn', 'NV · Vào ca'], ['app-nhan-vien/S02_Queue', 'NV · Pha chế'], ['app-nhan-vien/S15_Shipper', 'Shipper · Đơn giao'], ['app-nhan-vien/S05_Stock', 'NV · Còn/hết món'], ['app-nhan-vien/S06_Dashboard', 'QL · Tổng quan']];
@@ -81,10 +81,10 @@ figcaption.s { font-size: 13px; font-weight: 600; margin-top: 6px; text-align: c
 <div class="top">
   <div class="hero">
     <div class="eb">Bộ nhận diện thương hiệu · 2026</div>
-    <img class="logo" src="${L('XoCafe-logo-ngang-mau.svg')}">
+    <img class="logo" src="${L('XoDay-logo-ngang-mau.svg')}">
     <div class="slogan">Ghé vào. Ngồi xuống. Có em lo.</div>
-    <p class="story">Quán cà phê pha chậm ở 93 Marina, Ecopark. <b>“Xô” là tên gọi thân của Xofa.</b> Quán xưng “em”, và luôn có ba em Boss, Em Ngả, Em Ngơ lo cho bạn từ ly đầu tiên tới lúc về.</p>
-    <div class="meta"><span class="pill">Logo: xô (viết thường)</span><span class="pill">Câu văn: Xô Cafe</span><span class="pill">Gọi thân: “ghé Xô”</span><span class="pill">@xocafe.ecopark · xocafe.vn</span></div>
+    <p class="story">Quán cà phê pha chậm ở 93 Marina, Ecopark. <b>“Xô” là tên gọi thân của Xofa; “đây” là quán đáp “Xô đây!”.</b> Quán xưng “em”, và luôn có ba em Boss, Em Ngả, Em Ngơ lo cho bạn từ ly đầu tiên tới lúc về.</p>
+    <div class="meta"><span class="pill">Logo: xô đây (viết thường)</span><span class="pill">Câu văn: Xô Đây</span><span class="pill">Gọi thân: “ghé Xô”</span><span class="pill">@xoday.ecopark · xoday.vn</span></div>
   </div>
   <div class="trio">
     <figure><img src="${M('Em-Ngo')}"><figcaption>Em Ngơ<small>trà &amp; cây</small></figcaption></figure>
@@ -97,11 +97,11 @@ figcaption.s { font-size: 13px; font-weight: 600; margin-top: 6px; text-align: c
   <div class="card">
     <div class="eb">Logo &amp; dấu tròn</div>
     <div class="logos">
-      <div class="lt" style="background:#2B1D16"><img src="${L('XoCafe-logo-doc-nen-toi.svg')}"></div>
-      <div class="lt" style="background:#F6EEDF"><img src="${D('XoCafe-dau-tron-mau.svg')}"></div>
-      <div class="lt" style="background:#C8553D"><img src="${L('XoCafe-bieu-tuong-trang.svg')}"></div>
-      <div class="lt" style="background:#FFFFFF"><img src="${D('XoCafe-dau-tron-den.svg')}"></div>
-      <div class="lt wide" style="background:#F2C14E"><img src="${L('XoCafe-chu-mau.svg')}"></div>
+      <div class="lt" style="background:#2B1D16"><img src="${L('XoDay-logo-doc-nen-toi.svg')}"></div>
+      <div class="lt" style="background:#F6EEDF"><img src="${D('XoDay-dau-tron-mau.svg')}"></div>
+      <div class="lt" style="background:#C8553D"><img src="${L('XoDay-bieu-tuong-trang.svg')}"></div>
+      <div class="lt" style="background:#FFFFFF"><img src="${D('XoDay-dau-tron-den.svg')}"></div>
+      <div class="lt wide" style="background:#F2C14E"><img src="${L('XoDay-chu-mau.svg')}"></div>
     </div>
     <p class="cap">Logo bốn ô: X O, trái tim, ly cà phê. 4 kiểu × 4 màu, SVG chữ đã thành nét. Dấu tròn cho tem, con dấu, ly giấy.</p>
   </div>
@@ -128,7 +128,7 @@ figcaption.s { font-size: 13px; font-weight: 600; margin-top: 6px; text-align: c
 
 <div class="row"><div class="card">
   <div class="eb">Cẩm nang thương hiệu · ${BOOK.length} trang · 5 phần: nền tảng, yếu tố lõi, ứng dụng, trải nghiệm &amp; dịch vụ, quản trị &amp; pháp lý</div>
-  <div class="book">${BOOK.map((n, i) => { const nn = String(i).padStart(2, '0'); return `<figure><img src="${u(`01-cam-nang/trang/XoCafe-${nn}-${n}.jpg`)}"><figcaption>${nn} · ${bookTitle(n)}</figcaption></figure>`; }).join('')}</div>
+  <div class="book">${BOOK.map((n, i) => { const nn = String(i).padStart(2, '0'); return `<figure><img src="${u(`01-cam-nang/trang/XoDay-${nn}-${n}.jpg`)}"><figcaption>${nn} · ${bookTitle(n)}</figcaption></figure>`; }).join('')}</div>
 </div></div>
 
 <div class="row r4">
@@ -143,13 +143,13 @@ figcaption.s { font-size: 13px; font-weight: 600; margin-top: 6px; text-align: c
 </div>
 
 <div class="foot">
-  <span><b>Xô Cafe</b> · 93 Marina, Ecopark, Văn Giang, Hưng Yên · Mở cửa 07:00–23:00</span>
+  <span><b>Xô Đây</b> · 93 Marina, Ecopark, Văn Giang, Hưng Yên · Mở cửa 07:00–23:00</span>
   <span>Tên tài khoản, tên miền là gợi ý, cần kiểm tra còn trống · Giá và món trong ảnh là minh họa</span>
 </div>
 </body></html>`;
 
 (async () => {
-  const tmp = path.join(require('os').tmpdir(), '_xocafe_summary.html');
+  const tmp = path.join(require('os').tmpdir(), '_xoday_summary.html');
   fs.writeFileSync(tmp, html);
   const b = await puppeteer.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--allow-file-access-from-files'] });
   const p = await b.newPage();

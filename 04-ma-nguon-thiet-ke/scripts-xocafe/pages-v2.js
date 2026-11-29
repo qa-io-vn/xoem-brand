@@ -1,4 +1,6 @@
 // Handbook v2: new pages (strategy, rules, service, governance, legal) + new order + renumbering.
+// WARNING: this REWRITES 11 pages from scratch and overwrites later hand edits in them (e.g. Platform, Legal, Launch);
+// the .dc.html files are the source of truth. Not run for the rename to Xô Đây (29/11/2026); its texts were only kept in step.
 // Run from repo root: node 04-ma-nguon-thiet-ke/scripts-xocafe/pages-v2.js
 const fs = require('fs'), path = require('path');
 const DIR = path.join(process.cwd(), '04-ma-nguon-thiet-ke/cam-nang');
@@ -66,7 +68,7 @@ function page(name, eyebrow, title, h2, lead, body) {
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Xô Cafe – ${title}</title>
+<title>Xô Đây – ${title}</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -97,7 +99,7 @@ const P = {};
 // ---------- 01 Mục lục ----------
 const TITLES = {};
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.dc.html'))) {
-  const m = fs.readFileSync(path.join(DIR, f), 'utf8').match(/<title>Xô Cafe – ([^<]*)<\/title>/); if (m) TITLES[f.replace('.dc.html', '')] = m[1];
+  const m = fs.readFileSync(path.join(DIR, f), 'utf8').match(/<title>Xô Đây – ([^<]*)<\/title>/); if (m) TITLES[f.replace('.dc.html', '')] = m[1];
 }
 const NEWTITLES = { Contents: 'Mục lục', Platform: 'Nền tảng thương hiệu', ColorAccess: 'Màu cho chữ và thang chữ', CharacterRules: 'Quy tắc dùng nhân vật', VoiceStyle: 'Giọng chức năng và văn phong', Photo: 'Ảnh và app giao đồ ăn',
   Service: 'Sổ tay tạp dề', Sensory: 'Ly phin Boss pha và giác quan', Launch: 'Ra mắt nội bộ trước', Governance: 'Giữ thương hiệu và đo lường', Legal: 'Pháp lý' };
@@ -110,7 +112,7 @@ P.Contents = page('Contents', 'MỤC LỤC', 'Mục lục', 'Một cuốn, năm 
     rows(ORDER.slice(pt.from, pt.to + 1).map(n => `<b style="color: ${C.terraD}">${num(n)}</b>&nbsp;&nbsp;${TITLES[n] || n}`), 13.5) +
     `<div style="margin-top: auto; padding-top: 10px; border-top: 2px solid ${C.sand}">${eb('AI DÙNG', C.muted)}${p(pt.who, 13)}</div>`, { gap: 8, pad: '20px 20px 18px' })).join(''), 16, 'flex-grow: 1') +
   `<div style="display: flex; gap: 16px; align-items: stretch; margin-top: 16px">` +
-  card(`${eb('LÕI CỐ ĐỊNH')}<div style="${FB} font-size: 15px; font-weight: 600; color: ${C.esp}">Logo bốn ô + chữ “xô” · màu Đất Nung · ba phông chữ · câu “Ghé vào. Ngồi xuống. Có em lo.” · ba em Boss, Em Ngả, Em Ngơ. Mọi bố cục luôn có Đất Nung hoặc logo bốn ô.</div>`, { bg: '#FFFFFF', grow: true, pad: '14px 20px', gap: 4 }) +
+  card(`${eb('LÕI CỐ ĐỊNH')}<div style="${FB} font-size: 15px; font-weight: 600; color: ${C.esp}">Logo bốn ô + chữ “xô đây” · màu Đất Nung · ba phông chữ · câu “Ghé vào. Ngồi xuống. Có em lo.” · ba em Boss, Em Ngả, Em Ngơ. Mọi bố cục luôn có Đất Nung hoặc logo bốn ô.</div>`, { bg: '#FFFFFF', grow: true, pad: '14px 20px', gap: 4 }) +
   card(`${eb('PHIÊN BẢN', C.butter)}<div style="${FB} font-size: 15px; font-weight: 600; color: ${C.cream}">2.0 · 11/2026 · Người giữ thương hiệu: [TÊN CHỦ QUÁN] · [SỐ ĐIỆN THOẠI]</div>`, { bg: C.esp, pad: '14px 20px', gap: 4, extra: 'width: 560px' }) +
   `</div>`);
 
@@ -118,10 +120,10 @@ P.Contents = page('Contents', 'MỤC LỤC', 'Mục lục', 'Một cuốn, năm 
 P.Platform = page('Platform', 'NỀN TẢNG THƯƠNG HIỆU', 'Nền tảng thương hiệu', 'Một chỗ quen để ghé', '',
   grid('minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr)',
     col(
-      card(`${eb('CÂU ĐỊNH VỊ', C.butter)}<div style="${FD} font-size: 25px; color: ${C.cream}; line-height: 1.18">Cho người sống và làm việc quanh Ecopark cần một chỗ ngồi lâu, Xô Cafe là quán cà phê phin xưng “em”: khách chỉ việc ngồi, các em lo phần còn lại.</div>${p('Khác chuỗi lớn ở chỗ không ai hối khách; khác quán mang đi ở chỗ ngồi êm và có người lo; khác quán “làm việc” ở chỗ ấm và thân.', 14, C.cream)}`, { bg: C.terraD, pad: '24px 26px', gap: 12 }) +
+      card(`${eb('CÂU ĐỊNH VỊ', C.butter)}<div style="${FD} font-size: 25px; color: ${C.cream}; line-height: 1.18">Cho người sống và làm việc quanh Ecopark cần một chỗ ngồi lâu, Xô Đây là quán cà phê phin xưng “em”: khách chỉ việc ngồi, các em lo phần còn lại.</div>${p('Khác chuỗi lớn ở chỗ không ai hối khách; khác quán mang đi ở chỗ ngồi êm và có người lo; khác quán “làm việc” ở chỗ ấm và thân.', 14, C.cream)}`, { bg: C.terraD, pad: '24px 26px', gap: 12 }) +
       grid('1fr 1fr', card(`${eb('CỐT LÕI')}${h3('Có em lo', 30, C.terraD)}${p('Ba chữ quyết định mọi thứ: món, chỗ ngồi, lời nói, cách dọn bàn.', 13.5)}`) +
         card(`${eb('TẦM NHÌN 3 NĂM')}${p('Là “phòng khách chung” của khu Marina: hàng xóm hẹn nhau ở Xô mà không cần hỏi ở đâu.', 14)}`), 14) +
-      card(`${eb('GIỚI THIỆU NGẮN · DÙNG Ở MỌI KÊNH')}${p('Xô Cafe (tên thân của Xofa) là quán cà phê phin ở 93 Marina, Ecopark. Ghế êm, Wi‑Fi mạnh, mở cửa 07:00–23:00. Ghé vào, ngồi xuống, có em lo.', 15)}`, { grow: true }), 14) +
+      card(`${eb('GIỚI THIỆU NGẮN · DÙNG Ở MỌI KÊNH')}${p('Xô Đây (Xô là tên thân của Xofa) là quán cà phê phin ở 93 Marina, Ecopark. Ghế êm, Wi‑Fi mạnh, mở cửa 07:00–23:00. Ghé vào, ngồi xuống, có em lo.', 15)}`, { grow: true }), 14) +
     col(
       card(`${eb('KHÁCH CỦA XÔ · GIẢ ĐỊNH, CẦN PHỎNG VẤN 10–15 KHÁCH QUEN')}` + kv([
         ['Cư dân', 'Sáng 07:00–10:00. Ly phin mang đi khi dắt chó, đi dạo. Cần nhanh mà vẫn được chào tên.'],
@@ -199,12 +201,12 @@ P.VoiceStyle = page('VoiceStyle', 'GIỌNG CHỨC NĂNG & VĂN PHONG', 'Giọng 
   grid('minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.05fr)',
     card(`${eb('GIỌNG CHỨC NĂNG · VÍ DỤ')}` +
       said('GIỜ MỞ CỬA', 'Mở cửa 07:00–23:00, cả cuối tuần.') +
-      said('WI‑FI', 'Wi‑Fi: Xo Cafe · Mật khẩu: [MẬT KHẨU]') +
+      said('WI‑FI', 'Wi‑Fi: XoDay · Mật khẩu: [MẬT KHẨU]') +
       said('LỖI THANH TOÁN', 'Thanh toán chưa xong. Tiền chưa bị trừ. Thử lại hoặc trả tại quầy.') +
       said('HẾT MÓN', 'Bạc xỉu tạm hết. Có cà phê phin sữa thay thế.') +
       said('NHÀ VỆ SINH', 'Nhà vệ sinh · đi thẳng, rẽ trái.'), { gap: 2 }) +
     card(`${eb('VĂN PHONG')}` + kv([
-      ['Tên quán', 'Xô Cafe trong câu văn; logo chỉ ghi “xô”'],
+      ['Tên quán', 'Xô Đây trong câu văn; logo ghi “xô đây” viết thường; gọi thân là “Xô”'],
       ['Giá', '35.000đ · dấu chấm ngăn nghìn, “đ” viết liền'],
       ['Giờ', '07:00–23:00 · 24 giờ, gạch nối dài'],
       ['Ngày', '26/11/2026'],
@@ -213,7 +215,7 @@ P.VoiceStyle = page('VoiceStyle', 'GIỌNG CHỨC NĂNG & VĂN PHONG', 'Giọng 
       ['Emoji', 'Tối đa 1 trên mạng xã hội; không dùng trên biển, menu, app'],
     ], 13.5, '92px'), { gap: 6 }) +
     col(card(`${eb('XƯNG HÔ')}${p('<b>Khi viết:</b> quán xưng “em”, gọi khách là “bạn”.', 14)}${p('<b>Khi nói trực tiếp:</b> nhân viên xưng hô theo tuổi khách (anh, chị, cô, chú), vẫn giữ “dạ”. Không đọc kịch bản.', 14)}`, { gap: 8 }) +
-      card(`${eb('SONG NGỮ · LUẬT 75/2025/QH15, TỪ 1/1/2026')}${p('Tiếng Việt luôn đặt trên. Chữ nước ngoài không lớn quá 3/4 cỡ chữ tiếng Việt và đặt bên dưới. Tên thương hiệu “Xô Cafe” giữ nguyên.', 14)}` +
+      card(`${eb('SONG NGỮ · LUẬT 75/2025/QH15, TỪ 1/1/2026')}${p('Tiếng Việt luôn đặt trên. Chữ nước ngoài không lớn quá 3/4 cỡ chữ tiếng Việt và đặt bên dưới. Tên thương hiệu “Xô Đây” giữ nguyên.', 14)}` +
         `<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px">${[['Mở cửa', 'Open'], ['Mang đi', 'Take away'], ['Gọi món tại đây', 'Order here']].map(([v, e]) => `<div style="background: ${C.esp}; border-radius: 12px; padding: 10px; text-align: center"><div style="${FD} font-size: 20px; color: ${C.cream}; line-height: 1.05">${v}</div><div style="${FB} font-size: 11px; color: ${C.butter}; margin-top: 2px">${e}</div></div>`).join('')}</div>` +
         p('Phạt 10–15 triệu đồng nếu biển chỉ có chữ nước ngoài (Nghị định 87/2026).', 12.5, C.muted), { gap: 8, grow: true }), 14),
     16, 'flex-grow: 1'));
@@ -283,17 +285,17 @@ const tl = (when, what, items, color) => `<div style="display: flex; flex-direct
 P.Launch = page('Launch', 'RA MẮT NỘI BỘ TRƯỚC', 'Ra mắt nội bộ trước', 'Đổi tên từ trong quầy ra',
   'Các em hiểu lời hứa trước, khách quen nghe trước, rồi mới treo biển. Giữ lịch sử của Xofa thay vì xóa đi.',
   grid('repeat(5, minmax(0, 1fr))',
-    tl('TUẦN −4', 'Giấy tờ', ['Tra cứu “Xô”, “Xofa” ở Cục Sở hữu trí tuệ', 'Nộp đơn nhãn hiệu nhóm 43, 30', 'Chốt nội dung biển theo luật'], C.esp) +
+    tl('TUẦN −4', 'Giấy tờ', ['Tra cứu “Xô Đây”, “Xô”, “Xofa” ở Cục Sở hữu trí tuệ', 'Nộp đơn nhãn hiệu nhóm 43, 30', 'Chốt nội dung biển theo luật'], C.esp) +
     tl('TUẦN −3', 'In thử', ['In thử màu trên ly, túi, decal', 'Đặt làm biển', 'In thẻ tạp dề, bảng tên “Em + tên”'], C.muted) +
     tl('TUẦN −2', 'Tối đào tạo', ['Đóng cửa sớm một buổi', 'Lời hứa và ba bước phục vụ', 'Chuẩn phin Boss pha, giọng nói', 'Mỗi người pha thử, phục vụ thử'], C.terraD) +
-    tl('TUẦN −1', 'Khách quen xem trước', ['Mời khách quen thời Xofa qua Zalo', 'Hỏi: nghe “Xô” nghĩ đến gì?', 'Ghi lại góp ý, sửa trước ngày ra mắt'], C.mossD) +
-    tl('NGÀY 0 → 3 THÁNG', 'Ra mắt và ngày thứ hai', ['Đổi tên ngay trên hồ sơ Google Maps cũ để giữ đánh giá', 'Treo biển, áp phích “Xofa giờ là Xô Cafe”', 'Giữ dòng “Xô Cafe, tên thân của Xofa” trong mô tả 3–6 tháng', 'Trả lời mọi đánh giá trong 24 giờ', 'Đo chỉ số tuần đầu (trang 30)'], C.butterD),
+    tl('TUẦN −1', 'Khách quen xem trước', ['Mời khách quen thời Xofa qua Zalo', 'Hỏi: nghe “Xô Đây” nghĩ đến gì?', 'Ghi lại góp ý, sửa trước ngày ra mắt'], C.mossD) +
+    tl('NGÀY 0 → 3 THÁNG', 'Ra mắt và ngày thứ hai', ['Đổi tên ngay trên hồ sơ Google Maps cũ để giữ đánh giá', 'Treo biển, áp phích “Xofa giờ là Xô Đây”', 'Giữ dòng “Xô Đây, tên mới của Xofa” trong mô tả 3–6 tháng', 'Trả lời mọi đánh giá trong 24 giờ', 'Đo chỉ số tuần đầu (trang 30)'], C.butterD),
     14, 'flex-grow: 1') +
   grid('minmax(0, 1.3fr) minmax(0, 1fr)',
     card(`${eb('CÂU NÓI CHUNG TRONG TUẦN RA MẮT')}` + kv([
-      ['Áp phích', '“Xofa giờ là Xô Cafe. Vẫn chỗ ngồi đó, vẫn ly cà phê đó.”'],
-      ['Mô tả kênh', '“Xô Cafe, tên thân của Xofa.”'],
-      ['Nhân viên nói', '“Dạ, quán vẫn là Xofa, giờ gọi gọn là Xô ạ.”'],
+      ['Áp phích', '“Xofa giờ là Xô Đây. Vẫn chỗ ngồi đó, vẫn ly cà phê đó.”'],
+      ['Mô tả kênh', '“Xô Đây, tên mới của Xofa.”'],
+      ['Nhân viên nói', '“Dạ, quán vẫn là Xofa, giờ tên là Xô Đây, gọi gọn là Xô ạ.”'],
     ], 13.5, '104px'), { gap: 6 }) +
     card(`<div style="display: flex; align-items: flex-end; justify-content: space-around; gap: 10px">${sized(NGO, 96)}${sized(BOSS, 96)}${sized(NGA, 80)}</div>${p('Ba em có mặt ở buổi xem trước: sticker, ly sứ, thẻ tích điểm mới cho khách quen thời Xofa.', 13.5)}`, { gap: 8 }),
     14, 'margin-top: 14px'));
@@ -304,7 +306,7 @@ P.Governance = page('Governance', 'GIỮ THƯƠNG HIỆU & ĐO LƯỜNG', 'Giữ
   grid('minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr)',
     col(card(`${eb('AI GIỮ')}` + kv([['Chủ quán', 'Người giữ thương hiệu. Duyệt mọi thứ in hoặc đăng ra ngoài.'], ['Người giữ lửa', 'Mỗi ca một người: đầu ca soát biển, menu, nhạc, mùi, sofa.'], ['Nhà in, designer', 'Chỉ lấy file từ thư mục chuẩn.']], 13.5, '104px'), { gap: 6 }) +
       card(`${eb('DUYỆT')}${p('Nhân viên làm từ mẫu → chủ quán duyệt trong 24 giờ → đăng hoặc in.', 14)}${eb('SOÁT MỖI QUÝ')}${p('Liệt kê mọi thay đổi (món, nhà cung cấp, thiết bị, giờ mở cửa). Cái nào làm yếu mùi phin, ly sứ, sofa, ba em hay lời hứa thì đổi lại.', 14)}`, { gap: 6, grow: true }), 14) +
-    col(card(`${eb('THƯ MỤC CHUẨN')}<div style="${FB} font-size: 13.5px; line-height: 1.6; color: ${C.esp}; background: ${C.cream}; border-radius: 12px; padding: 10px 14px">Xo-Cafe-Thuong-hieu/<br>&nbsp;01-Logo · 02-Dau-tron<br>&nbsp;03-Nhan-vat · 04-Mau-chu<br>&nbsp;05-Mau-tu-lam · 06-Anh<br>&nbsp;07-Ban-in · 08-Cam-nang</div>${p('Tên file: XoCafe-[loại]-[biến thể]-[yyyy-mm].', 13.5)}`, { gap: 8 }) +
+    col(card(`${eb('THƯ MỤC CHUẨN')}<div style="${FB} font-size: 13.5px; line-height: 1.6; color: ${C.esp}; background: ${C.cream}; border-radius: 12px; padding: 10px 14px">Xo-Day-Thuong-hieu/<br>&nbsp;01-Logo · 02-Dau-tron<br>&nbsp;03-Nhan-vat · 04-Mau-chu<br>&nbsp;05-Mau-tu-lam · 06-Anh<br>&nbsp;07-Ban-in · 08-Cam-nang</div>${p('Tên file: XoDay-[loại]-[biến thể]-[yyyy-mm].', 13.5)}`, { gap: 8 }) +
       card(`${eb('MẪU TỰ LÀM')}` + rows(['Poster món mới A3', 'Bài đăng vuông, tin 24 giờ', 'Bảng giá A4', 'Thông báo nghỉ, đổi giờ', 'Thẻ Wi‑Fi, phiếu quà'], 13.5), { gap: 6, grow: true }), 14) +
     card(`${eb('CHỈ SỐ · ĐO TUẦN RA MẮT, RỒI MỖI QUÝ')}` + kv([
       ['Google Maps', 'Điểm trung bình, số đánh giá mới'],
@@ -322,15 +324,15 @@ P.Legal = page('Legal', 'PHÁP LÝ', 'Pháp lý', 'Giữ cái tên trước khi 
   grid('minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 0.95fr)',
     card(`${eb('NHÃN HIỆU')}` + kv([
       ['Tra cứu', '“Xô”, “Xofa” và dấu hiệu gần giống trên thư viện số của Cục Sở hữu trí tuệ, WIPO Global Brand Database'],
-      ['Mẫu nhãn', 'Logo bốn ô + chữ “xô” (logo ngang). Cân nhắc nộp riêng nhãn hình Boss, Em Ngả, Em Ngơ'],
+      ['Mẫu nhãn', 'Logo bốn ô + chữ “xô đây” (logo ngang). Cân nhắc nộp riêng nhãn hình Boss, Em Ngả, Em Ngơ'],
       ['Nhóm', '43 dịch vụ quán cà phê · 30 cà phê, trà, bánh · 35 bán lẻ nếu bán hàng hóa'],
-      ['Loại trừ', '“Cafe” là từ chung, ghi là yếu tố không bảo hộ'],
+      ['Loại trừ', '“Đây” là từ thông dụng, dễ bị ghi là yếu tố không bảo hộ; phần cần bảo hộ là “Xô” đi cùng logo'],
       ['Lệ phí', 'Giảm 50% đến hết 31/12/2026 (Thông tư 64/2025)'],
       ['Thời gian', 'Thực tế 18–24 tháng. Hỏi Cục về thẩm định nhanh và nộp qua VNeID'],
       ['Merch', 'Chỉ được bảo hộ cho hàng hóa đã đăng ký; hỏi luật sư nếu bán merch'],
     ], 13.5, '86px'), { gap: 6 }) +
     col(card(`${eb('BIỂN HIỆU')}` + rows(['Luật Quảng cáo sửa đổi 75/2025/QH15, hiệu lực 1/1/2026; Nghị định 342/2025', 'Biển ghi tên cơ sở đúng giấy đăng ký kinh doanh, địa chỉ, số điện thoại', 'Có tiếng Việt; chữ nước ngoài ≤ 3/4, đặt dưới', 'Phạt 10–15 triệu đồng (Nghị định 87/2026)', 'Hỏi phòng văn hóa về kích thước biển trước khi làm'], 13.5), { gap: 6 }) +
-      card(`${eb('MẪU DÒNG PHÁP LÝ TRÊN BIỂN')}<div style="background: ${C.esp}; border-radius: 12px; padding: 12px 14px; text-align: center"><div style="${FD} font-size: 30px; color: ${C.cream}; line-height: 1">xô</div><div style="${FB} font-size: 11.5px; font-weight: 600; letter-spacing: .06em; color: ${C.butter}; margin-top: 6px">[TÊN HỘ KINH DOANH] · 93 MARINA, ECOPARK · [SỐ ĐIỆN THOẠI]</div></div>`, { gap: 8, grow: true }), 14) +
+      card(`${eb('MẪU DÒNG PHÁP LÝ TRÊN BIỂN')}<div style="background: ${C.esp}; border-radius: 12px; padding: 12px 14px; text-align: center"><div style="${FD} font-size: 30px; color: ${C.cream}; line-height: 1">xô đây</div><div style="${FB} font-size: 11.5px; font-weight: 600; letter-spacing: .06em; color: ${C.butter}; margin-top: 6px">[TÊN HỘ KINH DOANH] · 93 MARINA, ECOPARK · [SỐ ĐIỆN THOẠI]</div></div>`, { gap: 8, grow: true }), 14) +
     col(card(`${eb('GIẤY TỜ')}` + rows(['Giấy đăng ký hộ kinh doanh', 'Giấy chứng nhận an toàn thực phẩm (cần để lên GrabFood, ShopeeFood)'], 13.5), { gap: 6 }) +
       card(`${eb('BẢN QUYỀN TÀI SẢN')}` + rows(['Phông Baloo 2, Be Vietnam Pro, Patrick Hand: giấy phép OFL, dùng thương mại được', 'Nhạc phát trong quán: kiểm tra giấy phép quyền tác giả', 'Ảnh: tự chụp hoặc có giấy phép; ảnh có mặt khách phải xin phép'], 13.5), { gap: 6, grow: true }), 14),
     16, 'flex-grow: 1'));

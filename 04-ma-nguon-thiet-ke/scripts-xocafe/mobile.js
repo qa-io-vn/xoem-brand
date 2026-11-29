@@ -2,13 +2,13 @@
 // so it reads on a phone without zooming. Run from the repo root:
 //   node 04-ma-nguon-thiet-ke/scripts-xocafe/mobile.js            # all pages → images + PDF
 //   node 04-ma-nguon-thiet-ke/scripts-xocafe/mobile.js Signage    # only pages whose name contains "Signage", images only
-// Output: 01-cam-nang/dien-thoai/XoCafe-DT-NN-Name.jpg and 01-cam-nang/XoCafe-Cam-nang-dien-thoai.pdf
+// Output: 01-cam-nang/dien-thoai/XoDay-DT-NN-Name.jpg and 01-cam-nang/XoDay-Cam-nang-dien-thoai.pdf
 const fs = require('fs'), path = require('path');
 const puppeteer = require('puppeteer-core');
 const ROOT = process.cwd();
 const SRC = `${ROOT}/04-ma-nguon-thiet-ke/cam-nang`;
 const OUT = `${ROOT}/01-cam-nang/dien-thoai`;
-const PDF = `${ROOT}/01-cam-nang/XoCafe-Cam-nang-dien-thoai.pdf`;
+const PDF = `${ROOT}/01-cam-nang/XoDay-Cam-nang-dien-thoai.pdf`;
 const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const BOOK = require('./book-order.json');
 const url = p => 'file:///' + p.replace(/\\/g, '/');
@@ -24,8 +24,8 @@ const AFTER = {
     Object.assign(root.style, { display: 'flex', flexDirection: 'column', gap: '22px', padding: '36px 22px 28px' });
     const logo = hero.querySelector('svg'); logo.setAttribute('width', 92); logo.setAttribute('height', 92);
     hero.firstElementChild.style.gap = '14px';
-    const word = [...hero.querySelectorAll('div')].find(d => d.textContent.trim() === 'xô');
-    Object.assign(word.style, { fontSize: '82px', paddingTop: '10px' });
+    const word = [...hero.querySelectorAll('div')].find(d => d.textContent.trim() === 'xô đây');
+    Object.assign(word.style, { fontSize: '88px', paddingTop: '10px' });
     const [tag, intro] = [...hero.children].slice(1);
     tag.style.fontSize = '32px'; intro.style.fontSize = '17px';
     hero.style.gap = '18px';
@@ -165,7 +165,7 @@ function FIT() {
     const dpr = Math.min(DPR, 16000 / h);
     await page.setViewport({ width: W, height: Math.min(h, 4000), deviceScaleFactor: dpr });
     const el = await page.$('x-dc > div');
-    const file = `${OUT}/XoCafe-DT-${String(p.i).padStart(2, '0')}-${p.name}.jpg`;
+    const file = `${OUT}/XoDay-DT-${String(p.i).padStart(2, '0')}-${p.name}.jpg`;
     await el.screenshot({ path: file, type: 'jpeg', quality: 86, captureBeyondViewport: true });
     let html = await page.evaluate(() => document.querySelector('x-dc > div').outerHTML);
     const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
@@ -176,11 +176,11 @@ function FIT() {
   }
   if (!filter) {
     const css = parts.map(p => `@page p${p.i}{size:${W}px ${p.h}px;margin:0}.pg${p.i}{page:p${p.i};height:${p.h}px}`).join('\n');
-    const doc = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Xô Cafe – Cẩm nang thương hiệu (bản điện thoại)</title>
+    const doc = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Xô Đây – Cẩm nang thương hiệu (bản điện thoại)</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Patrick+Hand&display=swap">
 <style>body{margin:0}a{color:#8F3A26}.pg{overflow:hidden;break-after:page}.pg:last-child{break-after:auto}\n${css}</style></head>
 <body>${parts.map(p => `<div class="pg pg${p.i}">${p.html}</div>`).join('\n')}</body></html>`;
-    const tmp = path.join(require('os').tmpdir(), '_xocafe_dien_thoai.html');
+    const tmp = path.join(require('os').tmpdir(), '_xoday_dien_thoai.html');
     fs.writeFileSync(tmp, doc);
     const page = await browser.newPage();
     await page.goto(url(tmp), { waitUntil: 'networkidle0', timeout: 60000 });

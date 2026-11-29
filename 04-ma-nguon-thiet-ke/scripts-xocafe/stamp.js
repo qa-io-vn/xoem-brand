@@ -1,4 +1,4 @@
-// Round stamp (dấu tròn) for Xô Cafe: the 4-cell logo (X O / heart + coffee cup) in the centre, name + slogan around the ring.
+// Round stamp (dấu tròn) for Xô Đây: the 4-cell logo (X O / heart + coffee cup) in the centre, name + slogan around the ring.
 const path = require('path');
 const grid = require('./grid-mark.js');
 const ot = require('opentype.js');
@@ -59,6 +59,6 @@ function bodyOutlined(scheme) {
   return frame(sc) + `<g fill="${sc.text}">${out}</g>` + centre(scheme, sc);
 }
 function html(scheme, size, id) {
-  return `<svg width="${size}" height="${size}" viewBox="0 0 240 240" role="img" aria-label="Dấu tròn Xô Cafe" style="display: block; flex-shrink: 0">${body(scheme, id)}</svg>`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 240 240" role="img" aria-label="Dấu tròn Xô Đây" style="display: block; flex-shrink: 0">${body(scheme, id)}</svg>`;
 }
 module.exports = { html, body, bodyOutlined, S, RING_TEXT };

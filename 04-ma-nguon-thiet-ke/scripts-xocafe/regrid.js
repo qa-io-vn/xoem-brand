@@ -1,9 +1,9 @@
-// Vẽ lại mọi logo 4 ô đã chèn trong trang (aria-label "Logo Xô Cafe") theo grid-mark.js hiện tại.
+// Vẽ lại mọi logo 4 ô đã chèn trong trang (aria-label "Logo Xô Đây") theo grid-mark.js hiện tại.
 // Giữ cỡ, kiểu và màu ô của từng chỗ. Chạy lại mỗi khi sửa grid-mark.js. Chạy từ thư mục gốc.
 const fs = require('fs'), path = require('path');
 const grid = require('./grid-mark.js');
 const SRC = path.join(process.cwd(), '04-ma-nguon-thiet-ke');
-const RE = /<svg width="([\d.]+)" height="[\d.]+" viewBox="-22 -22 256 256" role="img" aria-label="Logo Xô Cafe" style="([^"]*)">([\s\S]*?)<\/svg>/g;
+const RE = /<svg width="([\d.]+)" height="[\d.]+" viewBox="-22 -22 256 256" role="img" aria-label="Logo Xô Đây" style="([^"]*)">([\s\S]*?)<\/svg>/g;
 let total = 0;
 for (const dir of ['cam-nang', 'website-zalo-app']) {
   for (const f of fs.readdirSync(path.join(SRC, dir)).filter(f => f.endsWith('.dc.html'))) {

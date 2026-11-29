@@ -5,7 +5,7 @@ const f = '04-ma-nguon-thiet-ke/cam-nang/LogoRules.dc.html'; // run from repo ro
 let s = fs.readFileSync(f, 'utf8');
 let k = 0;
 const specs = [['mau', 206, 'lr1'], ['den', 128, 'lr2']];
-s = s.replace(/<svg[^>]*aria-label="Dấu tròn Xô Cafe"[^>]*>[\s\S]*?<\/svg>/g, () => { const [sch, size, id] = specs[k++]; return stamp.html(sch, size, id); });
+s = s.replace(/<svg[^>]*aria-label="Dấu tròn Xô Đây"[^>]*>[\s\S]*?<\/svg>/g, () => { const [sch, size, id] = specs[k++]; return stamp.html(sch, size, id); });
 if (k !== 2) throw new Error('expected 2 stamps, got ' + k);
 fs.writeFileSync(f, s);
 console.log('stamps replaced', k);

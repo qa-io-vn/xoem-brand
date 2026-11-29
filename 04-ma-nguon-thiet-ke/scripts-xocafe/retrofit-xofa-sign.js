@@ -1,5 +1,5 @@
-// Biển Xofa đã in: dán đè để thành logo Xô, không in lại cả biển.
-// 4 miếng dán từng ô (X, O, trái tim, ly cà phê) + 1 tấm chữ “xô” che chữ Xofa và dòng tiếng Anh.
+// Biển Xofa đã in: dán đè để thành logo Xô Đây, không in lại cả biển.
+// 4 miếng dán từng ô (X, O, trái tim, ly cà phê) + 1 tấm chữ “xô đây” che chữ Xofa và dòng tiếng Anh.
 // Ghi file in vào 02-bo-file-thuong-hieu/5-Dan-de-bien-Xofa/. Chạy từ thư mục gốc của kho.
 const fs = require('fs'), path = require('path');
 const ot = require('opentype.js');
@@ -7,21 +7,22 @@ const puppeteer = require('puppeteer-core');
 const grid = require('./grid-mark.js');
 const ROOT = process.cwd();
 const OUT = `${ROOT}/02-bo-file-thuong-hieu/5-Dan-de-bien-Xofa`;
-const F = ot.loadSync(path.join(__dirname, 'fonts/Baloo2-800-latin.woff'));
+// Baloo 2 ExtraBold đủ bộ: bản latin của web không có chữ đ
+const F = ot.loadSync(path.join(__dirname, 'fonts/Baloo2-ExtraBold.ttf'));
 const ESP = '#2B1D16', CREAM = '#F6EEDF', TERRA = '#C8553D', TD = '#B44C37', BUTTER = '#F2C14E', MUTED = '#6A5A4F', LINE = '#E6D8C0';
 const BLEED = 3;                 // tràn viền 3% cạnh ô, để không lộ màu đồng cũ ở mép
 const NAMES = ['X', 'O', 'tim', 'ly'];
 const SIGN = { 'nen-sang': { bg: '#F5EEE2', scheme: 'mau' }, 'nen-toi': { bg: '#241B13', scheme: 'nen-toi' } };
 
-// chữ “xô” đã thành nét
-const wm = (() => { const g = F.stringToGlyphs('xô'); let x = 0; const p = new ot.Path(); g.forEach((gl, i) => { p.extend(gl.getPath(x, 0, 200)); x += gl.advanceWidth * 200 / F.unitsPerEm - 4 + (i < g.length - 1 ? F.getKerningValue(gl, g[i + 1]) * 200 / F.unitsPerEm : 0); }); const b = p.getBoundingBox(); return { d: p.toPathData(2), x0: b.x1, y0: b.y1, w: b.x2 - b.x1, h: b.y2 - b.y1 }; })();
+// chữ “xô đây” đã thành nét (một dòng, như logo; từ 29/11/2026, trước đó “xô”)
+const wm = (() => { const g = F.stringToGlyphs('xô đây'); let x = 0; const p = new ot.Path(); g.forEach((gl, i) => { p.extend(gl.getPath(x, 0, 200)); x += gl.advanceWidth * 200 / F.unitsPerEm - 4 + (i < g.length - 1 ? F.getKerningValue(gl, g[i + 1]) * 200 / F.unitsPerEm : 0); }); const b = p.getBoundingBox(); return { d: p.toPathData(2), x0: b.x1, y0: b.y1, w: b.x2 - b.x1, h: b.y2 - b.y1 }; })();
 
 // tấm chữ: rộng 2,7 lần, cao 0,95 lần chiều cao khối 4 ô (đủ che chữ Xofa + vạch + dòng tiếng Anh)
 const PW = 572, PH = 200;
 function plate(kind) {
   const dark = kind === 'nen-toi';
   const bg = dark ? ESP : CREAM, ink = dark ? CREAM : ESP, accent = dark ? BUTTER : TD;
-  const k = 92 / wm.h, wx = 34 - wm.x0 * k, wy = 30 - wm.y0 * k;
+  const k = 84 / wm.h, wx = 34 - wm.x0 * k, wy = 30 - wm.y0 * k; // chữ đ và y làm khối chữ cao hơn “xô”: thu nhỏ để còn chỗ cho câu chào bên phải
   return `<rect x="0" y="0" width="${PW}" height="${PH}" rx="14" fill="${bg}"></rect>`
     + `<rect x="9" y="9" width="${PW - 18}" height="${PH - 18}" rx="9" fill="none" stroke="${ink}" stroke-width="3"></rect>`
     + `<g transform="translate(${wx.toFixed(1)} ${wy.toFixed(1)}) scale(${k.toFixed(4)})"><path fill="${ink}" d="${wm.d}"></path></g>`
@@ -52,8 +53,8 @@ const parts = kind => `<div style="display:flex;gap:22px;align-items:flex-start;
 const step = (n, t, d) => `<div style="display:flex;gap:14px"><div style="flex-shrink:0;width:40px;height:40px;border-radius:50%;background:${TD};color:#fff;font-family:'Baloo 2';font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center">${n}</div><div><div style="font-weight:700;font-size:19px">${t}</div><div style="font-size:16px;color:${MUTED};line-height:1.5;margin-top:2px">${d}</div></div></div>`;
 const sheet = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Be+Vietnam+Pro:wght@400;600;700&family=Patrick+Hand&display=swap"><style>body{margin:0;background:#F1E9DA;color:${ESP};font-family:'Be Vietnam Pro',sans-serif}h2{font-family:'Baloo 2';font-weight:800;font-size:32px;margin:0 0 16px}</style></head><body><div style="width:2000px;box-sizing:border-box;padding:64px 70px">`
   + `<div style="font-weight:700;font-size:17px;letter-spacing:.2em;color:${TD}">BIỂN XOFA ĐÃ IN · DÁN ĐÈ, KHÔNG IN LẠI</div>`
-  + `<div style="font-family:'Baloo 2';font-weight:800;font-size:66px;line-height:1.05;margin-top:10px">Đổi biển Xofa thành Xô bằng 5 miếng dán</div>`
-  + `<div style="font-size:21px;color:${MUTED};margin-top:12px;max-width:1500px">Khung 4 ô của biển cũ giữ nguyên chỗ. Dán 4 miếng lên 4 ô để ra logo mới X O / trái tim + ly cà phê, rồi dán một tấm chữ “xô” che chữ Xofa và dòng “SLOW COFFEE · COMFY SEATS”. Dòng tiếng Anh đổi thành dòng tên hộ kinh doanh, địa chỉ, số điện thoại mà biển hiệu phải có.</div>`
+  + `<div style="font-family:'Baloo 2';font-weight:800;font-size:66px;line-height:1.05;margin-top:10px">Đổi biển Xofa thành Xô Đây bằng 5 miếng dán</div>`
+  + `<div style="font-size:21px;color:${MUTED};margin-top:12px;max-width:1500px">Khung 4 ô của biển cũ giữ nguyên chỗ. Dán 4 miếng lên 4 ô để ra logo mới X O / trái tim + ly cà phê, rồi dán một tấm chữ “xô đây” che chữ Xofa và dòng “SLOW COFFEE · COMFY SEATS”. Dòng tiếng Anh đổi thành dòng tên hộ kinh doanh, địa chỉ, số điện thoại mà biển hiệu phải có.</div>`
   + `<div style="display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:10px 0;margin-top:40px">`
   + `<div><div style="font-weight:700;color:${MUTED};margin-bottom:8px">Biển nền sáng · trước</div>${before(342)}</div>${arrow}<div><div style="font-weight:700;color:${MUTED};margin-bottom:8px">Sau khi dán</div>${after('nen-sang', 820)}</div>`
   + `<div><div style="font-weight:700;color:${MUTED};margin:18px 0 8px">Biển nền tối · trước</div>${before(637)}</div>${arrow}<div><div style="font-weight:700;color:${MUTED};margin:18px 0 8px">Sau khi dán</div>${after('nen-toi', 820)}</div></div>`
@@ -63,7 +64,7 @@ const sheet = `<!doctype html><html><head><meta charset="utf-8"><link rel="style
   + step(2, 'Cỡ miếng dán', 'Mỗi miếng ô in cạnh a + 6% (đã có tràn viền trong file), bo góc nhỏ hơn góc ô in sẵn một chút để mép màu đồng cũ không lộ ra. Tấm chữ phủ kín vùng chữ cũ, thừa mỗi bên ít nhất 1 cm.')
   + step(3, 'Vật liệu', 'Decal PVC in UV, cán màng mờ chống nắng. Biển hộp đèn thì dùng decal mờ đục cho ô và tấm chữ, để đèn không xuyên thấy chữ cũ phía sau.')
   + step(4, 'Dán', 'Lau sạch, dán ướt (nước pha chút xà phòng) để chỉnh vị trí, gạt bọt khí từ giữa ra. Dán ô X trước làm mốc, rồi O, tim, ly, cuối cùng là tấm chữ.')
-  + step(5, 'Trước khi in tấm chữ', 'Điền tên hộ kinh doanh đúng giấy đăng ký và số điện thoại vào dòng dưới cùng. Chữ “xô” đã thành nét; câu chào và dòng pháp lý để dạng sửa được, nên nhà in cần cài phông Be Vietnam Pro và Patrick Hand (miễn phí trên Google Fonts).')
+  + step(5, 'Trước khi in tấm chữ', 'Điền tên hộ kinh doanh đúng giấy đăng ký và số điện thoại vào dòng dưới cùng. Chữ “xô đây” đã thành nét; câu chào và dòng pháp lý để dạng sửa được, nên nhà in cần cài phông Be Vietnam Pro và Patrick Hand (miễn phí trên Google Fonts).')
   + step(6, 'Nếu muốn rẻ hơn nữa', 'Chỉ dán miếng 3 (tim) và miếng 4 (ly) lên ô F và A, giữ ô X, O cũ. Khi đó ô O vẫn màu đồng của Xofa, không cùng màu Đất Nung với logo mới.')
   + `</div></div></body></html>`;
 
@@ -72,7 +73,7 @@ const sheet = `<!doctype html><html><head><meta charset="utf-8"><link rel="style
   const files = {};
   for (const kind of Object.keys(SIGN)) {
     NAMES.forEach((n, i) => { files[`Mieng-${i + 1}-${n}-${kind}`] = cellSvg(i, kind); });
-    files[`Mieng-5-tam-chu-xo-${kind}`] = plateSvg(kind);
+    files[`Mieng-5-tam-chu-xo-day-${kind}`] = plateSvg(kind);
   }
   const b = await puppeteer.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--allow-file-access-from-files'] });
   const pg = await b.newPage();

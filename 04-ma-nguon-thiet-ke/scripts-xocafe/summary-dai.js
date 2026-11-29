@@ -1,5 +1,5 @@
-// One long vertical overview image of the Xô Cafe identity, sized for phone reading (1080 px wide).
-// node 04-ma-nguon-thiet-ke/scripts-xocafe/summary-dai.js 01-cam-nang/XoCafe-Tong-quan-dai.jpg   (run from repo root)
+// One long vertical overview image of the Xô Đây identity, sized for phone reading (1080 px wide).
+// node 04-ma-nguon-thiet-ke/scripts-xocafe/summary-dai.js 01-cam-nang/XoDay-Tong-quan-dai.jpg   (run from repo root)
 const fs = require('fs'), path = require('path');
 const puppeteer = require('puppeteer-core');
 const R = process.cwd();
@@ -7,7 +7,7 @@ const u = p => 'file:///' + path.resolve(R, p).split(path.sep).join('/');
 const out = process.argv[2];
 
 const BOOK = require('./book-order.json');
-const bookTitle = n => fs.readFileSync(`${R}/04-ma-nguon-thiet-ke/cam-nang/${n}.dc.html`, 'utf8').match(/<title>([^<]*)<\/title>/)[1].replace(/^Xô Cafe – /, '');
+const bookTitle = n => fs.readFileSync(`${R}/04-ma-nguon-thiet-ke/cam-nang/${n}.dc.html`, 'utf8').match(/<title>([^<]*)<\/title>/)[1].replace(/^Xô Đây – /, '');
 const WEB = [['W01_Home', 'Trang chủ'], ['W02_Menu', 'Thực đơn'], ['W03_Booking', 'Đặt bàn'], ['W04_Shop', 'Quà lưu niệm'], ['W05_Story', 'Câu chuyện'], ['W06_Events', 'Sự kiện'], ['W07_Careers', 'Tuyển dụng'], ['W08_Blog', 'Góc đọc']];
 const APP_C = [['C01_Home', 'Trang chủ'], ['C02_Menu', 'Thực đơn'], ['C03_Item', 'Chi tiết món'], ['C04_Cart', 'Giỏ hàng'], ['C06_Track', 'Theo dõi đơn'], ['C07_Points', 'Tích điểm']];
 const APP_S = [['S09_Login', 'Đăng nhập'], ['S01_CheckIn', 'Vào ca'], ['S02_Queue', 'Hàng đợi pha'], ['S15_Shipper', 'Shipper · đơn giao'], ['S05_Stock', 'Còn / hết món'], ['S06_Dashboard', 'Tổng quan']];
@@ -105,9 +105,9 @@ footer b { color: var(--nau); }
 
 <section class="hero">
   <div class="eb">Bộ nhận diện thương hiệu · 2026</div>
-  <img class="logo" src="${L('XoCafe-logo-ngang-mau.svg')}">
+  <img class="logo" src="${L('XoDay-logo-ngang-mau.svg')}">
   <div class="slogan">Ghé vào. Ngồi xuống.<br>Có em lo.</div>
-  <p class="story">Quán cà phê pha chậm ở 93 Marina, Ecopark. <b>“Xô” là tên gọi thân của Xofa.</b> Quán xưng “em”, và luôn có ba em Boss, Em Ngả, Em Ngơ lo cho bạn từ ly đầu tiên tới lúc về.</p>
+  <p class="story">Quán cà phê pha chậm ở 93 Marina, Ecopark. <b>“Xô” là tên gọi thân của Xofa; “đây” là quán đáp “Xô đây!”.</b> Quán xưng “em”, và luôn có ba em Boss, Em Ngả, Em Ngơ lo cho bạn từ ly đầu tiên tới lúc về.</p>
 </section>
 
 <section class="trio">
@@ -119,22 +119,22 @@ footer b { color: var(--nau); }
   </div>
 </section>
 
-${sec('Tên', 'Xô là một cái tên, không phải cái xô', `<div class="facts">
-  <div class="fact"><div class="big">Xofa → Xô</div><p>Khách quen vẫn gọi tắt Xofa là “Xô”, nên quán giữ luôn tên đó. Nhận diện không dùng hình cái xô.</p></div>
+${sec('Tên', 'Xô Đây là một cái tên, không phải cái xô', `<div class="facts">
+  <div class="fact"><div class="big">Xofa → Xô Đây</div><p>Khách quen vẫn gọi tắt Xofa là “Xô”, nên quán giữ chữ “Xô” và thêm “Đây”: tiếng quán đáp “Xô đây!”, khớp với câu “Tìm là thấy em”. Nhận diện không dùng hình cái xô.</p></div>
   <div class="fact"><div class="big">Quán xưng “em”</div><p>Khách chỉ việc ngồi. Gọi món, trả tiền, tích điểm, dọn bàn: có các em lo.</p></div>
-  <div class="fact"><div class="big">Cách viết</div><dl class="spell"><dt>Logo</dt><dd>xô (viết thường)</dd><dt>Câu văn</dt><dd>Xô Cafe</dd><dt>Gọi thân</dt><dd>“ghé Xô”, “ba em nhà Xô”</dd><dt>Tài khoản</dt><dd>@xocafe.ecopark<br>xocafe.vn (gợi ý)</dd></dl></div>
+  <div class="fact"><div class="big">Cách viết</div><dl class="spell"><dt>Logo</dt><dd>xô đây (viết thường)</dd><dt>Câu văn</dt><dd>Xô Đây</dd><dt>Gọi thân</dt><dd>“ghé Xô”, “ba em nhà Xô”</dd><dt>Tài khoản</dt><dd>@xoday.ecopark<br>xoday.vn (gợi ý)</dd></dl></div>
 </div>`)}
 
-${sec('Nền tảng thương hiệu', 'Một chỗ quen để ghé', `<div class="facts"><div class="fact" style="background:#B44C37;border-color:#B44C37;color:#F6EEDF"><div class="big" style="color:#F2C14E;font-size:30px">Câu định vị</div><p style="font-size:34px;line-height:1.3;font-weight:600">Cho người sống và làm việc quanh Ecopark cần một chỗ ngồi lâu, Xô Cafe là quán cà phê phin xưng “em”: khách chỉ việc ngồi, các em lo phần còn lại.</p></div><div class="fact"><div class="big">Lời hứa &amp; bằng chứng</div><p>① Gọi món tại bàn bằng QR hoặc Zalo<br>② Phin Boss pha mang ra bàn khi còn nhỏ giọt<br>③ Nhân viên nhớ tên và món quen<br>④ Nước được châm, bàn được dọn, không cần gọi</p></div><div class="fact"><div class="big">Xô không làm</div><p>Không đua tốc độ bán mang đi · không giảm giá sâu · không nhạc to, không TV · không bao giờ hối khách đứng dậy.</p></div></div>`)}
+${sec('Nền tảng thương hiệu', 'Một chỗ quen để ghé', `<div class="facts"><div class="fact" style="background:#B44C37;border-color:#B44C37;color:#F6EEDF"><div class="big" style="color:#F2C14E;font-size:30px">Câu định vị</div><p style="font-size:34px;line-height:1.3;font-weight:600">Cho người sống và làm việc quanh Ecopark cần một chỗ ngồi lâu, Xô Đây là quán cà phê phin xưng “em”: khách chỉ việc ngồi, các em lo phần còn lại.</p></div><div class="fact"><div class="big">Lời hứa &amp; bằng chứng</div><p>① Gọi món tại bàn bằng QR hoặc Zalo<br>② Phin Boss pha mang ra bàn khi còn nhỏ giọt<br>③ Nhân viên nhớ tên và món quen<br>④ Nước được châm, bàn được dọn, không cần gọi</p></div><div class="fact"><div class="big">Xô không làm</div><p>Không đua tốc độ bán mang đi · không giảm giá sâu · không nhạc to, không TV · không bao giờ hối khách đứng dậy.</p></div></div>`)}
 
-${sec('Logo &amp; dấu tròn', 'Xô yêu cà phê', `<p style="margin-bottom:30px">Logo bốn ô theo khung logo Xofa. Hàng trên đọc ra “XO”, là Xô; hàng dưới là trái tim và ly cà phê. Mỗi kiểu có 4 bản màu. Dấu tròn dùng cho tem dán, con dấu, ly giấy.</p>
+${sec('Logo &amp; dấu tròn', 'Xô yêu cà phê', `<p style="margin-bottom:30px">Logo bốn ô theo khung logo Xofa, đặt cạnh chữ “xô đây” viết thường. Hàng trên đọc ra “XO”, là Xô; hàng dưới là trái tim và ly cà phê. Mỗi kiểu có 4 bản màu. Dấu tròn dùng cho tem dán, con dấu, ly giấy.</p>
 <div class="logos">
-  <figure class="lt wide"><div class="g" style="background:#FFFFFF"><img src="${L('XoCafe-logo-ngang-mau.svg')}"></div><figcaption>Logo ngang</figcaption></figure>
-  <figure class="lt"><div class="g" style="background:#2B1D16"><img src="${L('XoCafe-logo-doc-nen-toi.svg')}"></div><figcaption>Logo dọc, nền tối</figcaption></figure>
-  <figure class="lt"><div class="g" style="background:#F6EEDF"><img src="${D('XoCafe-dau-tron-mau.svg')}"></div><figcaption>Dấu tròn</figcaption></figure>
-  <figure class="lt"><div class="g" style="background:#C8553D"><img src="${L('XoCafe-bieu-tuong-trang.svg')}"></div><figcaption>Biểu tượng, in trắng</figcaption></figure>
-  <figure class="lt"><div class="g" style="background:#FFFFFF"><img src="${D('XoCafe-dau-tron-den.svg')}"></div><figcaption>Dấu tròn, một màu</figcaption></figure>
-  <figure class="lt wide"><div class="g" style="background:#F2C14E"><img src="${L('XoCafe-chu-mau.svg')}"></div><figcaption>Chữ logo</figcaption></figure>
+  <figure class="lt wide"><div class="g" style="background:#FFFFFF"><img src="${L('XoDay-logo-ngang-mau.svg')}"></div><figcaption>Logo ngang</figcaption></figure>
+  <figure class="lt"><div class="g" style="background:#2B1D16"><img src="${L('XoDay-logo-doc-nen-toi.svg')}"></div><figcaption>Logo dọc, nền tối</figcaption></figure>
+  <figure class="lt"><div class="g" style="background:#F6EEDF"><img src="${D('XoDay-dau-tron-mau.svg')}"></div><figcaption>Dấu tròn</figcaption></figure>
+  <figure class="lt"><div class="g" style="background:#C8553D"><img src="${L('XoDay-bieu-tuong-trang.svg')}"></div><figcaption>Biểu tượng, in trắng</figcaption></figure>
+  <figure class="lt"><div class="g" style="background:#FFFFFF"><img src="${D('XoDay-dau-tron-den.svg')}"></div><figcaption>Dấu tròn, một màu</figcaption></figure>
+  <figure class="lt wide"><div class="g" style="background:#F2C14E"><img src="${L('XoDay-chu-mau.svg')}"></div><figcaption>Chữ logo</figcaption></figure>
 </div>`)}
 
 ${sec('Màu', 'Ấm như ghế, ngọt như sữa', `<div class="sw">${COLORS.map(([n, h, r, fg]) => `<div style="background:${h};color:${fg}"><b>${n}</b><span>${h} · ${r}</span></div>`).join('')}</div>`)}
@@ -161,7 +161,7 @@ ${sec('Thực đơn', 'Mỗi em lo một góc', `
 
 ${sec('Sổ tay tạp dề', 'Khẩu hiệu là ba bước phục vụ', `<div class="facts"><div class="fact"><div class="big">1 · Ghé vào</div><p>Chào trong 5 giây khi khách bước vào. Mời ngồi, chỉ ổ cắm, chỗ êm.</p></div><div class="fact"><div class="big">2 · Ngồi xuống</div><p>Mang menu và nước lọc tới bàn. Nhận gọi món tại bàn hoặc chỉ mã QR.</p></div><div class="fact"><div class="big">3 · Có em lo</div><p>Mang phin đang nhỏ giọt ra bàn: “Ngồi đi, vội gì.” Châm nước không đợi gọi, dọn bàn khi khách về.</p></div><div class="fact" style="background:#2B1D16;border-color:#2B1D16;color:#F6EEDF"><div class="big" style="color:#F2C14E">Luật vàng</div><p>Nhân vật được ngố, nhân viên thì không. Không quên món, không để khách chờ mà không báo.</p></div></div>`)}
 
-${sec('Cẩm nang thương hiệu', `${BOOK.length} trang, chia 5 phần`, `<div class="grid2">${BOOK.map((n, i) => { const nn = String(i).padStart(2, '0'); return `<figure class="shot"><img src="${u(`01-cam-nang/trang/XoCafe-${nn}-${n}.jpg`)}"><figcaption>${nn} · ${bookTitle(n)}</figcaption></figure>`; }).join('')}</div>`)}
+${sec('Cẩm nang thương hiệu', `${BOOK.length} trang, chia 5 phần`, `<div class="grid2">${BOOK.map((n, i) => { const nn = String(i).padStart(2, '0'); return `<figure class="shot"><img src="${u(`01-cam-nang/trang/XoDay-${nn}-${n}.jpg`)}"><figcaption>${nn} · ${bookTitle(n)}</figcaption></figure>`; }).join('')}</div>`)}
 
 ${sec('Website', '8 trang', `<div class="grid2">${WEB.map(([f, c]) => `<figure class="shot web"><img src="${u(`03-website-zalo-app/website/${f}.jpg`)}"><figcaption>${c}</figcaption></figure>`).join('')}</div>`)}
 
@@ -175,16 +175,16 @@ ${sec('Ứng dụng Zalo', '38 màn hình', `
   <div class="eb">Trước khi in và đưa lên mạng</div>
   <ul>
     <li>Điền giá, món thật, số điện thoại, Wi‑Fi vào các ô [GIÁ], [SỐ], [NGÀY].</li>
-    <li>Kiểm tra @xocafe.ecopark và xocafe.vn còn trống.</li>
-    <li>Tra nhãn hiệu “Xô Cafe” ở Cục Sở hữu trí tuệ trước khi in số lượng lớn.</li>
+    <li>Kiểm tra @xoday.ecopark và xoday.vn còn trống.</li>
+    <li>Tra nhãn hiệu “Xô Đây” ở Cục Sở hữu trí tuệ trước khi in số lượng lớn.</li>
     <li>In thử để chốt màu Đất Nung trên ly giấy và biển.</li>
   </ul>
 </section>
-<footer><b>Xô Cafe</b> · 93 Marina, Ecopark, Văn Giang, Hưng Yên · Mở cửa 07:00–23:00</footer>
+<footer><b>Xô Đây</b> · 93 Marina, Ecopark, Văn Giang, Hưng Yên · Mở cửa 07:00–23:00</footer>
 </body></html>`;
 
 (async () => {
-  const tmp = path.join(require('os').tmpdir(), '_xocafe_summary_dai.html');
+  const tmp = path.join(require('os').tmpdir(), '_xoday_summary_dai.html');
   fs.writeFileSync(tmp, html);
   const b = await puppeteer.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--allow-file-access-from-files'] });
   const p = await b.newPage();

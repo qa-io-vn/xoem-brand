@@ -1,7 +1,7 @@
 {
   "name": "xocafe-render",
   "private": true,
-  "description": "Dựng ảnh, PDF và file logo cho bộ thiết kế Xô Cafe. Chạy các lệnh từ thư mục gốc của kho.",
+  "description": "Dựng ảnh, PDF và file logo cho bộ thiết kế Xô Đây. Chạy các lệnh từ thư mục gốc của kho.",
   "dependencies": {
     "opentype.js": "1.3.4",
     "puppeteer-core": "22.15.0"

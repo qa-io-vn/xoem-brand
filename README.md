@@ -1,7 +1,7 @@
-# Xô Cafe · Bộ thiết kế thương hiệu
+# Xô Đây · Bộ thiết kế thương hiệu
 
 Quán cà phê pha chậm ở 93 Marina, Ecopark (Văn Giang, Hưng Yên). Tên cũ: Xofa.
-“Xô” là tên gọi thân của Xofa. Quán tự xưng là “em” và luôn có ba em Boss, Em Ngả, Em Ngơ lo cho khách.
+“Xô” là tên gọi thân của Xofa; “đây” là tiếng quán đáp “Xô đây!” (em ở ngay đây), đi cùng câu “Tìm là thấy em”. Quán tự xưng là “em” và luôn có ba em Boss, Em Ngả, Em Ngơ lo cho khách.
 
 > **Ghé vào. Ngồi xuống. Có em lo.**
 
@@ -9,23 +9,24 @@ Quán cà phê pha chậm ở 93 Marina, Ecopark (Văn Giang, Hưng Yên). Tên 
 
 | Thư mục | Nội dung | Dùng khi |
 |---|---|---|
-| `01-cam-nang/` | Cẩm nang thương hiệu 33 trang chia 5 phần: nền tảng, yếu tố lõi, ứng dụng, trải nghiệm & dịch vụ, quản trị & pháp lý (`XoCafe-Bo-nhan-dien.pdf`), ảnh JPG từng trang, ảnh tổng quan (`XoCafe-Tong-quan.jpg`, bản dọc dài cho điện thoại `XoCafe-Tong-quan-dai.jpg`), cẩm nang bản điện thoại `XoCafe-Cam-nang-dien-thoai.pdf` (33 trang dàn một cột, đọc không cần phóng to; ảnh từng trang trong `dien-thoai/`) | Xem tổng thể, gửi người mới, gửi xưởng tham khảo |
+| `01-cam-nang/` | Cẩm nang thương hiệu 33 trang chia 5 phần: nền tảng, yếu tố lõi, ứng dụng, trải nghiệm & dịch vụ, quản trị & pháp lý (`XoDay-Bo-nhan-dien.pdf`), ảnh JPG từng trang, ảnh tổng quan (`XoDay-Tong-quan.jpg`, bản dọc dài cho điện thoại `XoDay-Tong-quan-dai.jpg`), cẩm nang bản điện thoại `XoDay-Cam-nang-dien-thoai.pdf` (33 trang dàn một cột, đọc không cần phóng to; ảnh từng trang trong `dien-thoai/`) | Xem tổng thể, gửi người mới, gửi xưởng tham khảo |
 | `02-bo-file-thuong-hieu/` | Logo SVG/PNG (4 kiểu × 4 màu), dấu tròn (4 màu), linh vật Boss · Em Ngả · Em Ngơ, 3 mẫu họa tiết, miếng dán đè biển Xofa đã in (`5-Dan-de-bien-Xofa/`), 20 bảng chữ XÔ cho bộ ly Chử Đồng Tử (`6-Bang-chu-XO-bo-ly/`). Đọc `DOC-TRUOC.txt` trước | Gửi xưởng in, làm biển, đăng mạng xã hội |
-| `03-website-zalo-app/` | Website 8 trang, ứng dụng Zalo cho khách (16 màn hình), cho nhân viên và quản lý (14 màn hình), 8 trang tổng hợp, bản PDF `XoCafe-Website-ZaloApp.pdf` | Giao cho người lập trình |
+| `03-website-zalo-app/` | Website 8 trang, ứng dụng Zalo cho khách (16 màn hình), cho nhân viên và quản lý (14 màn hình), 8 trang tổng hợp, bản PDF `XoDay-Website-ZaloApp.pdf` | Giao cho người lập trình |
 | `docs/` | Bản thiết kế bấm thử (HTML), mở `docs/index.html` hoặc bật GitHub Pages để xem online | Xem luồng gọi món như thật |
 | `04-ma-nguon-thiet-ke/` | Tệp nguồn thiết kế (`cam-nang/`, `website-zalo-app/`), script dựng ảnh và logo (`scripts-xocafe/`), script 3D (`3d/`), script Python cũ thời Xo em (`scripts/`) | Chỉnh sửa, dựng lại khi đổi màu, đổi chữ |
 | `05-luu-tru/` | Bản cuối Xo em (`xo-em/`), bốn phương án tên đã so sánh (`chon-ten/`), bộ Xô Ngơ, so sánh logo Xofa · Xô Ngơ · Xo em, bộ cốc giấy Chử Đồng Tử (ảnh ghép 20 bảng chữ XÔ trong `coc-giay-chu-dong-tu/XO-20-ban/`) | Tham khảo, không dùng chính thức |
 | `06-tai-lieu/` | Link đặc tả kỹ thuật và kế hoạch đổi tên | Lên kế hoạch, giao việc |
-| `reports/`, `research_notes/` | Báo cáo nghiên cứu “Starbucks brand identity playbook”: cách làm bộ nhận diện hoàn chỉnh (Starbucks, sách marketing, chuẩn Wheeler, luật Việt Nam) và danh sách việc Xô Cafe còn thiếu; ghi chú nguồn | Hiểu vì sao bộ nhận diện có các trang nền tảng, dịch vụ, pháp lý |
+| `reports/`, `research_notes/` | Báo cáo nghiên cứu “Starbucks brand identity playbook”: cách làm bộ nhận diện hoàn chỉnh (Starbucks, sách marketing, chuẩn Wheeler, luật Việt Nam) và danh sách việc còn thiếu của quán (viết khi quán còn tên Xô Cafe); ghi chú nguồn | Hiểu vì sao bộ nhận diện có các trang nền tảng, dịch vụ, pháp lý |
 | `07-mo-hinh-3d/` | Boss, Em Ngả, Em Ngơ dạng 3D: tệp `.glb` có khung xương và hoạt ảnh, tệp Blender, ảnh dựng, trang xem 3D | Làm game, Zalo Mini App, video, standee |
 
 ## Tên và logo
 
-- Logo là bốn ô **X O / trái tim + ly cà phê** (đọc “Xô yêu cà phê”) theo khung logo Xofa, đặt cạnh chữ **xô** viết thường (Baloo 2 ExtraBold). Logo không có chữ “cafe”. Ô đậm ở chéo trái trên và phải dưới, hai ô kia Đất Nung.
+- Logo là bốn ô **X O / trái tim + ly cà phê** (đọc “Xô yêu cà phê”) theo khung logo Xofa, đặt cạnh chữ **xô đây** viết thường trên một dòng (Baloo 2 ExtraBold). Chữ viết thường chỉ có trong logo. Ô đậm ở chéo trái trên và phải dưới, hai ô kia Đất Nung.
 - Boss (chiếc ghế cũng là chiếc cốc) là linh vật, không còn là logo.
-- Trong câu văn viết “Xô Cafe”. Khi nói thân mật gọi tắt “Xô”: “ghé Xô”, “ba em nhà Xô”.
+- Trong câu văn viết “Xô Đây”. Khi nói thân mật gọi tắt “Xô”: “ghé Xô”, “ba em nhà Xô”. Chữ hiển thị luôn đủ dấu (“Đây” có dấu mũ, không thêm dấu hỏi); chỉ tên file (`XoDay-…`), tên tài khoản và tên miền mới viết không dấu.
+- “Xô” là tên gọi thân của Xofa; “đây” là tiếng quán đáp “Xô đây!”, đi cùng câu chỉ đường “Tìm là thấy em”.
 - Không dùng hình cái xô. Không kèm dòng phụ tiếng Anh dưới logo.
-- Dấu tròn (tem, con dấu, ly giấy) có bốn ô ở giữa.
+- Dấu tròn (tem, con dấu, ly giấy) có bốn ô ở giữa, vòng chữ “XÔ ĐÂY · GHÉ VÀO · NGỒI XUỐNG · CÓ EM LO”.
 
 ## Thực đơn: mỗi em lo một góc
 
@@ -62,10 +63,10 @@ Miễn phí trên Google Fonts, giấy phép mở OFL: **Baloo 2** (chữ logo, 
 ## Việc cần làm trước khi dùng thật
 
 - Điền giá món, tên món thật, số điện thoại, Wi‑Fi, thông tin chỗ đỗ xe (các ô `[GIÁ]`, `[SỐ]`, `[NGÀY]`, `[SỐ ĐIỆN THOẠI]`…).
-- Tên tài khoản `@xocafe.ecopark` và tên miền `xocafe.vn` là gợi ý, cần kiểm tra còn trống.
-- Tra cứu nhãn hiệu “Xô Cafe” trên cơ sở dữ liệu của Cục Sở hữu trí tuệ trước khi in số lượng lớn. “Cafe” là từ chung, phần cần bảo hộ là chữ “Xô” đi cùng logo.
-- Khách gõ không dấu “xo cafe” dễ ra kết quả khác: ghi rõ “Ecopark” trong phần mô tả của Google Maps và mạng xã hội (không chèn vào tên).
-- Biển hiệu: điền tên hộ kinh doanh đúng giấy đăng ký, địa chỉ, số điện thoại vào dòng pháp lý dưới chữ “xô” (cẩm nang trang 13, 31). Hỏi phòng văn hóa địa phương về kích thước biển.
+- Tên tài khoản `@xoday.ecopark` và tên miền `xoday.vn` là gợi ý, cần kiểm tra còn trống.
+- Tra cứu nhãn hiệu “Xô Đây” trên cơ sở dữ liệu của Cục Sở hữu trí tuệ trước khi in số lượng lớn. “Đây” là từ thông dụng, phần cần bảo hộ là chữ “Xô” đi cùng logo.
+- Khách gõ không dấu “xo day” dễ ra kết quả khác: ghi rõ “Ecopark” trong phần mô tả của Google Maps và mạng xã hội (không chèn vào tên).
+- Biển hiệu: điền tên hộ kinh doanh đúng giấy đăng ký, địa chỉ, số điện thoại vào dòng pháp lý dưới chữ “xô đây” (cẩm nang trang 13, 31). Hỏi phòng văn hóa địa phương về kích thước biển.
 - Đào tạo nhân viên theo sổ tay tạp dề (trang 26) và chuẩn phin Boss pha (trang 27) trước ngày treo biển; điền các ô [X], [Y] về thời gian ra món, công thức phin.
 - Ứng dụng Zalo mới là thiết kế giao diện, chưa phải ứng dụng chạy thật.
 
@@ -88,11 +89,11 @@ node 04-ma-nguon-thiet-ke/scripts-xocafe/render.js check   # báo chữ tràn kh
 node 04-ma-nguon-thiet-ke/scripts-xocafe/render.js all     # ảnh cẩm nang, web, app, trang tổng hợp, 2 file PDF
 node 04-ma-nguon-thiet-ke/scripts-xocafe/sync-docs.js      # cập nhật bản bấm thử trong docs/
 node 04-ma-nguon-thiet-ke/scripts-xocafe/logos.js          # file logo và dấu tròn (SVG chữ đã thành nét, PNG)
-node 04-ma-nguon-thiet-ke/scripts-xocafe/summary.js 01-cam-nang/XoCafe-Tong-quan.jpg   # 1 ảnh tổng quan toàn bộ nhận diện
-node 04-ma-nguon-thiet-ke/scripts-xocafe/summary-dai.js 01-cam-nang/XoCafe-Tong-quan-dai.jpg   # 1 ảnh dọc dài, xem trên điện thoại
+node 04-ma-nguon-thiet-ke/scripts-xocafe/summary.js 01-cam-nang/XoDay-Tong-quan.jpg   # 1 ảnh tổng quan toàn bộ nhận diện
+node 04-ma-nguon-thiet-ke/scripts-xocafe/summary-dai.js 01-cam-nang/XoDay-Tong-quan-dai.jpg   # 1 ảnh dọc dài, xem trên điện thoại
 node 04-ma-nguon-thiet-ke/scripts-xocafe/split-dai.js      # cắt ảnh dọc dài thành các phần ≤ 8000 px để gửi qua chat
 node 04-ma-nguon-thiet-ke/scripts-xocafe/mobile.js         # cẩm nang bản điện thoại: dàn 33 trang thành một cột, xuất ảnh và PDF
-node 04-ma-nguon-thiet-ke/scripts-xocafe/pages-v2.js       # dựng lại 11 trang cẩm nang bản 2.0, thứ tự trang, số trang
+node 04-ma-nguon-thiet-ke/scripts-xocafe/pages-v2.js       # dựng lại 11 trang cẩm nang bản 2.0, thứ tự trang, số trang (GHI ĐÈ các sửa tay trên 11 trang đó; không chạy khi chỉ đổi chữ)
 node 04-ma-nguon-thiet-ke/scripts-xocafe/restamp.js        # sau khi sửa stamp.js, cập nhật dấu tròn trong cẩm nang
 node 04-ma-nguon-thiet-ke/scripts-xocafe/logo-xofa-plaque.js   # 20 bảng chữ XÔ: trang so sánh, file in, ảnh ghép lên bộ ly
 ```
@@ -101,6 +102,7 @@ Chạy các lệnh từ thư mục gốc của kho. Chrome cài ở chỗ khác 
 
 ## Lịch sử
 
+- **29/11/2026 · đổi tên sang Xô Đây**: chủ quán chọn tên “Xô Đây” và chốt logo (bốn ô + chữ “xô đây” viết thường một dòng). “Xô” là tên gọi thân của Xofa; “đây” là tiếng quán đáp “Xô đây!”, đi cùng câu “Tìm là thấy em”. Làm lại logo và dấu tròn (vòng chữ “XÔ ĐÂY · GHÉ VÀO · NGỒI XUỐNG · CÓ EM LO”), tiền tố file `XoCafe-` thành `XoDay-`, đổi tên trong 33 trang cẩm nang, website, ứng dụng Zalo, bản bấm thử `docs/`, ba bản PDF, ảnh tổng quan, bản điện thoại, bộ miếng dán đè biển Xofa (tấm chữ thành “xô đây”). Gợi ý tài khoản `@xoday.ecopark`, tên miền `xoday.vn` (chưa kiểm tra còn trống). Giữ nguyên khẩu hiệu, ba linh vật, màu, phông chữ, thực đơn ba nhà, bảng chữ XÔ cho bộ ly (`02-bo-file-thuong-hieu/6-Bang-chu-XO-bo-ly/`, dùng tên gọi thân), kho `05-luu-tru/`, `reports/`, `research_notes/`. Bản Xô Cafe cuối cùng nằm ở nhánh `xo-cafe` và tag git `xo-cafe-ban-cuoi`; thư mục script vẫn tên `scripts-xocafe`.
 - **28/11/2026 · bảng chữ XÔ cho bộ ly**: bỏ “FA” trên bảng chữ XOFA của bộ ly Chử Đồng Tử. Làm đủ 20 bản, mỗi bản 3 màu (vàng nhũ, đỏ phù sa, một màu nâu), SVG chữ đã thành nét và PNG nền trong (`02-bo-file-thuong-hieu/6-Bang-chu-XO-bo-ly/`). Ghép từng bản lên ảnh mặt trước và dải tranh 360° của bộ ly, đổi chữ XOFA trên thẻ truyện (`05-luu-tru/coc-giay-chu-dong-tu/XO-20-ban/`). Chưa chốt bản nào.
 - **27/11/2026 · đổi logo**: logo chuyển sang bốn ô theo khung Xofa. Thử X O / X X và X O / O X (`05-luu-tru/logo-o-vuong/`), rồi 20 bản trái tim + một hình (`05-luu-tru/logo-tim/`); chủ quán chốt X O / trái tim + ly cà phê. Thay ở bộ file logo, dấu tròn, cẩm nang, website, ứng dụng Zalo; Boss giữ vai linh vật và ảnh minh họa món. Script: `scripts-xocafe/grid-mark.js` (hình logo), `apply-grid-logo.js` (lần thay đầu), `regrid.js` (vẽ lại logo trong trang khi sửa hình).
 - 27/11/2026: vẽ 9 màn giao đi cho giai đoạn 1 (C17–C20, S15–S19), màn quầy trên máy tính bảng.

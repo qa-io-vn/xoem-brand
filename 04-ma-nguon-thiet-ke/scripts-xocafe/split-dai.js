@@ -2,7 +2,7 @@
 // node split-dai.js [page.html] [long.jpg] [outPrefix]  (defaults match summary-dai.js output)
 const fs = require('fs'), path = require('path');
 const puppeteer = require('puppeteer-core');
-const [page = path.join(require('os').tmpdir(), '_xocafe_summary_dai.html'), img = '01-cam-nang/XoCafe-Tong-quan-dai.jpg', prefix = '01-cam-nang/tong-quan-dai/XoCafe-Tong-quan'] = process.argv.slice(2);
+const [page = path.join(require('os').tmpdir(), '_xoday_summary_dai.html'), img = '01-cam-nang/XoDay-Tong-quan-dai.jpg', prefix = '01-cam-nang/tong-quan-dai/XoDay-Tong-quan'] = process.argv.slice(2);
 const url = p => 'file:///' + path.resolve(p).split(path.sep).join('/');
 (async () => {
   const b = await puppeteer.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--allow-file-access-from-files'] });
@@ -33,6 +33,7 @@ const url = p => 'file:///' + path.resolve(p).split(path.sep).join('/');
     }
     return res;
   }, cuts);
+  fs.mkdirSync(path.dirname(prefix), { recursive: true });
   parts.forEach((d, i) => fs.writeFileSync(`${prefix}-${i + 1}.jpg`, Buffer.from(d.split(',')[1], 'base64')));
   console.log('cuts', cuts.join(' '), '->', parts.length, 'parts');
   await b.close();

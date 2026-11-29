@@ -1,4 +1,4 @@
-// Render / check Xô Cafe design pages. Run from repo root.
+// Render / check Xô Đây design pages. Run from repo root.
 // node render.js check            -> overflow report for every page
 // node render.js shot <file> <out> -> one-off screenshot of a dc page (for review)
 // node render.js all              -> render every deliverable
@@ -47,7 +47,7 @@ const CHECK = () => {
     const tr = range.getBoundingClientRect();
     if (tr.width === 0) continue;
     if (fixedH && tr.bottom > rr.bottom + 1 && tr.top < rr.bottom + 400) out.push({ type: 'below-page', text: own.trim().slice(0, 50), by: +(tr.bottom - rr.bottom).toFixed(1) });
-    if (!/x[ôo]\s?cafe|Xô/i.test(own)) continue;
+    if (!/x[ôo]\s?(cafe|đây|day)|Xô/i.test(own)) continue;
     let a = e.parentElement, depth = 0;
     const visit = [e, ...(() => { const l = []; let x = e.parentElement; while (x && x !== document.body && l.length < 8) { l.push(x); x = x.parentElement; } return l; })()];
     for (const anc of visit) {
@@ -107,7 +107,7 @@ async function all(only) {
   for (const p of pages()) {
     if (only && !p.kind.startsWith(only)) continue;
     if (p.kind === 'book') {
-      const i = BOOK.indexOf(p.name), out = `${OUT.book}/XoCafe-${String(i).padStart(2, '0')}-${p.name}.jpg`;
+      const i = BOOK.indexOf(p.name), out = `${OUT.book}/XoDay-${String(i).padStart(2, '0')}-${p.name}.jpg`;
       const page = await open(browser, p, 1.25);
       await page.screenshot({ path: out, type: 'jpeg', quality: 92, clip: { x: 0, y: 0, width: 1600, height: 1000 } });
       await page.close(); bookImgs.push(out);
@@ -127,12 +127,12 @@ async function all(only) {
   console.log();
   // handbook PDF
   if (!only || only === 'book') {
-    const imgs = BOOK.map((n, i) => `${OUT.book}/XoCafe-${String(i).padStart(2, '0')}-${n}.jpg`);
+    const imgs = BOOK.map((n, i) => `${OUT.book}/XoDay-${String(i).padStart(2, '0')}-${n}.jpg`);
     const html = `<!doctype html><html><head><style>@page{size:1600px 1000px;margin:0}body{margin:0}img{display:block;width:1600px;height:1000px;page-break-after:always}</style></head><body>${imgs.map(f => `<img src="${url(f)}">`).join('')}</body></html>`;
     fs.writeFileSync(`${OUT.book}/../_pdf.html`, html);
     const page = await browser.newPage();
     await page.goto(url(`${OUT.book}/../_pdf.html`), { waitUntil: 'load' });
-    await page.pdf({ path: `${ROOT}/01-cam-nang/XoCafe-Bo-nhan-dien.pdf`, width: '1600px', height: '1000px', printBackground: true, preferCSSPageSize: true });
+    await page.pdf({ path: `${ROOT}/01-cam-nang/XoDay-Bo-nhan-dien.pdf`, width: '1600px', height: '1000px', printBackground: true, preferCSSPageSize: true });
     await page.close(); fs.unlinkSync(`${OUT.book}/../_pdf.html`);
   }
   // contact sheets + website/app PDF
@@ -158,7 +158,7 @@ async function all(only) {
     fs.writeFileSync(`${ROOT}/03-website-zalo-app/_pdf.html`, `<!doctype html><html><head><style>${css}body{margin:0}img{display:block;break-after:page}</style></head><body>${body}</body></html>`);
     const page = await browser.newPage();
     await page.goto(url(`${ROOT}/03-website-zalo-app/_pdf.html`), { waitUntil: 'load' });
-    await page.pdf({ path: `${ROOT}/03-website-zalo-app/XoCafe-Website-ZaloApp.pdf`, printBackground: true, preferCSSPageSize: true });
+    await page.pdf({ path: `${ROOT}/03-website-zalo-app/XoDay-Website-ZaloApp.pdf`, printBackground: true, preferCSSPageSize: true });
     await page.close(); fs.unlinkSync(`${ROOT}/03-website-zalo-app/_pdf.html`);
   }
   await browser.close();
