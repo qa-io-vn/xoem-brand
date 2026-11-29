@@ -1,18 +1,28 @@
 BỘ FILE THƯƠNG HIỆU XÔ CAFE
 
-1-Logo        Logo chính (biểu tượng ghế-ly Boss + chữ "xô cafe"): ngang, dọc, chỉ biểu tượng, chỉ chữ.
+1-Logo        Logo chính (bốn ô X O / trái tim + ly cà phê, cạnh chữ "xô"): ngang, dọc, chỉ bốn ô (file bieu-tuong), chỉ chữ.
+              Giữ đúng thứ tự X, O, trái tim, ly cà phê; ô đậm ở chéo trái trên và phải dưới, hai ô kia Đất Nung.
               4 bản màu: mau (nền sáng), nen-toi (nền tối), den (in một màu đen), trang (in một màu trắng).
               SVG: gửi xưởng in, làm biển, khắc, phóng to không vỡ. Chữ đã chuyển thành nét, không cần cài phông.
               PNG: nền trong suốt, dùng cho mạng xã hội, tài liệu, thiết kế nhanh.
-2-Dau-tron    Dấu tròn: Boss ở giữa, vòng chữ "XÔ CAFE · GHÉ VÀO · NGỒI XUỐNG · CÓ EM LO".
-              Dùng cho tem dán, con dấu, ly giấy, túi. Cùng 4 bản màu như logo. Thay cho logo 4 ô của bản Xo em.
-3-Linh-vat    Boss, Em Ngả, Em Ngơ: SVG và PNG nền trong suốt.
+2-Dau-tron    Dấu tròn: bốn ô ở giữa, vòng chữ "XÔ · GHÉ VÀO · NGỒI XUỐNG · CÓ EM LO".
+              Dùng cho tem dán, con dấu, ly giấy, túi. Cùng 4 bản màu như logo.
+3-Linh-vat    Boss, Em Ngả, Em Ngơ: SVG và PNG nền trong suốt. Boss là linh vật, không còn là logo.
 4-Hoa-tiet    3 mẫu họa tiết lặp (Đất Nung, Kem, Rêu): giấy gói, ly, túi, tường.
+5-Dan-de-bien-Xofa  Miếng dán đè lên biển Xofa đã in, không phải in lại biển: 4 miếng ô (X, O, tim, ly)
+              dán lên 4 ô X O F A, 1 tấm chữ "xô" che chữ Xofa và dòng tiếng Anh. Có bản cho biển nền sáng
+              và nền tối. Đọc Huong-dan-dan-de-bien-Xofa.jpg trước. Điền tên hộ kinh doanh, số điện thoại
+              vào tấm chữ trước khi in.
+6-Bang-chu-XO-bo-ly  Bảng chữ XÔ thay chữ XOFA trên bộ ly sự tích Chử Đồng Tử: đủ 20 bản để chọn.
+              Xem Xem-truoc-20-bang-chu.jpg trước. Mỗi bản 3 màu: vang (vàng nhũ, in trên nền đen sơn mài),
+              do-phu-sa (in trên nền ngà), nau-mot-mau (in tem, khắc, đóng dấu; ấn đỏ thành ấn đục chữ).
+              SVG chữ đã chuyển thành nét, PNG nền trong suốt. Ảnh ghép lên ly: 05-luu-tru/coc-giay-chu-dong-tu/XO-20-ban/.
+              Chọn xong 1 bản thì gửi nhà in file SVG đó cùng file gốc của bộ ly.
 Cẩm nang thương hiệu đầy đủ (PDF): 01-cam-nang/XoCafe-Bo-nhan-dien.pdf
 
 TÊN
 Xô Cafe. "Xô" là tên gọi thân của Xofa. Quán tự xưng "em", gọi khách là "bạn".
-Chữ logo viết thường: xô cafe. Trong câu văn viết: Xô Cafe. Khi nói thân mật có thể gọi tắt: "ghé Xô", "ba em nhà Xô".
+Chữ logo viết thường: xô (logo không có chữ cafe). Trong câu văn viết: Xô Cafe. Khi nói thân mật có thể gọi tắt: "ghé Xô", "ba em nhà Xô".
 Không dùng hình cái xô trong nhận diện.
 
 MÀU
@@ -22,6 +32,10 @@ Nâu Cà Phê #2B1D16   (chữ, đường viền)
 Vàng Bơ    #F2C14E   (điểm nhấn)
 Rêu Sồi    #5E7A4A   (dòng trà, cây)
 Cát Mịn    #E8D5B5   (màu phụ)
+
+CHỮ VÀ NÚT (đạt chuẩn tương phản)
+Đất Nung đậm #B44C37 · Rêu đậm #597446 · Bơ đậm #87601A
+Không dùng chữ Vàng Bơ trên nền sáng. Bảng cặp màu được phép: cẩm nang trang 07.
 Mã CMYK trong cẩm nang chỉ là quy đổi tham khảo, cần in thử để chốt màu.
 
 PHÔNG CHỮ (miễn phí, Google Fonts, giấy phép mở OFL)

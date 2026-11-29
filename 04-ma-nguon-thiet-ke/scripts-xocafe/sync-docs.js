@@ -17,7 +17,7 @@ for (const f of fs.readdirSync(S).filter(f => f.endsWith('.dc.html'))) {
   const center = web ? '' : '<style>body{display:flex;justify-content:center;background:#E8D5B5;padding:24px 0}</style>';
   let out = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title>${FONTS}<style>body{margin:0}a{color:#8F3A26}</style>${center}</head><body>\n${body}\n</body></html>`;
   const target = `docs/${name}.html`;
-  const old = fs.readFileSync(target, 'utf8');
+  const old = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : '';
   if (old.includes('\r\n') || crlf) out = out.replace(/\n/g, '\r\n');
   fs.writeFileSync(target, out); n++;
 }

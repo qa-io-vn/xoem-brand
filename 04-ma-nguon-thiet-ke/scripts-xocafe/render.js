@@ -9,16 +9,17 @@ const SRC = `${ROOT}/04-ma-nguon-thiet-ke`;
 const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const url = p => 'file:///' + p.replace(/\\/g, '/');
 
-const BOOK = ['Main', 'Logo', 'ColorType', 'Mascots', 'PatternVoice', 'Signage', 'Packaging', 'Stationery', 'Social', 'Merch1', 'Merch2', 'Merch3',
-  'Story', 'LogoRules', 'Wayfinding', 'PackagingPlus', 'Promo', 'SocialPlus', 'GoogleMaps', 'Zalo', 'Web', 'Specs'];
+const BOOK = require('./book-order.json');
 const WEB = [['Main', 'W01_Home'], ['W02_Menu'], ['W03_Booking'], ['W04_Shop'], ['W05_Story'], ['W06_Events'], ['W07_Careers'], ['W08_Blog']].map(([a, b]) => [a, b || a]);
 const appFiles = fs.readdirSync(`${SRC}/website-zalo-app`).filter(f => /^[CS]\d\d_.*\.dc\.html$/.test(f)).map(f => f.replace('.dc.html', '')).sort();
+// khung màn lấy từ $preview của từng file: điện thoại 390×844, máy tính bảng ở quầy 1180×820
+const dims = n => { const m = fs.readFileSync(`${SRC}/website-zalo-app/${n}.dc.html`, 'utf8').match(/data-props='([^']*)'/); try { const p = JSON.parse(m[1]).$preview; return [p.width, p.height]; } catch (e) { return [390, 844]; } };
 
 function pages() {
   const list = [];
   BOOK.forEach(n => list.push({ kind: 'book', file: `${SRC}/cam-nang/${n}.dc.html`, name: n, w: 1600, h: 1000 }));
   WEB.forEach(([n, out]) => list.push({ kind: 'web', file: `${SRC}/website-zalo-app/${n}.dc.html`, name: out, w: 1440, h: 900 }));
-  appFiles.forEach(n => list.push({ kind: 'app', file: `${SRC}/website-zalo-app/${n}.dc.html`, name: n, w: 390, h: 844 }));
+  appFiles.forEach(n => { const [w, h] = dims(n); list.push({ kind: 'app', file: `${SRC}/website-zalo-app/${n}.dc.html`, name: n, w, h }); });
   return list;
 }
 
@@ -88,9 +89,12 @@ const SHEETS = [
   ['Ứng dụng Zalo cho khách (3/4)', ['C09_Consent', 'C10_EmptyCart', 'C11_PayFail', 'C12_Notify']],
   ['Ứng dụng Zalo cho khách (4/4)', ['C13_Promos', 'C14_History', 'C15_Closed', 'C16_Offline']],
   ['Ứng dụng Zalo cho nhân viên & quản lý (1/4)', ['S09_Login', 'S01_CheckIn', 'S02_Queue', 'S03_Order']],
-  ['Ứng dụng Zalo cho nhân viên & quản lý (2/4)', ['S04_Tables', 'S05_Stock', 'S06_Dashboard', 'S07_Shifts']],
+  ['Ứng dụng Zalo cho nhân viên & quản lý (2/4)', ['S05_Stock', 'S06_Dashboard', 'S07_Shifts']],
   ['Ứng dụng Zalo cho nhân viên & quản lý (3/4)', ['S08_MenuAdmin', 'S10_Notify', 'S11_Payroll', 'S12_Report']],
   ['Ứng dụng Zalo cho nhân viên & quản lý (4/4)', ['S13_PromoAdmin', 'S14_Stores']],
+  ['Giai đoạn 1 · Giao đi · App khách', ['C17_Address', 'C18_Delivery', 'C19_Invoice', 'C20_Privacy']],
+  ['Giai đoạn 1 · Giao đi · Shipper và quản lý', ['S15_Shipper', 'S18_Zones', 'S19_Staff']],
+  ['Giai đoạn 1 · Giao đi · Màn quầy trên máy tính bảng', ['S16_Bar', 'S17_Refund']],
 ];
 const FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Be+Vietnam+Pro:wght@400;600&display=swap">';
 const titleOf = n => { const m = fs.readFileSync(`${SRC}/website-zalo-app/${n}.dc.html`, 'utf8').match(/<title>([^<]*)<\/title>/); return m ? m[1].split(' · ').slice(1).join(' · ') : n; };
@@ -115,7 +119,7 @@ async function all(only) {
       await page.close(); webImgs.push([out, hgt]);
     } else {
       const page = await open(browser, p, 2);
-      await page.screenshot({ path: `${p.name.startsWith('C') ? OUT.C : OUT.S}/${p.name}.png`, clip: { x: 0, y: 0, width: 390, height: 844 } });
+      await page.screenshot({ path: `${p.name.startsWith('C') ? OUT.C : OUT.S}/${p.name}.png`, clip: { x: 0, y: 0, width: p.w, height: p.h } });
       await page.close();
     }
     process.stdout.write('.');
@@ -136,7 +140,9 @@ async function all(only) {
     for (let k = 0; k < SHEETS.length; k++) {
       const [title, list] = SHEETS[k];
       const sub = list.map(titleOf).join(' · ');
-      const html = `<!doctype html><html><head><meta charset="utf-8">${FONTS}<style>body{margin:0;width:2000px;height:1414px;background:#F6EEDF;font-family:'Be Vietnam Pro',sans-serif;color:#2B1D16;box-sizing:border-box;padding:60px 60px}h1{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:58px;line-height:1;margin:0}p{font-size:26px;color:#6A5A4F;margin:12px 0 0}.row{display:flex;gap:40px;margin-top:56px}.row figure{margin:0;width:440px}.row img{display:block;width:440px;height:952px;border-radius:28px;box-shadow:0 0 0 2px #E6D8C0,0 18px 40px rgba(43,29,22,.12)}figcaption{font-size:20px;font-weight:600;margin-top:18px;text-align:center}</style></head><body><h1>${title}</h1><p>${sub}</p><div class="row">${list.map(n => `<figure><img src="${url(`${n.startsWith('C') ? OUT.C : OUT.S}/${n}.png`)}"><figcaption>${n.slice(0, 3)} · ${titleOf(n)}</figcaption></figure>`).join('')}</div></body></html>`;
+      const [dw, dh] = dims(list[0]);
+      const fw = dw > 600 ? 900 : 440, fh = Math.round(fw * dh / dw); // máy tính bảng: 2 màn 900px mỗi trang
+      const html = `<!doctype html><html><head><meta charset="utf-8">${FONTS}<style>body{margin:0;width:2000px;height:1414px;background:#F6EEDF;font-family:'Be Vietnam Pro',sans-serif;color:#2B1D16;box-sizing:border-box;padding:60px 60px}h1{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:58px;line-height:1;margin:0}p{font-size:26px;color:#6A5A4F;margin:12px 0 0}.row{display:flex;gap:${dw > 600 ? 80 : 40}px;margin-top:${dw > 600 ? 120 : 56}px}.row figure{margin:0;width:${fw}px}.row img{display:block;width:${fw}px;height:${fh}px;border-radius:${dw > 600 ? 22 : 28}px;box-shadow:0 0 0 2px #E6D8C0,0 18px 40px rgba(43,29,22,.12)}figcaption{font-size:20px;font-weight:600;margin-top:18px;text-align:center}</style></head><body><h1>${title}</h1><p>${sub}</p><div class="row">${list.map(n => `<figure><img src="${url(`${n.startsWith('C') ? OUT.C : OUT.S}/${n}.png`)}"><figcaption>${n.slice(0, 3)} · ${titleOf(n)}</figcaption></figure>`).join('')}</div></body></html>`;
       const page = await browser.newPage();
       await page.setViewport({ width: 2000, height: 1414, deviceScaleFactor: 1 });
       fs.writeFileSync(`${OUT.sheet}/_sheet.html`, html); await page.goto(url(`${OUT.sheet}/_sheet.html`), { waitUntil: 'networkidle0' }); fs.unlinkSync(`${OUT.sheet}/_sheet.html`);

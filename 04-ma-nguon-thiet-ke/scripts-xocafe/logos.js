@@ -10,15 +10,11 @@ const WMF = ot.loadSync(path.join(__dirname, 'fonts/Baloo2-800-latin.woff'));
 const COL = { ESP: '#2B1D16', CREAM: '#F6EEDF', TERRA: '#C8553D' };
 const SCHEMES = { mau: COL.ESP, 'nen-toi': COL.CREAM, den: COL.ESP, trang: '#FFFFFF' };
 
-// Boss mark per colourway, read back from the symbol files (the drawing never changes)
-const markInner = {};
-for (const k of Object.keys(SCHEMES)) {
-  const s = fs.readFileSync(`${ARCH}/XoCafe-bieu-tuong-${k}.svg`, 'utf8');
-  markInner[k] = s.match(/<g transform="[^"]*">([\s\S]*)<\/g><\/svg>$/)[1];
-}
-const mark = (k, x, y, size) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(size / 200).toFixed(4)})">${markInner[k]}</g>`;
+// logo 4 ô X O / trái tim + ly cà phê (từ 27/11/2026 thay cho biểu tượng ghế-ly Boss; Boss vẫn là linh vật)
+const grid = require('./grid-mark.js');
+const mark = (k, x, y, size) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(size / grid.SIZE).toFixed(4)})">${grid.inner(k)}</g>`;
 
-// outlined wordmark "xô cafe", Baloo 2 ExtraBold, tracking -0.02em (as in the pages)
+// outlined wordmark "xô" (logo không có chữ Cafe từ 27/11/2026), Baloo 2 ExtraBold, tracking -0.02em (as in the pages)
 function wordPath(text, size, track) {
   const glyphs = WMF.stringToGlyphs(text);
   let x = 0, d = '';
@@ -33,7 +29,7 @@ function wordPath(text, size, track) {
   const bb = p.getBoundingBox();
   return { d, x0: bb.x1, y0: bb.y1, w: bb.x2 - bb.x1, h: bb.y2 - bb.y1 };
 }
-const WM = wordPath('xô cafe', 200, -0.02);
+const WM = wordPath('xô', 200, -0.02);
 function words(k, x, y, centerW) {
   const dx = x - WM.x0 + (centerW ? (centerW - WM.w) / 2 : 0), dy = y - WM.y0;
   return `<g transform="translate(${dx.toFixed(1)} ${dy.toFixed(1)})" fill="${SCHEMES[k]}"><path d="${WM.d}"></path></g>`;
@@ -42,13 +38,14 @@ const svg = (w, h, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 
 
 const files = {};
 for (const k of Object.keys(SCHEMES)) {
-  files[`1-Logo/XoCafe-bieu-tuong-${k}`] = svg(200, 200, mark(k, 0, 0, 200));
+  files[`1-Logo/XoCafe-bieu-tuong-${k}`] = svg(grid.SIZE, grid.SIZE, mark(k, 0, 0, grid.SIZE));
   files[`1-Logo/XoCafe-chu-${k}`] = svg(WM.w + 8, WM.h + 8, words(k, 4, 4));
-  const H = 280, gap = 36;
-  files[`1-Logo/XoCafe-logo-ngang-${k}`] = svg(280 + gap + WM.w + 8, H, mark(k, 0, 0, 280) + words(k, 280 + gap, (H - WM.h) / 2 + 10));
+  // ngang: chữ cao khoảng 2/3 khối 4 ô, cách khối 1/5 chiều cao
+  const H = Math.round(WM.h / 0.66), gap = Math.round(H * 0.2);
+  files[`1-Logo/XoCafe-logo-ngang-${k}`] = svg(H + gap + WM.w + 8, H, mark(k, 0, 0, H) + words(k, H + gap, (H - WM.h) / 2));
   const W = Math.max(WM.w, 300) + 40;
-  files[`1-Logo/XoCafe-logo-doc-${k}`] = svg(W, 330 + WM.h + 8, mark(k, (W - 300) / 2, 0, 300) + words(k, 0, 330, W));
-  files[`2-Dau-tron/XoCafe-dau-tron-${k}`] = svg(240, 240, stamp.bodyOutlined(markInner.mau, k));
+  files[`1-Logo/XoCafe-logo-doc-${k}`] = svg(W, 340 + WM.h + 8, mark(k, (W - 300) / 2, 0, 300) + words(k, 0, 340, W));
+  files[`2-Dau-tron/XoCafe-dau-tron-${k}`] = svg(240, 240, stamp.bodyOutlined(k));
 }
 
 (async () => {
