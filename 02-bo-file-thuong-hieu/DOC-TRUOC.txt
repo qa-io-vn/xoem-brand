@@ -1,11 +1,25 @@
 BỘ FILE THƯƠNG HIỆU XÔ ĐÂY
 
-1-Logo        Logo chính (bốn ô X O / trái tim + ly cà phê, cạnh chữ "xô đây" viết thường, một dòng): ngang, dọc, chỉ bốn ô (file bieu-tuong), chỉ chữ.
+1-Logo        Logo chính, bản 2 "Ô đây" (từ 29/11/2026): bốn ô X O / trái tim + ly cà phê, cạnh chữ "xô đây" viết thường, một dòng.
+              Có 4 kiểu: ngang (logo-ngang), dọc (logo-doc), chỉ bốn ô (bieu-tuong), chỉ chữ (chu).
               Giữ đúng thứ tự X, O, trái tim, ly cà phê; ô đậm ở chéo trái trên và phải dưới, hai ô kia Đất Nung.
+              Ô trái tim (dưới trái) có góc ngoài nhọn: đó là "ô đây", vừa là lời đáp "Xô đây!", vừa là ghim "em ở đây".
+              Không bo tròn lại, không chuyển góc nhọn sang ô khác, không lật logo.
+              Chữ "xô đây" đã chỉnh khoảng cách và vẽ lại thanh ngang chữ đ: luôn dùng file, không gõ lại bằng phông.
               4 bản màu: mau (nền sáng), nen-toi (nền tối), den (in một màu đen), trang (in một màu trắng).
               SVG: gửi xưởng in, làm biển, khắc, phóng to không vỡ. Chữ đã chuyển thành nét, không cần cài phông.
               PNG: nền trong suốt, dùng cho mạng xã hội, tài liệu, thiết kế nhanh.
-2-Dau-tron    Dấu tròn: bốn ô ở giữa, vòng chữ "XÔ ĐÂY · GHÉ VÀO · NGỒI XUỐNG · CÓ EM LO".
+
+              BẢN CỠ NHỎ (tên file có "-nho": logo-ngang-nho, bieu-tuong-nho, chu-nho)
+              Dùng khi bốn ô cao dưới 40 px trên màn hình: ảnh đại diện nhỏ, thanh tiêu đề, chữ ký email, mã QR, biểu tượng trên bản đồ.
+              Ở bản này chữ to hơn 15% so với bốn ô, dấu mũ và thanh ngang chữ đ nhấc cao, khói ly dày hơn, nên không bị bít nét.
+              Từ 40 px trở lên dùng bản chuẩn (không có "-nho"). Khi thêu, khắc, dập hoặc in sát cỡ nhỏ nhất (bốn ô 12 mm) cũng nên dùng bản cỡ nhỏ.
+              Logo dọc không có bản cỡ nhỏ: dưới 40 px dùng logo ngang cỡ nhỏ hoặc chỉ bốn ô.
+
+              GÓC NHỌN CỦA Ô TRÁI TIM
+              Dùng cho in ấn, decal phẳng và màn hình: mọi file trong thư mục này đã có góc nhọn.
+              Biển hộp có bốn ô là khối nổi thì giữ góc bo tròn của khối, không cần làm lại khối; miếng decal phẳng dán lên biển mới có góc nhọn.
+2-Dau-tron    Dấu tròn: bốn ô ở giữa (ô trái tim nhọn một góc như logo), vòng chữ "XÔ ĐÂY · GHÉ VÀO · NGỒI XUỐNG · CÓ EM LO".
               Dùng cho tem dán, con dấu, ly giấy, túi. Cùng 4 bản màu như logo.
 3-Linh-vat    Boss, Em Ngả, Em Ngơ: SVG và PNG nền trong suốt. Boss là linh vật, không còn là logo.
 4-Hoa-tiet    3 mẫu họa tiết lặp (Đất Nung, Kem, Rêu): giấy gói, ly, túi, tường.
@@ -22,8 +36,13 @@ Cẩm nang thương hiệu đầy đủ (PDF): 01-cam-nang/XoDay-Bo-nhan-dien.pd
 
 TÊN
 Xô Đây. "Xô" là tên gọi thân của Xofa; "đây" là tiếng quán đáp "Xô đây!" (em ở ngay đây), đi cùng câu "Tìm là thấy em". Quán tự xưng "em", gọi khách là "bạn".
-Chữ logo viết thường, một dòng: xô đây (chỉ trong logo). Trong câu văn viết: Xô Đây. Khi nói thân mật có thể gọi tắt: "ghé Xô", "ba em nhà Xô".
-Chữ hiển thị luôn đủ dấu ("Xô Đây": "Đây" có dấu mũ, không thêm dấu hỏi). Chỉ tên file (XoDay-...), tên tài khoản, tên miền mới viết không dấu.
+Ý tưởng của bản 2: "Bạn gọi, Xô đây." Chữ "đây" làm ba việc: chỉ chỗ ("Xô đây!"), trao món ("Món của bạn đây!"), nhận lời ("Em đây!").
+Tên quán viết hoa cả hai chữ: Xô Đây (tiêu đề, Google, Facebook, dòng pháp lý). Lời đáp là một câu, chữ đ viết thường: "Xô đây!".
+Chữ logo viết thường, một dòng: xô đây (chỉ trong logo). Khi nói thân mật có thể gọi tắt: "ghé Xô", "ba em nhà Xô".
+Chữ hiển thị luôn đủ dấu: chữ đ có gạch, chữ â có mũ, không dấu thanh. Không bao giờ để thành "đẩy" (xô đẩy) hay "dây".
+Chỉ tên file (XoDay-...), tên tài khoản, tên miền mới viết không dấu.
+Chữ "đây" không dùng cho lỗi, tiền, pháp lý: ở đó quán nói ngắn và rõ.
+Khẩu hiệu giữ nguyên: "Ghé vào. Ngồi xuống. Có em lo."
 Không dùng hình cái xô trong nhận diện.
 
 MÀU

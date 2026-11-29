@@ -1,4 +1,5 @@
 // Round stamp (dấu tròn) for Xô Đây: the 4-cell logo (X O / heart + coffee cup) in the centre, name + slogan around the ring.
+// Bản 2 (29/11/2026): bốn ô ở giữa là logo A2, ô trái tim nhọn một góc (lấy từ grid-mark.js, tham số POINT).
 const path = require('path');
 const grid = require('./grid-mark.js');
 const ot = require('opentype.js');
