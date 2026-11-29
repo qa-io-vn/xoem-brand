@@ -6,7 +6,7 @@ const LAT = ot.loadSync(path.join(__dirname, 'fonts/Baloo2-800-latin.woff'));
 const VIE = ot.loadSync(path.join(__dirname, 'fonts/Baloo2-800-vietnamese.woff'));
 const fontFor = c => (LAT.charToGlyph(c).index ? LAT : VIE);
 
-const RING_TEXT = 'XÔ · GHÉ VÀO · NGỒI XUỐNG · CÓ EM LO ·'; // logo không có chữ Cafe (27/11/2026)
+const RING_TEXT = 'XÔ ĐÂY · GHÉ VÀO · NGỒI XUỐNG · CÓ EM LO ·'; // tên Xô Đây (29/11/2026); trước đó 'XÔ · …'
 const FS = 19, R = 80;                       // font size, baseline radius (viewBox 240)
 const CIRC = 2 * Math.PI * R;
 const adv = s => [...s].reduce((w, c) => { const f = fontFor(c); return w + f.charToGlyph(c).advanceWidth / f.unitsPerEm * FS; }, 0);
