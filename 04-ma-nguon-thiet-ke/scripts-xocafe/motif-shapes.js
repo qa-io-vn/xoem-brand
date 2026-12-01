@@ -1,4 +1,4 @@
-// Hình gốc của họa tiết “ô đây”: dùng chung cho motif.js và retrofit-xofa-sign.js.
+// Hình gốc của họa tiết “ô đây”: dùng chung cho motif.js và sign-stickers.js.
 const f2 = n => Math.round(n * 100) / 100;
 const HEART = 'M50,75 C43,69 25,58 25,42 C25,32.5 32,26 40.5,26 C45,26 48.4,28.4 50,32 C51.6,28.4 55,26 59.5,26 C68,26 75,32.5 75,42 C75,58 57,69 50,75 Z';
 

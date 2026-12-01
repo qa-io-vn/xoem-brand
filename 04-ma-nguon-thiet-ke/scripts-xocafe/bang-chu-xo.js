@@ -1,9 +1,11 @@
-// Bảng chữ XOFA của bộ ly “Chử Đồng Tử & Tiên Dung”: bỏ “FA” còn “XÔ”, 20 cách chỉnh.
+// Bảng chữ XÔ cho bộ ly “Chử Đồng Tử & Tiên Dung”: 20 cách vẽ.
 // Chạy từ thư mục gốc của kho:
-//   node 04-ma-nguon-thiet-ke/scripts-xocafe/logo-xofa-plaque.js [sheet|files|cups|all]   (mặc định: all)
+//   node 04-ma-nguon-thiet-ke/scripts-xocafe/bang-chu-xo.js [sheet|files|cups|cupsheet|all]   (mặc định: all)
 //   sheet → trang so sánh 20 bản
 //   files → file in SVG/PNG cho cả 20 bản, 3 màu, chữ đã chuyển thành nét
-//   cups  → ghép từng bản lên ảnh bộ ly (mặt trước, dải tranh) và thẻ truyện
+//   cups  → ghép từng bản lên ảnh bộ ly (mặt trước, dải tranh), rồi làm trang so sánh 20 ly; thẻ truyện
+//           XO-20-ban/The-truyen-XO.jpg không cần ghép
+//   cupsheet → chỉ làm lại trang so sánh 20 ly từ ảnh ghép đã có
 const fs = require('fs'), path = require('path');
 const puppeteer = require('puppeteer-core');
 const ot = require('opentype.js');
@@ -98,11 +100,11 @@ const rules = (cx, cy, half, ink) => line(`M${cx - half - 70},${cy} h52 M${cx + 
 // ---------- 20 phương án ----------
 // [tên, lời giải thích, hàm vẽ(ink), bản tự có ấn đỏ (không thêm ấn khi ghép lên ly)]
 const V = [
-  ['Bỏ FA, giữ khung', 'Đổi thẳng XOFA thành XÔ, khung và hoa văn giữ nguyên. Ít thay đổi nhất.',
+  ['Giữ khung', 'Chữ XÔ trong khung viền đôi, hoa văn giữ nguyên như bộ ly. Ít thay đổi nhất.',
     ink => plaque(110, 70, 140, 60, ink) + t('XÔ', CX + 6, 113, 38, ink)],
   ['Thêm dòng “bên sông Hồng”', 'XÔ lớn, dòng nhỏ “BÊN SÔNG HỒNG” bên dưới trong cùng khung, nhắc nơi có sự tích.',
     ink => plaque(100, 58, 160, 84, ink) + t('XÔ', CX + 6, 104, 38, ink) + t('BÊN SÔNG HỒNG', CX + 3, 127, 11, ink, { ls: 3.5 })],
-  ['Khung dài, sao hai bên', 'Khung dài như bảng XOFA cũ, hai ngôi sao mặt trống đứng hai bên chữ XÔ.',
+  ['Khung dài, sao hai bên', 'Khung dài, hai ngôi sao mặt trống đứng hai bên chữ XÔ.',
     ink => plaque(80, 72, 200, 56, ink) + sun(116, 100, 10, ink) + t('XÔ', CX + 6, 113, 36, ink) + sun(244, 100, 10, ink)],
   ['Ấn đỏ “Xô” ở góc', 'Giữ khung XÔ, thêm ấn đỏ như bản Xô Ngơ. Điểm đỏ dễ nhớ.',
     ink => plaque(110, 70, 140, 60, ink) + t('XÔ', CX + 6, 113, 38, ink) + (C.cup ? '' : seal(256, 44, 22, ink))],
@@ -161,10 +163,10 @@ async function sheet(b) {
     + `<div style="display:flex;gap:8px;align-items:baseline"><span style="font-family:'Baloo 2';font-weight:800;font-size:22px;color:#B44C37">${num(i)}</span><span style="font-family:'Baloo 2';font-weight:800;font-size:20px">${v[0]}</span></div>`
     + `<div style="font-size:14.5px;line-height:1.45">${v[1]}</div></div>`;
   const html = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap"><style>body{margin:0;background:#EDE5D6;color:#2B1D16;font-family:'Be Vietnam Pro',sans-serif}</style></head><body><div style="width:2000px;box-sizing:border-box;padding:64px 70px">`
-    + `<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px"><div><div style="font-weight:700;font-size:17px;letter-spacing:.2em;color:#B44C37">BẢNG CHỮ XOFA → XÔ · BỘ LY SỰ TÍCH CHỬ ĐỒNG TỬ</div>`
-    + `<div style="font-family:'Baloo 2';font-weight:800;font-size:66px;line-height:1.05;margin-top:10px">Bỏ chữ FA: 20 cách chỉnh</div>`
+    + `<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px"><div><div style="font-weight:700;font-size:17px;letter-spacing:.2em;color:#B44C37">BẢNG CHỮ XÔ · BỘ LY SỰ TÍCH CHỬ ĐỒNG TỬ</div>`
+    + `<div style="font-family:'Baloo 2';font-weight:800;font-size:66px;line-height:1.05;margin-top:10px">Bảng chữ XÔ: 20 cách vẽ</div>`
     + `<div style="font-size:20px;color:#6A5A4F;margin-top:12px;max-width:1150px">Giữ phong cách bộ ly sơn mài: chữ có chân Cormorant, khung viền đôi. Mỗi bản có ba màu: vàng nhũ trên đen sơn mài, đỏ phù sa trên nền ngà, và một màu nâu để in tem (ấn đỏ thành ấn đục chữ). File in của cả 20 bản nằm trong thư mục SVG và PNG.</div></div>`
-    + `<div style="flex-shrink:0;text-align:center"><div style="width:380px;height:200px;overflow:hidden;border-radius:14px;position:relative;border:1.5px solid #E6D8C0"><img src="${toUrl(path.join(CUPS, 'XOFA-Main.jpg'))}" style="position:absolute;width:2000px;left:-275px;top:-640px"></div><div style="font-size:15px;font-weight:600;color:#6A5A4F;margin-top:8px">Gốc: bảng chữ XOFA trên ly sơn mài</div></div></div>`
+    + `<div style="flex-shrink:0;text-align:center"><div style="width:380px;height:200px;overflow:hidden;border-radius:14px;position:relative;border:1.5px solid #E6D8C0"><img src="${toUrl(path.join(CUPS_OUT, `${fileBase(0)}-mat-truoc.jpg`))}" style="position:absolute;width:2000px;left:-275px;top:-640px"></div><div style="font-size:15px;font-weight:600;color:#6A5A4F;margin-top:8px">Bản 01 ghép lên ly sơn mài</div></div></div>`
     + `<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:40px">${V.map(card).join('')}</div>`
     + `</div></body></html>`;
   fs.mkdirSync(KIT, { recursive: true });
@@ -215,24 +217,19 @@ async function files(b) {
 }
 
 // ---------- ghép lên ảnh bộ ly ----------
-// r: khung bảng XOFA cũ (px), sy: hàng lấy màu nền bên trong khung; seal: ấn “X” cũ, sy: hàng lấy màu nền cho ô ấn
+// Ảnh gốc Ly-goc-*.jpg: bộ ly với chỗ bảng chữ và chỗ ấn để trống. r: khung bảng chữ (px), sy: hàng lấy màu nền
+// bên trong khung; seal: ô ấn nhỏ, ssy: hàng lấy màu nền cho ô ấn. ink, sealFill: màu nét khung và màu ấn của bộ ly;
+// dark: nét sáng trên nền tối. texts: dòng chữ cần viết lại trên ảnh (để trống: ảnh gốc đã đúng chữ).
 const SHOTS = [
-  { src: 'XOFA-Main.jpg', out: 'mat-truoc', slots: [
-      { r: [361, 785, 170, 51], sy: 794, seal: [533, 763, 19, 19], ssy: 784 },
-      { r: [1439, 736, 205, 62], sy: 746, seal: [1647, 710, 24, 23], ssy: 735 }],
-    texts: [
-      { box: [100, 82, 600, 36], from: 'XOFA · BỘ SƯU TẬP SỰ TÍCH', to: 'XÔ · BỘ SƯU TẬP SỰ TÍCH', w: 700, align: 'left' },
-      { box: [360, 1145, 200, 28], from: 'đồng & chữ XOFA', to: 'đồng & chữ XÔ', w: 400, align: 'center' }] },
-  { src: 'XOFA-Wrap.jpg', out: 'dai-tranh', slots: [
-      { r: [894, 577, 212, 64], sy: 588, seal: [1109, 550, 24, 24], ssy: 576 },
-      { r: [894, 1288, 212, 64], sy: 1298, seal: [1109, 1261, 24, 24], ssy: 1287 }],
-    texts: [
-      { box: [55, 44, 470, 26], from: 'XOFA · DẢI IN QUANH THÂN CỐC (BẢN PHẲNG)', to: 'XÔ · DẢI IN QUANH THÂN CỐC (BẢN PHẲNG)', w: 700, align: 'left' },
-      { box: [870, 208, 260, 20], from: 'Huy hiệu trống đồng · chữ XOFA · dấu son', to: 'Huy hiệu trống đồng · chữ XÔ · dấu son', w: 400, align: 'center', padTop: 1 }] },
+  { src: 'Ly-goc-Main.jpg', out: 'mat-truoc', slots: [
+      { r: [361, 785, 170, 51], sy: 794, seal: [533, 763, 19, 19], ssy: 784, ink: 'rgb(173,157,104)', sealFill: 'rgb(156,65,49)', dark: true },
+      { r: [1439, 736, 205, 62], sy: 746, seal: [1647, 710, 24, 23], ssy: 735, ink: 'rgb(135,66,43)', sealFill: 'rgb(107,48,30)', dark: false }],
+    texts: [] },
+  { src: 'Ly-goc-Wrap.jpg', out: 'dai-tranh', slots: [
+      { r: [894, 577, 212, 64], sy: 588, seal: [1109, 550, 24, 24], ssy: 576, ink: 'rgb(198,156,94)', sealFill: 'rgb(176,73,57)', dark: true },
+      { r: [894, 1288, 212, 64], sy: 1298, seal: [1109, 1261, 24, 24], ssy: 1287, ink: 'rgb(153,83,47)', sealFill: 'rgb(121,60,36)', dark: false }],
+    texts: [] },
 ];
-const STORY = { src: 'XOFA-StoryCard.jpg', out: 'The-truyen-XO.jpg', texts: [
-  { box: [300, 405, 1080, 66], from: 'XOFA · BỘ SƯU TẬP SỰ TÍCH', to: 'XÔ · BỘ SƯU TẬP SỰ TÍCH', w: 700, align: 'center' },
-  { box: [480, 2100, 720, 70], from: 'XOFA · ECOPARK', to: 'XÔ · ECOPARK', w: 500, align: 'center' }] };
 
 // chạy trong trình duyệt: vá ảnh gốc, vẽ bảng chữ mới, viết lại chữ
 async function composer(pg) {
@@ -253,13 +250,13 @@ async function composer(pg) {
         const [x, y, w, h] = s.r;
         const lum = p => p[0] * 0.3 + p[1] * 0.59 + p[2] * 0.11, cols = [];
         const frame = []; for (let xx = x + 8; xx < x + w - 8; xx++) frame.push(lum(px(xx, y + 1)));
-        const dark = frame.reduce((a, b) => a + b, 0) / frame.length > lum(px(x + w / 2, s.sy));
-        // màu nền thân ly theo từng cột: lấy các điểm nền ngay phía trên bảng cũ (bỏ nét trang trí), làm mượt
+        const dark = s.dark ?? frame.reduce((a, b) => a + b, 0) / frame.length > lum(px(x + w / 2, s.sy));
+        // màu nền thân ly theo từng cột: lấy các điểm nền ngay phía trên chỗ bảng chữ (bỏ nét trang trí), làm mượt
         const bgOf = (xx, y0, y1, r = 0) => { const l = []; for (let yy = y0; yy <= y1; yy++) for (let d = -r; d <= r; d++) l.push(px(xx + d, yy)); const so = [...l].sort((p, q) => lum(p) - lum(q)), p0 = so[Math.floor(so.length * (dark ? 0.2 : 0.8))]; return avg(l.filter(p => dist(p, p0) < 30)); };
         for (let xx = x; xx < x + w; xx++) cols[xx] = bgOf(xx, y - 12, y - 3, 6);
         const sm = []; for (let xx = x; xx < x + w; xx++) { const win = []; for (let d = -8; d <= 8; d++) if (cols[xx + d]) win.push(cols[xx + d]); sm[xx] = avg(win); }
         s.col = x2 => sm[Math.min(Math.max(Math.round(x2), x), x + w - 1)];
-        // Vẽ lại phần sóng bị bảng cũ che: hoa văn sóng lặp đều theo chiều ngang (chu kỳ Q),
+        // Vẽ lại phần sóng ở chỗ bảng chữ: hoa văn sóng lặp đều theo chiều ngang (chu kỳ Q),
         // nên lấy điểm ảnh cùng hàng ở bên phải bảng, cách đúng k·Q, rồi bù màu nền theo cột.
         const L = (p, q) => lum(px(p, q)), yb = y + h + 4, diffs = [];
         let best = [1e9, 0];
@@ -282,9 +279,9 @@ async function composer(pg) {
         s.patch = { data: patch, at: [rx0, ry0], Q, bandTop };
         const cand = [];
         for (let xx = x + 8; xx < x + w - 8; xx++) for (const yy of [y, y + 1, y + 2]) { const p = px(xx, yy); cand.push([dist(p, px(xx, s.sy)), p]); }
-        s.ink = rgb(pick(cand));
+        if (!s.ink) s.ink = rgb(pick(cand));
         const [sx, sy0, sw, sh] = s.seal;
-        s.sealFill = rgb(avg([[sx + 2, sy0 + 2], [sx + sw - 3, sy0 + 2], [sx + 2, sy0 + sh - 3], [sx + sw - 3, sy0 + sh - 3]].map(q => px(...q))));
+        if (!s.sealFill) s.sealFill = rgb(avg([[sx + 2, sy0 + 2], [sx + sw - 3, sy0 + 2], [sx + 2, sy0 + sh - 3], [sx + sw - 3, sy0 + sh - 3]].map(q => px(...q))));
         s.sealBg = x2 => px(x2, s.ssy);
       }
       for (const tx of cfg.texts) {
@@ -372,11 +369,9 @@ async function cups(b) {
       fs.writeFileSync(path.join(CUPS_OUT, `${fileBase(i)}-${shot.out}.jpg`), Buffer.from(b64, 'base64'));
     }
   }
-  console.log(STORY.src, await pg.evaluate((b64, cfg) => window.setup(b64, cfg), fs.readFileSync(path.join(CUPS, STORY.src)).toString('base64'), { texts: STORY.texts }));
-  fs.writeFileSync(path.join(CUPS_OUT, STORY.out), Buffer.from(await pg.evaluate(() => window.compose(null, '', 0.9)), 'base64'));
   await pg.close();
   await cupSheet(b);
-  console.log(V.length * SHOTS.length + 1, 'ảnh ly →', path.relative(ROOT, CUPS_OUT));
+  console.log(V.length * SHOTS.length, 'ảnh ly →', path.relative(ROOT, CUPS_OUT));
 }
 
 // trang so sánh 20 ly: cắt vùng huy hiệu + bảng chữ của ly sơn mài và ly ngà
@@ -408,5 +403,6 @@ async function cupSheet(b) {
     if (mode === 'sheet' || mode === 'all') await sheet(b);
     if (mode === 'files' || mode === 'all') await files(b);
     if (mode === 'cups' || mode === 'all') await cups(b);
+    if (mode === 'cupsheet') await cupSheet(b);
   } finally { await b.close(); }
 })();

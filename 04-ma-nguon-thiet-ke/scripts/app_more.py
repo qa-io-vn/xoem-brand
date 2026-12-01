@@ -204,7 +204,7 @@ miles = [("10/2026", "Mở cửa ở 93 Marina", "Hai tầng, sân ngoài trời
 tl = "".join(f'<div style="display: flex; gap: 20px; align-items: flex-start"><div style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0; width: 110px">{badge(d, TERRA if i < 2 else SAND, CREAM if i < 2 else ESP)}</div>'
              f'<div style="flex-grow: 1; padding-bottom: 26px; border-left: 2px solid {LINE}; padding-left: 20px">{D(a, 24)}{T(b, 16, 400, MUTED)}</div></div>' for i, (d, a, b) in enumerate(miles))
 story = section(f'''<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
-<div style="flex: 1 1 480px">{h1("Câu chuyện", "Bắt đầu từ một chiếc ghế", "Xo em là quán cà phê pha chậm ở Ecopark. Trước đây quán tên Xofa. Bây giờ, quán tự xưng là “em”, vì muốn bạn thấy như được người nhà lo cho.")}</div>
+<div style="flex: 1 1 480px">{h1("Câu chuyện", "Bắt đầu từ một chiếc ghế", "Xo em là quán cà phê pha chậm ở Ecopark. Quán tự xưng là “em”, vì muốn bạn thấy như được người nhà lo cho.")}</div>
 <div style="flex: 1 1 360px; display: flex; justify-content: center; align-items: flex-end; gap: 6px; background: {TERRA}; border-radius: 32px; padding: 40px 20px 28px">{boss(130)}{nga(240)}{ngo(130)}</div></div>''', CREAM, "56px 0 64px")
 name_sec = section(f'''<div style="display: flex; flex-wrap: wrap; gap: 40px">
 <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 14px">{K("Vì sao là Xo em")}{h2("“Xo” là chiếc sofa.<br>“Em” là người lo cho bạn.")}

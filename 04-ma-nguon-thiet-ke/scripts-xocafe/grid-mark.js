@@ -1,5 +1,5 @@
-// Logo 4 ô của Xô Đây: X O / trái tim + ly cà phê, đọc “Xô yêu cà phê” (chủ quán chốt ngày 27/11/2026,
-// theo khung logo Xofa; thay cho bản X O / X X dùng trước đó cùng ngày).
+// Logo 4 ô của Xô Đây: X O / trái tim + ly cà phê, đọc “Xô yêu cà phê” (chủ quán chốt ngày 27/11/2026;
+// thay cho bản X O / X X dùng trước đó cùng ngày).
 // Dùng chung cho file logo, dấu tròn, trang cẩm nang, website và app.
 //   inner(opt)        nội dung vẽ trong hệ tọa độ 0..212
 //   svg(size, opt)    thẻ <svg> chèn vào trang, có lề để đứng cạnh chữ như biểu tượng cũ
@@ -11,7 +11,7 @@
 // Bản 2 "Ô đây" (logo A2, chủ quán giao quyền chọn ngày 29/11/2026): góc ngoài của ô trái tim (dưới trái)
 // kéo nhọn lại, bo 4% cạnh ô thay vì 20%. Ô vừa là lời đáp "Xô đây!", vừa là ghim "em ở đây".
 // POINT là tham số duy nhất phân biệt A2 với A1: true = A2 (đang dùng), false = A1 (bốn ô bo đều).
-// Đổi xong chạy lại logos.js, regrid.js, restamp.js, retrofit-xofa-sign.js rồi dựng lại các trang.
+// Đổi xong chạy lại logos.js, regrid.js, restamp.js, sign-stickers.js rồi dựng lại các trang.
 // Biển hộp có bốn ô là khối nổi thì giữ góc bo (truyền point: false); góc nhọn dùng cho in ấn, decal phẳng và màn hình.
 const path = require('path');
 const ot = require('opentype.js');

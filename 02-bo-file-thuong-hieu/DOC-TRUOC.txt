@@ -23,13 +23,13 @@ BỘ FILE THƯƠNG HIỆU XÔ ĐÂY
               Dùng cho tem dán, con dấu, ly giấy, túi. Cùng 4 bản màu như logo.
 3-Linh-vat    Boss, Em Ngả, Em Ngơ: SVG và PNG nền trong suốt. Boss là linh vật, không còn là logo.
 4-Hoa-tiet    3 mẫu họa tiết lặp (Đất Nung, Kem, Rêu): giấy gói, ly, túi, tường.
-5-Dan-de-bien-Xofa  Miếng dán đè lên biển Xofa đã in, không phải in lại biển: 4 miếng ô (X, O, tim, ly)
-              dán lên 4 ô X O F A, 1 tấm chữ "xô đây" (file Mieng-5-tam-chu-xo-day) che chữ Xofa và dòng tiếng Anh. Có bản cho biển nền sáng
-              và nền tối. Đọc Huong-dan-dan-de-bien-Xofa.jpg trước. Điền tên hộ kinh doanh, số điện thoại
+5-Mieng-dan-bien  Bộ miếng dán biển Xô Đây: 4 miếng ô (X, O, tim, ly) dán lên bốn ô của biển hộp, 1 tấm chữ "xô đây"
+              (file Mieng-5-tam-chu-xo-day) dán lên biển ngang. Có bản cho biển nền sáng và nền tối. Miếng nào bạc màu thì in lại
+              riêng miếng đó. Đọc Huong-dan-mieng-dan-bien.jpg trước. Điền tên hộ kinh doanh, số điện thoại
               vào tấm chữ trước khi in.
               Bản 2: miếng trái tim (Mieng-3) nhọn góc dưới trái vì là decal phẳng; thêm Mieng-6 decal cửa kính "Xô đây! mời bạn vào"
-              (bản cho kính sáng và kính tối) và Mieng-7 tem chuyển tên "Xofa quen của bạn, nay là Xô Đây." (dán 4–6 tuần đầu rồi gỡ).
-6-Bang-chu-XO-bo-ly  Bảng chữ XÔ thay chữ XOFA trên bộ ly sự tích Chử Đồng Tử: đủ 20 bản để chọn.
+              (bản cho kính sáng và kính tối) và Mieng-7 tem chào "Chào bạn, em là Xô Đây. Bạn gọi, Xô đây!" (dán 4–6 tuần đầu rồi gỡ).
+6-Bang-chu-XO-bo-ly  Bảng chữ XÔ cho bộ ly sự tích Chử Đồng Tử: đủ 20 bản để chọn.
               Xem Xem-truoc-20-bang-chu.jpg trước. Mỗi bản 3 màu: vang (vàng nhũ, in trên nền đen sơn mài),
               do-phu-sa (in trên nền ngà), nau-mot-mau (in tem, khắc, đóng dấu; ấn đỏ thành ấn đục chữ).
               SVG chữ đã chuyển thành nét, PNG nền trong suốt. Ảnh ghép lên ly: 05-luu-tru/coc-giay-chu-dong-tu/XO-20-ban/.
@@ -40,7 +40,7 @@ BỘ FILE THƯƠNG HIỆU XÔ ĐÂY
 Cẩm nang thương hiệu đầy đủ (PDF): 01-cam-nang/XoDay-Bo-nhan-dien.pdf
 
 TÊN
-Xô Đây. "Xô" là tên gọi thân của Xofa; "đây" là tiếng quán đáp "Xô đây!" (em ở ngay đây), đi cùng câu "Tìm là thấy em". Quán tự xưng "em", gọi khách là "bạn".
+Xô Đây. "Xô" là tên khách gọi thân; "đây" là tiếng quán đáp "Xô đây!" (em ở ngay đây), đi cùng câu "Tìm là thấy em". Quán tự xưng "em", gọi khách là "bạn".
 Ý tưởng của bản 2: "Bạn gọi, Xô đây." Chữ "đây" làm ba việc: chỉ chỗ ("Xô đây!"), trao món ("Món của bạn đây!"), nhận lời ("Em đây!").
 Tên quán viết hoa cả hai chữ: Xô Đây (tiêu đề, Google, Facebook, dòng pháp lý). Lời đáp là một câu, chữ đ viết thường: "Xô đây!".
 Chữ logo viết thường, một dòng: xô đây (chỉ trong logo). Khi nói thân mật có thể gọi tắt: "ghé Xô", "ba em nhà Xô".

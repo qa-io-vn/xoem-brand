@@ -4,17 +4,16 @@ from playwright.async_api import async_playwright
 MUN = "#241B13"; KEM = "#F5EEE2"; DONG = "#BE8A4E"
 F = "file:///home/claude/fonts/"
 brands = [
-    ("Xofa", "Tên cũ", "/home/claude/out/logoXF/Xofa-logo-"),
     ("Xô Ngơ", "Phương án 1", "/home/claude/out/logoXN/XoNgo-logo-"),
     ("Xo em", "Phương án 2", "/home/claude/out/logoXE/XoEm-logo-"),
 ]
 rows = [
-    ("Ý nghĩa tên", ["Chơi chữ từ “sofa”", "Gợi “ngả ngơ”: ngả lưng, ngơ ngẩn thư giãn; gắn với linh vật Ngả &amp; Ngơ", "“Em”: cách xưng hô thân mật; các em Boss, Ngả, Ngơ lo cho khách"]),
-    ("Khớp khẩu hiệu Slow coffee · Comfy seats", ["Khớp: sofa ↔ comfy seats", "Khớp phần “slow”: chậm, thư thả", "Khớp tinh thần chăm khách: “có em lo”"]),
-    ("Đọc, gõ, tìm trên mạng", ["Không dấu, dễ gõ", "2 dấu (ô, ơ); khách hay gõ “xo ngo”", "Không dấu, dễ gõ và tìm"]),
-    ("Bộ 4 ô vuông", ["X · O · F · A", "X · Ô · NG · Ơ (NG ghép chung một ô)", "X · O · E · M (không dấu trong ô, vừa khít 4 chữ)"]),
-    ("Phông chữ", ["Phông gốc", "Phải đổi phông: phông gốc không có chữ “ơ”", "Giữ được phông gốc"]),
-    ("Pháp lý tên", ["Đang có bên khác nhắn trùng tên", "Cần tra cứu nhãn hiệu trước khi dùng", "Cần tra cứu nhãn hiệu trước khi dùng"]),
+    ("Ý nghĩa tên", ["Gợi “ngả ngơ”: ngả lưng, ngơ ngẩn thư giãn; gắn với linh vật Ngả &amp; Ngơ", "“Em”: cách xưng hô thân mật; các em Boss, Ngả, Ngơ lo cho khách"]),
+    ("Khớp khẩu hiệu Slow coffee · Comfy seats", ["Khớp phần “slow”: chậm, thư thả", "Khớp tinh thần chăm khách: “có em lo”"]),
+    ("Đọc, gõ, tìm trên mạng", ["2 dấu (ô, ơ); khách hay gõ “xo ngo”", "Không dấu, dễ gõ và tìm"]),
+    ("Bộ 4 ô vuông", ["X · Ô · NG · Ơ (NG ghép chung một ô)", "X · O · E · M (không dấu trong ô, vừa khít 4 chữ)"]),
+    ("Phông chữ", ["Phải đổi phông: phông gốc không có chữ “ơ”", "Giữ được phông gốc"]),
+    ("Pháp lý tên", ["Cần tra cứu nhãn hiệu trước khi dùng", "Cần tra cứu nhãn hiệu trước khi dùng"]),
 ]
 
 def img(path, h, extra=""):
@@ -41,7 +40,7 @@ for name, label, p in brands:
 
 table = ""
 for r, vals in rows:
-    table += (f"<div style='display:grid;grid-template-columns:260px repeat(3,1fr);gap:28px;padding:16px 0;border-top:1.5px solid #D9CDB8'>"
+    table += (f"<div style='display:grid;grid-template-columns:260px repeat(2,1fr);gap:28px;padding:16px 0;border-top:1.5px solid #D9CDB8'>"
               f"<div style=\"font-family:'BVP';font-weight:700;font-size:16px;color:{DONG}\">{r}</div>"
               + "".join(f"<div style=\"font-family:'BVP';font-size:18px;line-height:1.5;color:{MUN}\">{v}</div>" for v in vals) + "</div>")
 
@@ -53,8 +52,8 @@ body{{margin:0;background:#EFE7DA}}
 </style></head><body>
 <div style='width:2000px;box-sizing:border-box;padding:70px 80px;display:flex;flex-direction:column;gap:40px'>
 <div><div style="font-family:'BVP';font-weight:700;font-size:16px;letter-spacing:.2em;color:{DONG}">SO SÁNH LOGO · CÙNG PHONG CÁCH, KHÁC TÊN</div>
-<div style="font-family:'Fredoka';font-weight:600;font-size:64px;color:{MUN};line-height:1.1">Xofa · Xô Ngơ · Xo em</div></div>
-<div style='display:grid;grid-template-columns:260px repeat(3,1fr);gap:28px'>
+<div style="font-family:'Fredoka';font-weight:600;font-size:64px;color:{MUN};line-height:1.1">Xô Ngơ · Xo em</div></div>
+<div style='display:grid;grid-template-columns:260px repeat(2,1fr);gap:28px'>
 <div style="display:flex;flex-direction:column;gap:18px;font-family:'BVP';font-weight:700;font-size:16px;color:{DONG}"><div style='height:70px'></div><div style='height:230px;display:flex;align-items:center'>Logo ngang · nền sáng</div><div style='height:230px;display:flex;align-items:center'>Logo ngang · nền tối</div><div style='height:260px;display:flex;align-items:center'>Ảnh đại diện · ly giấy</div></div>
 {cols}</div>
 <div>{table}</div>
@@ -67,6 +66,6 @@ async def main():
         pg = await b.new_page(viewport={"width": 2000, "height": 1200}, device_scale_factor=1.2)
         await pg.goto("file:///home/claude/out/compare.html")
         await pg.evaluate("document.fonts.ready"); await pg.wait_for_timeout(400)
-        await pg.screenshot(path="/home/claude/out/So-sanh-logo-Xofa-XoNgo-Xoem.png", full_page=True)
+        await pg.screenshot(path="/home/claude/out/So-sanh-logo-XoNgo-Xoem.png", full_page=True)
         await b.close()
 asyncio.run(main())

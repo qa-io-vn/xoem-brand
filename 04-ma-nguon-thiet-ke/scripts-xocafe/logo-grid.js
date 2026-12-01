@@ -1,4 +1,4 @@
-// Thử logo 4 ô vuông kiểu Xofa cho Xô Cafe: phương án A "X O / X X", phương án B "X O / O X".
+// Thử logo 4 ô vuông cho Xô Cafe: phương án A "X O / X X", phương án B "X O / O X".
 // Ghi SVG + PNG + trang so sánh vào 05-luu-tru/logo-o-vuong/. Chạy từ thư mục gốc của kho.
 const fs = require('fs'), path = require('path');
 const ot = require('opentype.js');
@@ -14,7 +14,7 @@ const OPTIONS = {
   A2: { grid: ['X', 'Ô', 'X', 'X'], name: 'X Ô / X X' },
   B2: { grid: ['X', 'Ô', 'O', 'X'], name: 'X Ô / O X' },
 };
-// ô 100, khe 12, bo góc 20; ô chéo trái-trên và phải-dưới màu đậm, hai ô kia đất nung (như Xofa)
+// ô 100, khe 12, bo góc 20; ô chéo trái-trên và phải-dưới màu đậm, hai ô kia đất nung
 const CELL = 100, GAP = 12, R = 20, SIZE = CELL * 2 + GAP;
 const POS = [[0, 0], [CELL + GAP, 0], [0, CELL + GAP], [CELL + GAP, CELL + GAP]];
 const DARK_CELL = [true, false, false, true];
@@ -55,7 +55,7 @@ function mark(opt, scheme, x = 0, y = 0, size = SIZE) {
   return `<g transform="translate(${x} ${y}) scale(${s.toFixed(4)})">${body}</g>`;
 }
 
-// chữ "xô cafe" Baloo 2 ExtraBold như logo hiện tại; "cafe" màu đất nung như "fa" của Xofa
+// chữ "xô cafe" Baloo 2 ExtraBold như logo hiện tại; "cafe" màu đất nung
 function wordmark() {
   const text = 'xô cafe', size = 200, track = -0.02, sc = size / F.unitsPerEm;
   const glyphs = F.stringToGlyphs(text);
@@ -97,7 +97,6 @@ const cup = (opt) => `<svg width="190" height="230" viewBox="0 0 190 230" aria-h
 const avatar = (opt) => `<svg width="190" height="190" viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="92" fill="${CREAM}" stroke="${LINE}" stroke-width="3"/>${mark(opt, 'mau', 47, 47, 96)}</svg>`;
 const stampSm = (opt) => `<svg width="110" height="110" viewBox="0 0 110 110" aria-hidden="true">${mark(opt, 'den', 15, 15, 80)}</svg>`;
 
-const xofa = `${ROOT}/05-luu-tru/So-sanh-logo-Xofa-XoNgo-Xoem.jpg`.replace(/\\/g, '/');
 const NOTES = {
   A: [['Cách đọc', 'Hàng trên đọc “XO”. Một chữ O nằm giữa ba chữ X nên chữ O nổi lên.'],
     ['Hợp với', 'Tem dán, góc ly, chỗ cần một điểm nhấn lạ mắt.'],
@@ -117,10 +116,10 @@ const col = (opt, rec) => `<div style="display:flex;flex-direction:column;gap:22
   + `<div style="display:flex;flex-direction:column">${NOTES[opt].map(([k, v]) => `<div style="display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-top:1.5px solid ${LINE};font-family:'Be Vietnam Pro';font-size:19px;line-height:1.5"><div style="font-weight:700;color:${k === 'Cần cân nhắc' ? '#B8382A' : MUTED}">${k}</div><div>${v}</div></div>`).join('')}</div></div>`;
 const sheet = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap"><style>body{margin:0;background:#F1E9DA;color:${ESP}}</style></head><body>`
   + `<div style="width:2000px;box-sizing:border-box;padding:70px 80px 80px">`
-  + `<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px"><div><div style="font-family:'Be Vietnam Pro';font-weight:700;font-size:17px;letter-spacing:.2em;color:#B44C37">THỬ LOGO Ô VUÔNG · THEO KIỂU XOFA</div>`
+  + `<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px"><div><div style="font-family:'Be Vietnam Pro';font-weight:700;font-size:17px;letter-spacing:.2em;color:#B44C37">THỬ LOGO Ô VUÔNG · BỐN Ô BO GÓC</div>`
   + `<div style="font-family:'Baloo 2';font-weight:800;font-size:70px;line-height:1.05;margin-top:10px">Logo 4 ô cho Xô Cafe</div>`
-  + `<div style="font-family:'Be Vietnam Pro';font-size:22px;color:${MUTED};margin-top:12px;max-width:1000px">Giữ khung của Xofa: 4 ô bo góc, hai ô chéo màu đậm, hai ô đất nung. Đổi F A thành X X hoặc O X. Chữ trong ô và chữ “xô cafe” dùng Baloo 2 ExtraBold như logo hiện tại.</div></div>`
-  + `<div style="flex-shrink:0;text-align:center"><div style="width:349px;height:193px;overflow:hidden;border-radius:16px;border:1.5px solid ${LINE};position:relative"><img src="file:///${xofa}" style="position:absolute;width:1400px;left:-258px;top:-197px"></div><div style="font-family:'Be Vietnam Pro';font-weight:600;font-size:16px;color:${MUTED};margin-top:8px">Gốc: logo Xofa</div></div></div>`
+  + `<div style="font-family:'Be Vietnam Pro';font-size:22px;color:${MUTED};margin-top:12px;max-width:1000px">Khung 4 ô bo góc, hai ô chéo màu đậm, hai ô đất nung. Hàng trên X O, hàng dưới X X hoặc O X. Chữ trong ô và chữ “xô cafe” dùng Baloo 2 ExtraBold như logo hiện tại.</div></div>`
+  + `</div>`
   + `<div style="display:grid;grid-template-columns:200px 1fr 1fr;gap:40px;margin-top:56px"><div style="display:flex;flex-direction:column;gap:22px"><div style="height:46px"></div>${label('Logo ngang · nền sáng', 250)}${label('Logo ngang · nền tối', 250)}${label('Ảnh đại diện · ly · tem một màu', 290)}${label('Biến thể có dấu mũ', 190)}</div>${col('A', false)}${col('B', true)}</div>`
   + `<div style="margin-top:40px;padding:22px 26px;border-radius:18px;background:#FBF6EC;font-family:'Be Vietnam Pro';font-size:19px;line-height:1.5">Logo 4 ô là logo phụ: ảnh đại diện, tem, ly, túi. Logo chính vẫn là Boss và chữ “xô cafe”. Mẫu này chưa tra cứu nhãn hiệu.</div>`
   + `</div></body></html>`;

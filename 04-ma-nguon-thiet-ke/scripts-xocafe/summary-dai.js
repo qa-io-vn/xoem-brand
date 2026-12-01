@@ -107,7 +107,7 @@ footer b { color: var(--nau); }
   <div class="eb">Bộ nhận diện thương hiệu · 2026</div>
   <img class="logo" src="${L('XoDay-logo-ngang-mau.svg')}">
   <div class="slogan">Ghé vào. Ngồi xuống.<br>Có em lo.</div>
-  <p class="story">Quán cà phê pha chậm ở 93 Marina, Ecopark. <b>“Xô” là tên gọi thân của Xofa; “đây” là quán đáp “Xô đây!”.</b> Quán xưng “em”, và luôn có ba em Boss, Em Ngả, Em Ngơ lo cho bạn từ ly đầu tiên tới lúc về.</p>
+  <p class="story">Quán cà phê pha chậm ở 93 Marina, Ecopark. <b>“Xô” là tên khách gọi thân; “đây” là quán đáp “Xô đây!”.</b> Quán xưng “em”, và luôn có ba em Boss, Em Ngả, Em Ngơ lo cho bạn từ ly đầu tiên tới lúc về.</p>
 </section>
 
 <section class="trio">
@@ -120,14 +120,14 @@ footer b { color: var(--nau); }
 </section>
 
 ${sec('Tên', 'Xô Đây là một cái tên, không phải cái xô', `<div class="facts">
-  <div class="fact"><div class="big">Xofa → Xô Đây</div><p>Khách quen vẫn gọi tắt Xofa là “Xô”, nên quán giữ chữ “Xô” và thêm “Đây”: tiếng quán đáp “Xô đây!”, khớp với câu “Tìm là thấy em”. Nhận diện không dùng hình cái xô.</p></div>
+  <div class="fact"><div class="big">Bạn gọi, Xô đây</div><p>Khách quen gọi thân quán là “Xô”; “Đây” là tiếng quán đáp “Xô đây!”, khớp với câu “Tìm là thấy em”. Nhận diện không dùng hình cái xô.</p></div>
   <div class="fact"><div class="big">Quán xưng “em”</div><p>Khách chỉ việc ngồi. Gọi món, trả tiền, tích điểm, dọn bàn: có các em lo.</p></div>
   <div class="fact"><div class="big">Cách viết</div><dl class="spell"><dt>Logo</dt><dd>xô đây (viết thường)</dd><dt>Câu văn</dt><dd>Xô Đây</dd><dt>Gọi thân</dt><dd>“ghé Xô”, “ba em nhà Xô”</dd><dt>Tài khoản</dt><dd>@xoday.ecopark<br>xoday.vn (gợi ý)</dd></dl></div>
 </div>`)}
 
 ${sec('Nền tảng thương hiệu', 'Một chỗ quen để ghé', `<div class="facts"><div class="fact" style="background:#B44C37;border-color:#B44C37;color:#F6EEDF"><div class="big" style="color:#F2C14E;font-size:30px">Câu định vị</div><p style="font-size:34px;line-height:1.3;font-weight:600">Cho người sống và làm việc quanh Ecopark cần một chỗ ngồi lâu, Xô Đây là quán cà phê phin xưng “em”: khách chỉ việc ngồi, các em lo phần còn lại.</p></div><div class="fact"><div class="big">Lời hứa &amp; bằng chứng</div><p>① Gọi món tại bàn bằng QR hoặc Zalo<br>② Phin Boss pha mang ra bàn khi còn nhỏ giọt<br>③ Nhân viên nhớ tên và món quen<br>④ Nước được châm, bàn được dọn, không cần gọi</p></div><div class="fact"><div class="big">Xô không làm</div><p>Không đua tốc độ bán mang đi · không giảm giá sâu · không nhạc to, không TV · không bao giờ hối khách đứng dậy.</p></div></div>`)}
 
-${sec('Logo &amp; dấu tròn', 'Xô yêu cà phê', `<p style="margin-bottom:30px">Logo bốn ô theo khung logo Xofa, đặt cạnh chữ “xô đây” viết thường. Hàng trên đọc ra “XO”, là Xô; hàng dưới là trái tim và ly cà phê. Mỗi kiểu có 4 bản màu. Dấu tròn dùng cho tem dán, con dấu, ly giấy.</p>
+${sec('Logo &amp; dấu tròn', 'Xô yêu cà phê', `<p style="margin-bottom:30px">Logo bốn ô, đặt cạnh chữ “xô đây” viết thường. Hàng trên đọc ra “XO”, là Xô; hàng dưới là trái tim và ly cà phê. Mỗi kiểu có 4 bản màu. Dấu tròn dùng cho tem dán, con dấu, ly giấy.</p>
 <div class="logos">
   <figure class="lt wide"><div class="g" style="background:#FFFFFF"><img src="${L('XoDay-logo-ngang-mau.svg')}"></div><figcaption>Logo ngang</figcaption></figure>
   <figure class="lt"><div class="g" style="background:#2B1D16"><img src="${L('XoDay-logo-doc-nen-toi.svg')}"></div><figcaption>Logo dọc, nền tối</figcaption></figure>

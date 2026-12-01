@@ -4,7 +4,7 @@
 //   - thanh ngang chữ đ vẽ lại: dài hơn, cao hơn, cách bụng chữ 9 thay vì 4, đầu bo như góc ô;
 //   - chữ nhích lên 4 để tâm phần thân chữ trùng tâm bốn ô; cặp â–y khép lại, đ–â nới ra;
 //   - có bản cỡ nhỏ riêng cho khi bốn ô cao dưới 40 px: chữ to hơn 15%, dấu mũ và thanh đ nhấc cao.
-// Dùng chung cho logos.js (file logo), retrofit-xofa-sign.js (tấm chữ), relockup.js (logo trong trang).
+// Dùng chung cho logos.js (file logo), sign-stickers.js (tấm chữ), relockup.js (logo trong trang).
 //   wordmark(size, {x, y, master})   nét chữ; y là đường chân chữ
 //   lockup({scheme, small, point})   logo ngang trong khung cao 212, gốc ở góc trên trái bốn ô
 //   lockupV({scheme})                logo dọc

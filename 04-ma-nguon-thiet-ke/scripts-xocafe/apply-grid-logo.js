@@ -30,7 +30,7 @@ const TEXT = {
   'cam-nang/Logo': [
     ['>Chiếc ghế cũng là chiếc cốc<', '>Bốn ô, một chỗ cho bạn<'],
     ['>Biểu tượng là một chiếc sofa nhìn chính diện, đặt trên đĩa lót nên đồng thời là một ly cà phê. Hai con mắt lệch to nhỏ là Em Ngơ đang nhìn bạn; hai làn khói trên lưng ghế là hơi cà phê nóng.<',
-      '>Logo giữ khung bốn ô của Xofa, tên cũ của quán. Hàng trên đọc ra “XO”, là Xô. Ba chữ X vây quanh một chữ O: chữ O nổi lên như một chỗ ngồi còn trống, chờ bạn ghé.<'],
+      '>Logo là khung bốn ô. Hàng trên đọc ra “XO”, là Xô. Ba chữ X vây quanh một chữ O: chữ O nổi lên như một chỗ ngồi còn trống, chờ bạn ghé.<'],
   ],
   'cam-nang/LogoRules': [
     ['>Logo ngang (Boss + chữ) là chữ ký chính, dùng mặc định. Dấu tròn cho tem, con dấu, ly giấy. Boss đứng riêng chỉ dùng cho ảnh đại diện, biểu tượng ứng dụng, merch. Đôi mắt lệch của Boss là cố ý, không vẽ lại cho cân.<',

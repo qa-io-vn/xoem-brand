@@ -151,7 +151,7 @@ pages.append(("PackagingPlus.dc.html", "Bao bì mở rộng", "15 Bao bì mở r
 
 # ---------------- 16: khuyến mãi & đổi tên ----------------
 poster = (f'<div style="width: 300px; height: 424px; background: {TERRA}; border: 3px solid {ESP}; border-radius: 10px; box-sizing: border-box; padding: 22px; display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden">'
-          f'{K("THÔNG BÁO", BUTTER)}{D("Xofa giờ là<br>Xo em", 40, CREAM)}{T("Vẫn chỗ ngồi đó, vẫn ly cà phê đó. Chỉ đổi tên thôi, còn lại có em lo.", 14, 500, CREAM)}'
+          f'{K("XIN CHÀO", BUTTER)}{D("Chào bạn, em là<br>Xo em", 40, CREAM)}{T("Ghế mềm, ly cà phê phin pha chậm, món quen có em nhớ. Ghé vào, ngồi xuống, còn lại có em lo.", 14, 500, CREAM)}'
           f'{T("Từ ngày [NGÀY ĐỔI TÊN]", 13, 700, BUTTER)}<div style="position: absolute; right: 14px; bottom: 14px">{boss(120)}</div>'
           f'<div style="position: absolute; left: 22px; bottom: 22px">{T(ADDR.replace(", ", "<br>", 1), 11, 500, CREAM)}</div></div>')
 voucher = (f'<div style="display: flex; width: 330px; height: 140px; border: 3px solid {ESP}; border-radius: 12px; overflow: hidden">'

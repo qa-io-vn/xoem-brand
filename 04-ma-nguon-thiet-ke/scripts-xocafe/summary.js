@@ -83,7 +83,7 @@ figcaption.s { font-size: 13px; font-weight: 600; margin-top: 6px; text-align: c
     <div class="eb">Bộ nhận diện thương hiệu · 2026</div>
     <img class="logo" src="${L('XoDay-logo-ngang-mau.svg')}">
     <div class="slogan">Ghé vào. Ngồi xuống. Có em lo.</div>
-    <p class="story">Quán cà phê pha chậm ở 93 Marina, Ecopark. <b>“Xô” là tên gọi thân của Xofa; “đây” là quán đáp “Xô đây!”.</b> Quán xưng “em”, và luôn có ba em Boss, Em Ngả, Em Ngơ lo cho bạn từ ly đầu tiên tới lúc về.</p>
+    <p class="story">Quán cà phê pha chậm ở 93 Marina, Ecopark. <b>“Xô” là tên khách gọi thân; “đây” là quán đáp “Xô đây!”.</b> Quán xưng “em”, và luôn có ba em Boss, Em Ngả, Em Ngơ lo cho bạn từ ly đầu tiên tới lúc về.</p>
     <div class="meta"><span class="pill">Logo: xô đây (viết thường)</span><span class="pill">Câu văn: Xô Đây</span><span class="pill">Gọi thân: “ghé Xô”</span><span class="pill">@xoday.ecopark · xoday.vn</span></div>
   </div>
   <div class="trio">

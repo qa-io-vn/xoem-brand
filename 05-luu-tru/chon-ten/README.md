@@ -1,4 +1,4 @@
-# Chọn tên mới cho Xofa: Xô Êm, Xô Ngơ, Mê Lâu, Xô Cafe
+# Chọn tên quán: Xô Êm, Xô Ngơ, Mê Lâu, Xô Cafe
 
 Bốn bộ nhận diện dựng riêng từ nghĩa của từng tên, kèm bảng so sánh và đề xuất. Mê Lâu là tên Claude đề xuất, ưu tiên nghĩa hiểu được cả bằng tiếng Anh. Đây là bản ý tưởng để chọn hướng, chưa phải file in.
 
@@ -17,7 +17,7 @@ Bản xem online: https://claude.ai/artifact/NGUkj665218FkXKycHsJ44 (riêng tư,
 
 | | A · Xô Êm | B · Xô Ngơ | C · Mê Lâu ≈ mellow | D · Xô Cafe |
 |---|---|---|---|---|
-| Ý tưởng | Một chỗ êm: chỗ đáp mềm sau ngày dài | Cho phép mình ngơ: chỗ thả trôi đầu óc | Hai thứ tiếng, một cảm giác: “mê lâu” đọc lên như “mellow” | Tên riêng “Xô” (gọi tắt của Xofa) trên bộ nhận diện gốc trong kho: Ghé vào. Ngồi xuống. Có em lo |
+| Ý tưởng | Một chỗ êm: chỗ đáp mềm sau ngày dài | Cho phép mình ngơ: chỗ thả trôi đầu óc | Hai thứ tiếng, một cảm giác: “mê lâu” đọc lên như “mellow” | Tên riêng “Xô” (tên khách gọi thân) trên bộ nhận diện gốc trong kho: Ghé vào. Ngồi xuống. Có em lo |
 | Dấu hiệu | Dấu mũ bo tròn như mặt gối | Chữ ơ thành con mắt nhìn mây, màu in lệch | Dấu ≈ thành hai làn sóng dưới mặt trời lúc hoàng hôn | Boss (chiếc ghế biết nói) trên logo cạnh chữ “xô cafe”; Em Ngả, Em Ngơ đi kèm; thực đơn chia theo ba em (Boss pha cà phê, nhà Ngơ trà và cây, nhà Ngả bánh và giờ chiều); web và ứng dụng Zalo giữ thiết kế đã có |
 | Màu | Kem Gối `#F2ECE2`, Xanh Đêm `#243047`, Sương Sớm `#C5D3D6`, Mật Đèn `#E3A94A`, Hồng Gối `#E6C2B4` | Giấy Nháp `#FBF6EC`, Mực Tím `#1F1B3B`, Xanh Mơ `#4C7CF0`, Hồng Lệch `#FF6B8B`, Vàng Nắng `#FFD447` | Kem Bọt `#F7ECDF`, Nâu Rang `#3B2420`, Mật Chiều `#F3C27A`, Hồng Đào `#EE9B7E`, Tím Mận `#5B2D4E` | Bộ gốc: Đất Nung `#C8553D`, Kem Sữa `#F6EEDF`, Nâu Cà Phê `#2B1D16`, Vàng Bơ `#F2C14E`, Rêu Sồi `#5E7A4A`, Cát Mịn `#E8D5B5` |
 | Phông | Fraunces (trục Soft = 100), Be Vietnam Pro | Grandstander Black, Lexend | Yeseva One, Lora nghiêng, Nunito Sans | Bộ gốc: Baloo 2, Be Vietnam Pro, Patrick Hand |
